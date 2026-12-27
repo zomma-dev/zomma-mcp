@@ -4,7 +4,7 @@ Use Zomma to integrate a web portal or installed app. If the user has a connecti
 
 Choose the example that matches the task.
 
-- **A custom workflow**, such as onboarding, HR or Rippling. Read the [custom action guide](https://docs.zommalabs.com/guides/rippling.md) first. Use [checklist.py](https://docs.zommalabs.com/examples/checklist.py) and [zomma.py](https://docs.zommalabs.com/zomma.py) for a working offline test and a schema-checked workspace call. Missing records, absent evidence and denied access mean unknown (`completed: null`). Only a verified pending record can return false. Run the inaccessible case too. Discover the action on the authorized account before calling it.
+- **A custom workflow**, such as onboarding, HR or Rippling. Read the [custom action guide](https://docs.zommalabs.com/guides/rippling.md) first. Download [checklist.py](https://docs.zommalabs.com/examples/checklist.py) and [zomma.py](https://docs.zommalabs.com/zomma.py) for Python REST and local tests. **For Python MCP also download [checklist_mcp.py](https://docs.zommalabs.com/examples/checklist_mcp.py)** and use its `lookup(session, worker_id, request_id)`. MCP uses `session.list_tools()` and `session.call_tool()`. The REST client's `portal.run()` uses HTTP directly. Keep the requested protocol and say which calls were tested offline. Missing records, absent evidence and denied access mean unknown (`completed: null`). Only a verified pending record can return false. Run the inaccessible case too. Discover the action on the authorized account before calling it.
 - **Orders or a first protocol test**. Run the public sandbox below. It only accepts fictional orders.
 
 ## Run a check without a key

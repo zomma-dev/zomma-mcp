@@ -62,6 +62,16 @@ On the practice connection, choose **Copy setup for agent**. Keep the exact `ZOM
 python3 checklist.py W-101 --workspace
 ```
 
+For Python MCP, keep the two files from the offline exercise and add [checklist_mcp.py](https://docs.zommalabs.com/examples/checklist_mcp.py). It uses the official Python MCP SDK to initialize a session, discover tools, verify the action contract, call the tool and fetch its task. Install the SDK inside a virtual environment. Choose one transport for a lookup. Running both examples with different IDs creates two jobs.
+
+```bash [Python MCP]
+curl -fsSLO https://docs.zommalabs.com/examples/checklist_mcp.py
+python3 -m pip install 'mcp>=1.25,<2'
+python3 checklist_mcp.py W-101 --workspace
+```
+
+Without `--workspace` the script only runs local samples. To test MCP calls offline, pass a test session to `lookup`. See the [protocol test](https://github.com/zomma-dev/zomma-mcp/blob/main/tests/test_checklist_mcp.py).
+
 On the connection’s [MCP server](https://docs.zommalabs.com/mcp), look for `check_equipment_v1` in `tools/list`. If present, use these arguments with a fresh request ID. Read the task with `get_task`. For a retry, reuse the original transport, request ID and input.
 
 ```json [MCP]

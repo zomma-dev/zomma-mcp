@@ -42,6 +42,7 @@ const downloads = [
   "examples/court.json",
   "examples/equipment.json",
   "examples/checklist.py",
+  "examples/checklist_mcp.py",
 ]
 for (const file of downloads) write(file, read(file))
 write("SKILL.md", skill)

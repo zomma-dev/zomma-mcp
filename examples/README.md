@@ -40,9 +40,11 @@ The demo verifies client behavior with fictional data. A successful workspace te
 
 ## Build a different read-only action
 
-[Check an onboarding step](https://docs.zommalabs.com/guides/rippling) in a fictional [practice portal](https://docs.zommalabs.com/examples/onboarding.html). The [Python client example](checklist.py) uses local records by default. Run `python3 checklist.py W-101` for a complete item, `W-102` for a pending item and `W-103` for restricted access. Only the pending item returns `completed: false`. Unknowns return `completed: null` and exit 2.
+[Check an onboarding step](https://docs.zommalabs.com/guides/rippling) in a fictional [practice portal](https://docs.zommalabs.com/examples/onboarding.html). The [Python client example](https://docs.zommalabs.com/examples/checklist.py) uses local records by default. Run `python3 checklist.py W-101` for a complete item, `W-102` for a pending item and `W-103` for restricted access. Only the pending item returns `completed: false`. Unknowns return `completed: null` and exit 2.
 
-[The example definition](equipment.json) specifies one read-only action that accepts a worker ID. The guide covers checking its schema and testing it with a workspace key. No real HR account is involved.
+For MCP, use [checklist_mcp.py](https://docs.zommalabs.com/examples/checklist_mcp.py) with the same two files. Its workspace mode uses the official Python MCP SDK. The [MCP test](https://github.com/zomma-dev/zomma-mcp/blob/main/tests/test_checklist_mcp.py) exercises the calls with a local session.
+
+[The example definition](https://docs.zommalabs.com/examples/equipment.json) specifies one read-only action that accepts a worker ID. The guide covers checking its schema and testing it with a workspace key. No real HR account is involved.
 
 ## Reusable task definitions
 

@@ -46,6 +46,7 @@ for (const path of [
   "/order-starter.zip",
   "/examples/equipment.json",
   "/examples/checklist.py",
+  "/examples/checklist_mcp.py",
   "/zomma-portals-1.0.1.tgz",
   "/social.png",
 ]) {

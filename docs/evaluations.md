@@ -30,6 +30,35 @@ In MCP, call `upload_text` with `text`, then `change_evaluation` with `instructi
 
 To preserve a failure from a real task, include its `task_ids` on the same connection. Supply the correct outcome separately. The earlier response is an observation that might be wrong. Reattach any required files. Review generated cases before running them.
 
+## Supply an answer key
+
+A newly built copy can have runnable cases with no expected answers. An agreement result of `{"agreed":0,"graded":0}` means no cases were graded. Never report that as zero percent or a passing run.
+
+Inspect the current case IDs and outcome names. Include them with the correct decision, reason and source in the uploaded text. For example, suppose an existing private dataset calls a partial delivery `part_received`. Here are the arguments for two successive platform MCP calls.
+
+```json
+{
+  "name": "upload_text",
+  "arguments": {
+    "text": "Synthetic key. PO-417 is part_received. Receipt R-101 accounts for 69 out of 72. Source is the fictional receiving ledger."
+  }
+}
+```
+
+```json
+{
+  "name": "change_evaluation",
+  "arguments": {
+    "portal_id": "<connection id>",
+    "file_ids": ["<returned upload_id>"],
+    "instruction": "Use this answer key to grade the existing case. Keep the decision, reason and source private. Preserve the visible record, case ID and scoring. Return the review link if needed.",
+    "request_id": "receiving-answer-key-1"
+  }
+}
+```
+
+Read the resulting task with `get_task`. For an existing dataset, a successful change task can mean that a revision was **proposed**. Check its message and open the review link in the signed-in workspace. A workspace admin can inspect the differences and choose **Apply**. Confirm the active dataset revision and its expected answers before running it. If a run already exists for that revision and selection, inspect it first.
+
 ## Inspect the cases
 
 Use the specialist ID returned by the connection. Under `/specialists/{specialist_id}/eval/agent`, GET the base path to list datasets. GET `/datasets/{dataset_id}/cases` to see current IDs, expected outcomes, reasons and sources. An expected answer of `null` means the case is ungraded.
@@ -67,7 +96,7 @@ while True:
 print(report["run"]["state"], report.get("agreement"), report.get("scoring_problem"))
 ```
 
-The MCP calls are `run_evaluation` and `get_evaluation`. A completed run can contain errors. Check the scored cases, sources, agreement and scoring problems. Leave `procedure_version` out for the current procedure. A returned version of zero means there was no saved procedure yet. Do not request version zero.
+The MCP calls are `run_evaluation` and `get_evaluation`. A completed run can contain errors. Check the scored cases, sources, agreement and scoring problems. Wait for the final state before comparing `agreement.agreed` with `agreement.graded`. Pending decisions can count toward the denominator while a run is in progress. Leave `procedure_version` out for the current procedure. A returned version of zero means there was no saved procedure yet. Do not request version zero.
 
 ## Recheck past failures
 
