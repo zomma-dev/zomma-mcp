@@ -36,6 +36,7 @@ const downloads = [
   "mcp.mjs",
   "mcp.d.mts",
   "AGENTS.md",
+  "WORKSPACE.md",
   "openapi.json",
   "tools.json",
   "examples/receiving.json",
@@ -101,6 +102,7 @@ const header = `# Zomma
 - [Search the docs](${origin}/.well-known/search?q=1Password): GET \`/.well-known/search?q={query}\` for Markdown results. Never submit private data or credentials.
 - [Skill](${origin}/SKILL.md): reusable instructions for coding agents.
 - [Project instructions](${origin}/AGENTS.md): short repository snippet.
+- [Workspace setup](${origin}/WORKSPACE.md): sign-in steps and blank configuration for both starters.
 - [Public repository](${repo}): clients, examples, CLI, docs and local sandbox.
 - [API catalog](${origin}/.well-known/api-catalog): discover the sandbox and workspace descriptions.
 - [APIs.json](${origin}/.well-known/apis.json): provider metadata and service links.
@@ -125,7 +127,7 @@ for (const page of pages) {
       const [path, fragment] = relative.split("#")
       return "](" + origin + (urls.get(path) ?? path) + (fragment ? "#" + fragment : "") + ")"
     })
-    .replace(/^```(\w+) \[.*\]$/gm, "```$1")
+    .replace(/^```(\w+) \[(.+)\]$/gm, "**$2**\n\n```$1")
   docs.push(copy.trim())
   write(key === "index" ? "pages/index.md" : key + ".md", searchHeader + copy)
   write("pages/" + key + ".html", render(page, entries))

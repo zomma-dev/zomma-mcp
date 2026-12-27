@@ -38,6 +38,8 @@ Without `--workspace`, these scripts always use fictional records. With `--works
 
 ## Map the practice portal
 
+For account setup, follow [WORKSPACE.md](https://docs.zommalabs.com/WORKSPACE.md) in the starter. Keep any real secrets outside the project.
+
 Use this step to verify a real Zomma desktop job in an enabled workspace. Connecting the practice page starts discovery and a private test copy and uses workspace resources. Skip this step for a local demo.
 
 Stay in the starter’s `examples` folder. It includes [the action definition](https://docs.zommalabs.com/examples/equipment.json), [checklist.py](https://docs.zommalabs.com/examples/checklist.py) and the [Python client](https://docs.zommalabs.com/zomma.py). With a personal admin key, use the [workspace API address](https://docs.zommalabs.com/authentication) and a fresh request ID. Use the same ID only for a retry of this exact request.

@@ -33,6 +33,8 @@ For a Python backend, import `lookup` from `order.py`. For a TypeScript tool, im
 
 ## Connect a real account
 
+Give the account owner [WORKSPACE.md](https://docs.zommalabs.com/WORKSPACE.md), included in the download. Keep its configuration blank in your project.
+
 1. Ask an admin to select or connect the supplier in **Manage connections**. If a login is needed, open the returned `login_setup_url`. The admin can choose **Enter login** for the private form or **Use a saved login** for a 1Password account. The [credential guide](https://docs.zommalabs.com/authentication) covers connecting your own vault.
 2. Choose **Copy setup for agent**. Use the exact `ZOMMA_API_URL` and `PORTAL_ID` from that connection. Set `ZOMMA_API_KEY` in server-side secret storage. Keep passwords and keys out of files and chat.
 3. Verify the connection permits `get_order` v1 and compare its schema with this example. If it differs, adapt the code before using it. Persist a fresh `ZOMMA_REQUEST_ID` for each new operation and reuse it only for an identical retry.

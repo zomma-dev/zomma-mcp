@@ -6,6 +6,7 @@ public = Path("dist")
 
 
 def bundle(file, folder, entries):
+    entries["WORKSPACE.md"] = (public / "WORKSPACE.md").read_bytes()
     entries["LICENSE"] = Path("LICENSE").read_bytes()
     entries[".gitignore"] = b".env*\n.venv/\n__pycache__/\nnode_modules/\n"
     with ZipFile(public / file, "w") as archive:

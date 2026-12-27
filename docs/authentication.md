@@ -4,6 +4,8 @@ Your backend uses a Zomma key. The portal login stays in 1Password. A workspace 
 
 ## Give your agent the right settings
 
+For a ready-to-share checklist with blank settings, use [WORKSPACE.md](https://docs.zommalabs.com/WORKSPACE.md). Both starter downloads include a copy.
+
 Already connected? Open **Manage connections**, select the account and choose **Copy setup for agent**. Paste that text into your coding agent with the outcome you need. It includes the real API and MCP URLs, portal ID and schema link. It leaves out the key, customer site and account instructions.
 
 If the button isn't available or you prefer to configure the app yourself, copy the **API base URL** from **Settings → API access** and the **Portal ID** from the connection. There is no workspace URL to construct from a company name. If a value is missing, leave it unset and use the [sandbox](https://docs.zommalabs.com/sandbox) explicitly. Never guess a host or send a key to the docs site.

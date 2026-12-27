@@ -87,9 +87,20 @@ assert.equal(findDocs("HEAD", "get_task").text, undefined)
 assert.equal(findDocs("GET", "").statusCode, 400)
 assert.equal(findDocs("POST", "get_task").statusCode, 405)
 assert.ok(!findDocs("GET", "<example-untrusted-query>").text.includes("<example-untrusted-query>"))
-for (const file of ["llms.txt", "SKILL.md", "AGENTS.md", "CLAUDE.md"]) {
+for (const file of ["llms.txt", "SKILL.md", "AGENTS.md", "CLAUDE.md", "WORKSPACE.md"]) {
   for (const [, url] of get(file).matchAll(/\]\(([^)]+)\)/g)) check(url, "/" + file)
 }
+// The setup template must never supply a credential or a guessed deployment address.
+const setup = get("WORKSPACE.md").split("\n").filter((line) => /^[A-Z_]+=/.test(line))
+assert.deepEqual(setup, ["ZOMMA_API_URL=", "PORTAL_ID=", "ZOMMA_API_KEY=", "ZOMMA_REQUEST_ID="])
+execFileSync("python3", ["-c", `
+from pathlib import Path
+from zipfile import ZipFile
+for name in ("order", "checklist"):
+    with ZipFile("dist/" + name + "-starter.zip") as archive:
+        [file] = [path for path in archive.namelist() if path.endswith("/WORKSPACE.md")]
+        assert archive.read(file) == Path("dist/WORKSPACE.md").read_bytes()
+`])
 const index = JSON.parse(get(".well-known/skills/index.json"))
 for (const skill of index.skills)
   for (const file of skill.files) {
