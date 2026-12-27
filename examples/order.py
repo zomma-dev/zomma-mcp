@@ -10,7 +10,7 @@ from uuid import uuid4
 source = Path(__file__).resolve().parents[1] / "python"
 if not Path(__file__).with_name("zomma.py").exists() and (source / "zomma.py").is_file():
     sys.path.insert(0, str(source))
-from zomma import Zomma
+from zomma import Zomma, ZommaError
 
 
 def lookup(portal, order_id: str, request_id: str) -> dict:
@@ -40,4 +40,9 @@ if __name__ == "__main__":
     else:
         portal = Zomma.sandbox().portal("portal_orchard")
         request_id = str(uuid4())
-    print(json.dumps(lookup(portal, args.order_id, request_id), indent=2))
+    try:
+        print(json.dumps(lookup(portal, args.order_id, request_id), indent=2))
+    except ZommaError as error:
+        if error.status != 422:
+            raise
+        sys.exit("Invalid input (422). Check the order ID. The quantity is unknown.")

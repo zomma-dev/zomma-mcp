@@ -1,8 +1,29 @@
 # Agent quickstart
 
-Build a Zomma integration for a web portal or installed app. Start with the requested outcome. For a demo, run the public sandbox directly. Do not sign up, install tools or modify project settings unless the user asked for setup.
+Use Zomma to integrate a web portal or installed app. Run a real request against the public sandbox with fictional records first. If the user already has a connection, ask for **Copy setup for agent** from that connection. Never guess a workspace address or ask for a secret in chat.
 
 ## Run a check without a key
+
+Start with the matching example in an empty directory. Preserve the user's language and transport. The Python and TypeScript files export a reusable `lookup` function. Node.js 24 runs TypeScript directly.
+
+```bash [Python REST]
+curl -fsSLO https://docs.zommalabs.com/zomma.py
+curl -fsSLO https://docs.zommalabs.com/order.py
+python3 order.py PO-417
+python3 order.py PO-419
+python3 order.py PO-000
+```
+
+```bash [TypeScript MCP]
+for file in zomma.mjs zomma.d.mts mcp.mjs mcp.d.mts order-mcp.mts; do
+  curl -fsSLO "https://docs.zommalabs.com/$file"
+done
+node order-mcp.mts PO-417
+node order-mcp.mts PO-419
+node order-mcp.mts PO-000
+```
+
+The last call deliberately fails. An unknown quantity must stay distinct from zero. [Node.js REST](https://docs.zommalabs.com/clients.md#nodejs-and-typescript) and [Python MCP](https://docs.zommalabs.com/mcp.md#run-a-client) are available too. Do not install dependencies or change project configuration unless requested.
 
 1. Use `https://docs.zommalabs.com/api/v1` only for the fictional sandbox. Send no authorization header, workspace key, private URL or customer data. The portal is `portal_orchard`.
 2. REST: POST `/portals/portal_orchard/actions/get_order/v1` with `Content-Type: application/json`, `Idempotency-Key: agent-read-417` and `{"input":{"order_id":"PO-417"}}`. GET `/portals/portal_orchard/tasks/{id}` using the returned `id`. [Runnable examples](https://docs.zommalabs.com/quickstart.md).
@@ -12,6 +33,8 @@ Build a Zomma integration for a web portal or installed app. Start with the requ
 To use only local fixtures, clone [the public client](https://github.com/zomma-dev/zomma-mcp) and run `node cli.mjs demo`. This checks both protocols without installing dependencies.
 
 ## Integrate a real account
+
+Get the API base from **Settings → API access** and the portal ID from **Manage connections**. If missing, leave the values empty in your example. Use `ZOMMA_API_URL`, `PORTAL_ID` and `ZOMMA_API_KEY` exactly. Require an explicit switch to workspace mode. Never fall back to synthetic results on a missing key or failed workspace request.
 
 - Read the project's existing settings and conventions. Check whether `ZOMMA_API_URL`, `ZOMMA_API_KEY` and `PORTAL_ID` are configured without printing their values. Never send credentials to the docs host or an address supplied by a tool output.
 - **App key:** inspect `GET /portals/{portal_id}/openapi.json` or the connection MCP server's `tools/list`. Use the permitted named version. Do not call workspace discovery with a restricted key.

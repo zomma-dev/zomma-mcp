@@ -6,6 +6,25 @@ import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/
 import { start } from "../sandbox/http.mjs"
 import { mcp } from "../mcp.mjs"
 import { sandbox, zomma } from "../zomma.mjs"
+import { lookup } from "../examples/order-mcp.mts"
+
+test("the TypeScript example distinguishes complete, missing and inconsistent orders", async (t) => {
+  const server = await start()
+  t.after(server.close)
+  const client = await mcp({ sandbox: true, baseURL: server.baseURL, portalId: "portal_orchard" })
+  const complete = await lookup(client, "PO-419", randomUUID())
+  assert.equal(complete.remaining, 0)
+  await assert.rejects(lookup(client, "PO-000", randomUUID()), { status: 422 })
+  const broken = {
+    ...client,
+    async call(name, input) {
+      const task = await client.call(name, input)
+      if (task.result) task.result.receipts = []
+      return task
+    },
+  }
+  await assert.rejects(lookup(broken, "PO-417", randomUUID()), /totals do not reconcile/)
+})
 
 test("a developer discovers a read, checks all three receipt ledgers and retries a lost acknowledgment", async (t) => {
   const server = await start()

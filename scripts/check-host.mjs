@@ -32,6 +32,7 @@ for (const path of [
   "/AGENTS.md",
   "/tools.json",
   "/.well-known/api-catalog",
+  "/.well-known/apis.json",
   "/.well-known/skills/index.json",
   "/.well-known/skills/zomma/SKILL.md",
   "/zomma.py",
@@ -41,6 +42,7 @@ for (const path of [
   "/order_mcp.py",
   "/order.mjs",
   "/order-mcp.mjs",
+  "/order-mcp.mts",
   "/zomma-portals-1.0.1.tgz",
   "/social.png",
 ]) {

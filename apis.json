@@ -1,0 +1,86 @@
+{
+  "name": "Zomma",
+  "description": "Zomma provides a REST API, remote MCP tools, SDKs and a CLI for workflows in web portals and installed desktop apps. Try a fictional order without a key. Real work requires an enabled workspace.",
+  "url": "https://docs.zommalabs.com/.well-known/apis.json",
+  "created": "2026-12-27",
+  "modified": "2026-12-27",
+  "specificationVersion": "0.26",
+  "tags": [
+    "Computer Use",
+    "Desktop Automation",
+    "Portal Integration",
+    "REST",
+    "MCP"
+  ],
+  "apis": [
+    {
+      "name": "Zomma order sandbox",
+      "description": "Run read-only purchase order lookups and verify the receipts through REST or MCP. Only fictional orders are available. Never send credentials.",
+      "humanURL": "https://docs.zommalabs.com/sandbox",
+      "baseURL": "https://docs.zommalabs.com/api/v1",
+      "properties": [
+        {
+          "type": "OpenAPI",
+          "url": "https://docs.zommalabs.com/api/v1/openapi.json"
+        },
+        {
+          "type": "MockMCPServer",
+          "url": "https://docs.zommalabs.com/api/v1/portals/portal_orchard/mcp"
+        },
+        {
+          "type": "GettingStarted",
+          "url": "https://docs.zommalabs.com/quickstart"
+        }
+      ]
+    },
+    {
+      "name": "Zomma workspace",
+      "description": "Connect a portal, discover actions, run tasks and evaluate workflows. Use the API base from Settings in your authorized workspace.",
+      "humanURL": "https://docs.zommalabs.com/reference/api",
+      "properties": [
+        {
+          "type": "OpenAPI",
+          "url": "https://docs.zommalabs.com/openapi.json"
+        },
+        {
+          "type": "Documentation",
+          "url": "https://docs.zommalabs.com/mcp"
+        },
+        {
+          "type": "Authentication",
+          "url": "https://docs.zommalabs.com/authentication"
+        }
+      ]
+    }
+  ],
+  "common": [
+    {
+      "type": "Documentation",
+      "url": "https://docs.zommalabs.com/"
+    },
+    {
+      "type": "SDKs",
+      "url": "https://docs.zommalabs.com/clients"
+    },
+    {
+      "type": "GitHubRepository",
+      "url": "https://github.com/zomma-dev/zomma-mcp"
+    },
+    {
+      "type": "LLMsTxt",
+      "url": "https://docs.zommalabs.com/llms.txt"
+    },
+    {
+      "type": "GettingStarted",
+      "url": "https://docs.zommalabs.com/agent-quickstart.md"
+    },
+    {
+      "type": "AgentSkills",
+      "url": "https://docs.zommalabs.com/SKILL.md"
+    },
+    {
+      "type": "Security",
+      "url": "https://docs.zommalabs.com/security"
+    }
+  ]
+}

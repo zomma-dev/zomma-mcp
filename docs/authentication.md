@@ -1,6 +1,19 @@
 # Set up credentials
 
-There are two sign-ins. Your application uses a Zomma key. Zomma uses a separate login for the portal where the work happens. Keep the portal password out of your code, MCP arguments and agent conversation.
+Your backend uses a Zomma key. The portal login stays in 1Password. A workspace admin connects the login privately, so your coding agent never needs your portal password.
+
+## Give your agent the right settings
+
+Already connected? Open **Manage connections**, select the account and choose **Copy setup for agent**. Paste that text into your coding agent with the outcome you need. It includes the real API and MCP URLs, portal ID and schema link. It leaves out the key, customer site and account instructions.
+
+If you are configuring the app yourself, copy the **API base URL** from **Settings → API access** and the **Portal ID** from the connection. There is no workspace URL to construct from a company name. If a value is missing, leave it unset and use the [sandbox](https://docs.zommalabs.com/sandbox) explicitly. Never guess a host or send a key to the docs site.
+
+```bash
+# Server environment. Supply the values through your deployment's secret store.
+ZOMMA_API_URL=
+PORTAL_ID=
+ZOMMA_API_KEY=
+```
 
 ## Choose a key
 
@@ -22,7 +35,7 @@ Configure these variables outside source control.
 | `ZOMMA_API_KEY` | The personal or app key for this workspace |
 | `PORTAL_ID` | The connection ID, needed when addressing one portal |
 
-Use `Authorization: Bearer <key>` over HTTPS. For MCP, use the client's secret store or an environment variable reference. Do not paste the key into an agent chat, client bundle or URL. Use a trusted configuration for the origin. The docs domain is only for public examples.
+Use `Authorization: Bearer <key>` over HTTPS. For MCP, use the client's secret store or an environment variable reference. Do not paste the key into an agent chat, client bundle or URL.
 
 ## Sign in to a portal
 

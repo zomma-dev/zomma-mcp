@@ -77,6 +77,8 @@ The receipts add up to 69 units. Subtract that from 72 ordered to verify the thr
 
 ## Move to a real workspace
 
+On a connection, **Copy setup for agent** gives you the exact endpoints without a key. If you are setting up the connection yourself, [get the workspace address](https://docs.zommalabs.com/authentication#give-your-agent-the-right-settings) first. Leave it blank until you have it.
+
 1. [Set up access](https://docs.zommalabs.com/authentication). Only use the API base and key from the same workspace.
 2. [Connect the account](https://docs.zommalabs.com/connect) or use the connection your admin selected. Check its [action schema](https://docs.zommalabs.com/actions). `get_order` is a sample name.
 3. Switch to a key restricted to the needed action version. Generate and store a unique ID for each new lookup. Use the [Python or Node client](https://docs.zommalabs.com/clients) to handle polling.

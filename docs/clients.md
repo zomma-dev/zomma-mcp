@@ -43,6 +43,8 @@ For a workspace, use `Zomma()` with [environment variables](https://docs.zommala
 
 ## Node.js and TypeScript
 
+For a typed MCP integration, [run the TypeScript example](https://docs.zommalabs.com/mcp#run-a-client) with Node.js 24. It exports a reusable `lookup` function and checks partial, complete and invalid orders. For REST, the same Node.js client includes declarations.
+
 Download [zomma.mjs](https://docs.zommalabs.com/zomma.mjs) and [zomma.d.mts](https://docs.zommalabs.com/zomma.d.mts) side by side, or install the package in your project.
 
 ```bash

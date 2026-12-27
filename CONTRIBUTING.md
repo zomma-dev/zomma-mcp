@@ -4,7 +4,7 @@ Changes should help someone complete a task. Start with the result a developer n
 
 ## Develop locally
 
-1. Install Node.js 22 or later, Python 3.10 or later and Git. Run `npm ci --ignore-scripts`.
+1. Install Node.js 24 or later for the TypeScript tests, Python 3.10 or later and Git. Run `npm ci --ignore-scripts`.
 2. Run `node cli.mjs demo`. For a longer integration session, `node cli.mjs serve` binds the local fixture to loopback.
 3. Run `npm run check`. This builds the static pages and checks the clients, OpenAPI, Markdown, internal links, CLI and example syntax.
 4. Run `npx playwright install chromium` once, then `npm run test:browser`. The test intercepts the docs origin with the built files. Use `DOCS_LIVE=1` only to verify a public docs deployment. The test sends no credentials.

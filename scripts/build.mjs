@@ -44,6 +44,8 @@ const downloads = [
 for (const file of downloads) write(file, read(file))
 write("SKILL.md", skill)
 write("CLAUDE.md", read("AGENTS.md"))
+write(".well-known/apis.json", read("apis.json"))
+write("apis.json", read("apis.json"))
 write(".well-known/skills/zomma/SKILL.md", skill)
 write(
   ".well-known/skills/index.json",
@@ -80,6 +82,7 @@ write("zomma.py", read("python/zomma.py"))
 write("order.py", read("examples/order.py"))
 write("order.mjs", read("examples/order.mjs").replace("../zomma.mjs", "./zomma.mjs"))
 write("order-mcp.mjs", read("examples/order-mcp.mjs").replace("../mcp.mjs", "./mcp.mjs"))
+write("order-mcp.mts", read("examples/order-mcp.mts").replaceAll('from "../', 'from "./'))
 write("order_mcp.py", read("examples/order_mcp.py"))
 
 const header = `# Zomma
@@ -89,10 +92,12 @@ const header = `# Zomma
 ## Start here
 
 - [Agent quickstart](${origin}/agent-quickstart.md): build and verify an order lookup, then connect an authorized account.
+- [Python REST example](${origin}/order.py) with [client](${origin}/zomma.py) and [TypeScript MCP example](${origin}/order-mcp.mts) with [setup](${origin}/mcp.md#run-a-client).
 - [Skill](${origin}/SKILL.md): reusable instructions for coding agents.
 - [Project instructions](${origin}/AGENTS.md): short repository snippet.
 - [Public repository](${repo}): clients, examples, CLI, docs and local sandbox.
 - [API catalog](${origin}/.well-known/api-catalog): discover the sandbox and workspace descriptions.
+- [APIs.json](${origin}/.well-known/apis.json): provider metadata and service links.
 - [Workspace OpenAPI](${origin}/openapi.json): reference snapshot. Use the workspace host from Settings, never send keys here.
 - [MCP schemas](${origin}/tools.json): platform tools and their input fields.
 - [Sandbox OpenAPI](${origin}/api/v1/openapi.json): executable fictional purchase orders.

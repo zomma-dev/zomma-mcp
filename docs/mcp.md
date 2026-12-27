@@ -71,7 +71,16 @@ Read `result.structuredContent.state` before using `result.structuredContent.res
 
 ## Run a client
 
-In an empty directory, choose a language. The Python example uses the official MCP SDK. Use a virtual environment for its dependencies. Both examples initialize the connection, discover the named tool, submit the lookup and check the receipt ledger.
+Start in an empty directory. Each client discovers the tool, submits a lookup and checks the receipt ledger. Node.js 24 runs the [TypeScript source](https://docs.zommalabs.com/order-mcp.mts) directly. Keep the `.mts` file to import its typed `lookup` function in your app. The Python version uses the official MCP SDK in a virtual environment.
+
+```bash [TypeScript]
+for file in zomma.mjs zomma.d.mts mcp.mjs mcp.d.mts order-mcp.mts; do
+  curl -fsSLO "https://docs.zommalabs.com/$file"
+done
+node order-mcp.mts PO-417
+node order-mcp.mts PO-419
+node order-mcp.mts PO-000
+```
 
 ```bash [Node.js]
 curl -fsSLO https://docs.zommalabs.com/zomma.mjs
@@ -86,7 +95,7 @@ curl -fsSLO https://docs.zommalabs.com/order_mcp.py
 python3 order_mcp.py PO-417
 ```
 
-Run the same command with `PO-419` for zero outstanding. If a client validates the input enum locally, it can reject an unknown order before a tool call reaches the server.
+The first order has 3 units due. The second has 0. The third is intentionally invalid and should fail with status 422. A client that validates the input enum may reject it locally. The [workspace instructions](https://docs.zommalabs.com/authentication#give-your-agent-the-right-settings) explain where to copy your exact server address. A sandbox result alone cannot verify a workspace login or its action names.
 
 ## Platform or portal server?
 

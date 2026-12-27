@@ -1,0 +1,14 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Zomma REST API and MCP",
+  "description": "Integrate web portals and installed desktop apps through Zomma. Connect an authorized account, expose complete workflows as versioned REST operations or MCP tools, check evidence and run private regression tests. Try a fictional order without signing up.",
+  "folders": [
+    "docs",
+    "skills/zomma"
+  ],
+  "rules": [
+    "Use the public sandbox only for fictional orders. Send no credentials or private data to docs.zommalabs.com.",
+    "Get the API base and portal ID from the selected workspace. Use ZOMMA_API_KEY from server-side secret storage and handle portal login through login_setup_url.",
+    "Use the action version allowed by the connection. Persist the request ID before a submission and check the original task before retrying."
+  ]
+}

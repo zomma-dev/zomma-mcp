@@ -58,6 +58,27 @@ for (const skill of index.skills)
     assert.ok(full.includes("description: " + skill.description + "\n"))
   }
 const discovery = JSON.parse(get(".well-known/api-catalog"))
+const directory = JSON.parse(get(".well-known/apis.json"))
+assert.deepEqual(directory, JSON.parse(get("apis.json")))
+assert.equal(directory.url, origin + "/.well-known/apis.json")
+for (const property of directory.common) check(property.url, directory.url)
+for (const service of directory.apis) {
+  check(service.humanURL, directory.url)
+  const spec = service.properties.find(({ type }) => type === "OpenAPI")
+  assert.ok(discovery.linkset.some((link) => link["service-desc"][0].href === spec.url))
+  for (const property of service.properties) {
+    if (property.type === "MockMCPServer") {
+      const res = await handle(
+        new Request(property.url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json, text/event-stream" },
+          body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }),
+        }),
+      )
+      assert.ok((await res.json()).result.tools.some((tool) => tool.name === "get_order_v1"))
+    } else check(property.url, directory.url)
+  }
+}
 for (const service of discovery.linkset) {
   for (const rel of ["service-doc", "service-desc", "service-meta"]) {
     for (const { href } of service[rel] ?? []) check(href, "/.well-known/api-catalog")

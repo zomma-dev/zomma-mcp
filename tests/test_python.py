@@ -7,6 +7,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "python"))
 from zomma import Zomma, ZommaError
+from examples.order import lookup
 
 
 class Integration(unittest.TestCase):
@@ -39,6 +40,22 @@ class Integration(unittest.TestCase):
             portal.run(name, 1, {"order_id": "PO-000"}, request_id="error-1")
         self.assertEqual(ctx.exception.status, 422)
         self.assertEqual(ctx.exception.request_id, "error-1")
+
+    def test_order_example_rejects_mismatched_receipts(self):
+        portal = Zomma.sandbox(self.url).portal("portal_orchard")
+        self.assertEqual(lookup(portal, "PO-419", "read-complete")["remaining"], 0)
+        wait = portal.wait
+
+        def incomplete_ledger(receipt):
+            task = wait(receipt)
+            task["result"]["receipts"] = []
+            return task
+
+        with patch.object(portal, "wait", incomplete_ledger), self.assertRaises(ValueError):
+            lookup(portal, "PO-417", "bad-ledger")
+        with self.assertRaises(ZommaError) as ctx:
+            lookup(portal, "PO-000", "missing-order")
+        self.assertEqual(ctx.exception.status, 422)
 
     def test_origin_and_ids(self):
         for base in ("http://host.example/api/v1", "https://docs.zommalabs.com/api/v1", "https://demo.example/api/v1?debug=true"):

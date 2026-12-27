@@ -20,6 +20,8 @@ jobs:
           python-version: '3.12'
       - run: npm ci --ignore-scripts
       - run: npm run check
+      - name: Type check the downloadable MCP example
+        run: ./node_modules/.bin/tsc --noEmit --strict --types node --module nodenext --target es2022 dist/order-mcp.mts
       - name: Install both packages as a consumer
         run: |
           python -m pip wheel --no-deps --wheel-dir dist .

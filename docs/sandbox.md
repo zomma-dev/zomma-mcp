@@ -2,6 +2,8 @@
 
 Test an integration against a fictional purchasing portal. The public fixture exercises HTTP, MCP, retries, task polling and result parsing. It does not open a browser, run a model or access a workspace.
 
+Start with a working [Python REST lookup](https://docs.zommalabs.com/clients#python) or [TypeScript MCP lookup](https://docs.zommalabs.com/mcp#run-a-client). Use only the fictional IDs below. For a real connection, [copy your workspace configuration](https://docs.zommalabs.com/authentication#give-your-agent-the-right-settings). Keep the two environments separate.
+
 ## Try different orders
 
 <!-- interactive -->
