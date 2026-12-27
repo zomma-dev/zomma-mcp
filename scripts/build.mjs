@@ -83,9 +83,8 @@ write(
 )
 write("zomma.py", read("python/zomma.py"))
 write("order.py", read("examples/order.py"))
-write("order.mjs", read("examples/order.mjs").replace("../zomma.mjs", "./zomma.mjs"))
-write("order-mcp.mjs", read("examples/order-mcp.mjs").replace("../mcp.mjs", "./mcp.mjs"))
-write("order-mcp.mts", read("examples/order-mcp.mts").replaceAll('from "../', 'from "./'))
+for (const name of ["order.mjs", "order-mcp.mjs", "order-mcp.mts"])
+  write(name, read("examples/" + name).replaceAll('from "../', 'from "./'))
 write("order_mcp.py", read("examples/order_mcp.py"))
 execFileSync("python3", ["scripts/starter.py"])
 

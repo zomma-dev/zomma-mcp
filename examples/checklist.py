@@ -60,16 +60,39 @@ def lookup(portal, worker_id, request_id):
         return unknown(f"http_{error.status}" if error.status else "network_error")
 
 
-if __name__ == "__main__":
+def workspace(worker_id):
+    portal = Zomma().portal(os.environ["PORTAL_ID"])
+    return lookup(portal, worker_id, os.environ["ZOMMA_REQUEST_ID"])
+
+
+def main(run):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("worker_id")
-    parser.add_argument("--workspace", action="store_true", help="Call your configured check_equipment v2 action")
+    parser.add_argument("--workspace", action="store_true", help="Call the configured check_equipment v2 action")
     args = parser.parse_args()
     if args.workspace:
-        portal = Zomma().portal(os.environ["PORTAL_ID"])
-        answer = lookup(portal, args.worker_id, os.environ["ZOMMA_REQUEST_ID"])
+        required = ("ZOMMA_API_URL", "PORTAL_ID", "ZOMMA_API_KEY", "ZOMMA_REQUEST_ID")
+        missing = [key for key in required if not os.environ.get(key, "").strip()]
+        if missing:
+            print("Missing " + ", ".join(missing) + ". Choose Copy setup for agent on your connection. "
+                  "Keep the app key in your backend. https://docs.zommalabs.com/authentication", file=sys.stderr)
+            answer = unknown("missing_configuration")
+        else:
+            try:
+                answer = run(args.worker_id)
+            except ImportError:
+                print("Install the MCP client with python3 -m pip install 'mcp>=1.25,<2'", file=sys.stderr)
+                answer = unknown("missing_dependency")
+            except Exception:
+                # Avoid exposing remote error bodies. Never substitute the practice record on failure.
+                print("Check the workspace settings and task before retrying.", file=sys.stderr)
+                answer = unknown("workspace_error")
     else:
         answer = practice(args.worker_id)
     print(json.dumps(answer))
     if answer["completed"] is None:
         sys.exit(2)
+
+
+if __name__ == "__main__":
+    main(workspace)

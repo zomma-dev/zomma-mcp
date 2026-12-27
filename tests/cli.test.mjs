@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises"
-import { execFileSync } from "node:child_process"
+import { execFileSync, spawnSync } from "node:child_process"
 import { tmpdir } from "node:os"
 import { join, resolve } from "node:path"
 import test from "node:test"
@@ -37,4 +37,25 @@ test("project setup preserves an existing guide and never copies the key", async
   assert.equal(zomma.url, "https://example.test/api/v1/portals/portal_one/mcp")
   assert.equal(zomma.headers.Authorization, "Bearer " + "$" + "{ZOMMA_API_KEY}")
   assert.match(run("demo", "PO-419"), /0 outstanding/)
+})
+
+test("order scripts keep private IDs out of demos and never fall back when workspace setup is incomplete", () => {
+  const secret = "private-configuration-marker"
+  for (const script of ["order.mjs", "order-mcp.mjs", "order-mcp.mts", "order.py", "order_mcp.py"]) {
+    const run = (...args) =>
+      spawnSync(script.endsWith(".py") ? "python3" : process.execPath, [join("examples", script), ...args], {
+        encoding: "utf8",
+        env: { PATH: process.env.PATH, ZOMMA_API_KEY: secret },
+      })
+    const unconfigured = run("PO-417", "--workspace")
+    const privateOrder = run("internal-number")
+    for (const check of [unconfigured, privateOrder]) {
+      assert.equal(check.status, 1, script + " " + check.stderr)
+      assert.equal(check.stdout, "")
+      assert.ok(!check.stderr.includes(secret))
+      assert.ok(!check.stderr.includes("internal-number"))
+    }
+    assert.match(unconfigured.stderr, /https:\/\/docs\.zommalabs\.com\/authentication/)
+    assert.ok(privateOrder.stderr.includes("PO-417"))
+  }
 })

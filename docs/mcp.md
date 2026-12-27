@@ -81,7 +81,7 @@ Start in an empty directory. Each client discovers the tool, submits a lookup an
 
 ```bash [TypeScript]
 for file in zomma.mjs zomma.d.mts mcp.mjs mcp.d.mts order-mcp.mts; do
-  curl -fsSLO "https://docs.zommalabs.com/$file"
+  curl --retry 3 -fsSLO "https://docs.zommalabs.com/$file" || exit 1
 done
 node order-mcp.mts PO-417
 node order-mcp.mts PO-419

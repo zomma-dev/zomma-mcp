@@ -16,6 +16,8 @@ Open the extracted `zomma-orders` folder or the `examples` folder in a checkout.
 | Node.js MCP | `node order-mcp.mjs PO-417` | Node.js 22+ |
 | Python MCP | `python3 order_mcp.py PO-417` | In a virtual environment, install `python3 -m pip install 'mcp>=1.25,<2'` |
 
+Demo mode only accepts the four fictional IDs in the table, even when your environment has a workspace key. For a real order, pass its ID followed by `--workspace`. Missing settings stop the lookup.
+
 The task ID goes to standard error. The result is JSON on standard output. For PO-417, the ledger contains 69 units on receipt R-101. Subtract 69 from 72 to get **3 units due**.
 
 | Input | Expected result |

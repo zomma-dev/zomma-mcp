@@ -4,7 +4,7 @@ Use [Rippling’s API](https://developer.rippling.com/documentation/rest-api) fo
 
 ## Decide what needs the screen
 
-If the checklist lives inside Rippling, check [API access](https://developer.rippling.com/documentation/rest-api/essentials/how-to-get-api-access), [custom objects](https://developer.rippling.com/documentation/rest-api/guides/customobjects) and approved reports first. If the field is unavailable, return **unknown** and ask your administrator about a supported integration.
+If the checklist lives inside Rippling, check [API access](https://developer.rippling.com/documentation/rest-api/essentials/how-to-get-api-access), [custom objects](https://developer.rippling.com/documentation/rest-api/guides/customobjects), [Rippling’s own MCP tools](https://developer.rippling.com/documentation/rippling-platform/rippling-mcp/overview) and approved reports first. Verify the exact field and role before relying on any of them. If the field is unavailable, return **unknown** and ask your administrator about a supported integration.
 
 > Rippling’s [customer terms](https://app.rippling.com/tos) and [user terms](https://app.rippling.com/legal/user) restrict automated access and sharing personal logins. Do not give Zomma a person’s Rippling credentials. Keep automated access to the Rippling interface out of the workflow unless your agreement expressly permits it. Check the [current terms](https://www.rippling.com/legal) with your administrator.
 
@@ -34,7 +34,7 @@ python3 checklist.py W-103
 | W-102 | Pending · EQ-702 | `false` | Keep the checklist open. |
 | W-103 | Access restricted | `null` | Leave the employee’s status alone. Check access. |
 
-The last command exits 2 on purpose. A missing worker, denied permission, sign-in request or absent evidence also means unknown. In Python check `answer["completed"] is False` before treating a result as pending. A truthiness check would also catch `None`.
+Without `--workspace`, these scripts always use fictional records. With `--workspace`, missing settings return `unknown` and a setup hint. The last command exits 2 on purpose. A missing worker, denied permission, sign-in request or absent evidence also means unknown. In Python check `answer["completed"] is False` before treating a result as pending. A truthiness check would also catch `None`.
 
 ## Map the practice portal
 

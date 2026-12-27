@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 import sys
+import subprocess
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "examples"))
@@ -51,6 +52,22 @@ class Checklist(unittest.TestCase):
             ZommaError(403, "access denied", "read-1"),
         ]:
             self.assertIsNone(lookup(Practice(task), "W-103", "read-1")["completed"])
+
+    def test_workspace_is_explicit_and_never_falls_back_to_fictional_records(self):
+        examples = Path(__file__).resolve().parents[1] / "examples"
+        for script in ("checklist.py", "checklist_mcp.py"):
+            cmd = [sys.executable, str(examples / script), "W-101"]
+            env = {"ZOMMA_API_KEY": "private-key-marker", "ZOMMA_API_URL": "https://docs.zommalabs.com/api/v1",
+                   "ZOMMA_REQUEST_ID": "read-1", "PORTAL_ID": "portal_orchard"}
+            demo = subprocess.run(cmd, text=True, capture_output=True, env=env)
+            self.assertEqual(demo.returncode, 0)
+            self.assertIs(json.loads(demo.stdout)["completed"], True)
+            del env["PORTAL_ID"]
+            real = subprocess.run(cmd + ["--workspace"], text=True, capture_output=True, env=env)
+            self.assertEqual(real.returncode, 2)
+            self.assertIsNone(json.loads(real.stdout)["completed"])
+            self.assertNotIn("private-key-marker", real.stderr + real.stdout)
+            self.assertIn("PORTAL_ID", real.stderr)
 
     def test_contract_and_evidence(self):
         portal = Practice({"state": "succeeded", "result": {"worker_id": "W-102", "status": "pending", "source_ref": "EQ-702"}})

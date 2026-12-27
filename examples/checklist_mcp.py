@@ -1,12 +1,10 @@
 """Run with checklist.py and zomma.py beside this file. Use --workspace for real MCP."""
-import argparse
 import asyncio
-import json
 import os
 import sys
 from urllib.parse import quote, urlsplit
 
-from checklist import interpret, practice, unknown
+from checklist import interpret, main, unknown
 
 
 async def lookup(session, worker_id, request_id):
@@ -69,11 +67,4 @@ async def workspace(worker_id):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("worker_id")
-    parser.add_argument("--workspace", action="store_true", help="Use the configured MCP connection")
-    args = parser.parse_args()
-    answer = asyncio.run(workspace(args.worker_id)) if args.workspace else practice(args.worker_id)
-    print(json.dumps(answer))
-    if answer["completed"] is None:
-        sys.exit(2)
+    main(lambda worker_id: asyncio.run(workspace(worker_id)))
