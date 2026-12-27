@@ -13,7 +13,7 @@ How many cartons are still due? Check a fictional order without an account or AP
 Paste this into a coding agent with internet access. It can test the integration before you give it access to a real system.
 
 ```text
-Read https://docs.zommalabs.com/agent-quickstart.md. Use the Zomma sandbox to add an order lookup to my app. Check PO-417 against its receipt ledger and test a fully received order. Use no real credentials.
+Read https://docs.zommalabs.com/agent-quickstart.md. Use the Zomma sandbox to add an order lookup to my app. Check PO-417 against its receipt ledger and test a fully received order and an unknown order. Include the sign-in checklist from the guide. Use no real credentials.
 ```
 
 ## Choose how to integrate
