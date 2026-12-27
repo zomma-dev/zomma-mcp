@@ -40,7 +40,7 @@ def practice(worker_id):
 
 def lookup(portal, worker_id, request_id):
     """Run the example contract only after verifying it on the selected connection."""
-    path = portal.path + "/actions/check_equipment/v1"
+    path = "/api/v1" + portal.path + "/actions/check_equipment/v1"
     try:
         action = portal.schema()["paths"].get(path, {}).get("post", {})
         if action.get("x-effect") != "read":

@@ -4,13 +4,13 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "python"))
-from zomma import ZommaError
+from zomma import Zomma, ZommaError
 from examples.checklist import lookup, practice
 
 
 class Practice:
     """Supply a portal schema derived from the same template a developer downloads."""
-    path = "/api/v1/portals/practice"
+    path = Zomma.sandbox().portal("practice").path
 
     def __init__(self, task):
         self.task = task
@@ -21,7 +21,7 @@ class Practice:
         def fields(key):
             return {"properties": {f["name"]: {"type": f["type"]} for f in self.action[key]}}
         schema = {"properties": {"input": fields("inputs")}}
-        path = self.path + "/actions/{name}/v{version}".format(**self.action)
+        path = "/api/v1/portals/practice/actions/{name}/v{version}".format(**self.action)
         return {"paths": {path: {"post": {
             "x-effect": self.action["effect"], "x-result-schema": fields("outputs"),
             "requestBody": {"content": {"application/json": {"schema": schema}}},
