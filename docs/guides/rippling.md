@@ -1,27 +1,89 @@
-# Plan a Rippling integration
+# Check an onboarding step with Rippling and Zomma
 
-Start with [Rippling's REST API](https://developer.rippling.com/documentation/rest-api). Check the endpoint, fields and scopes for your actual account. Use Zomma only for an authorized step that must happen in the interface.
+Keep using [Rippling’s API](https://developer.rippling.com/documentation/rest-api) for the data it provides. If an authorized user can see a required checklist only in the admin portal, use one read-only Zomma action to check it.
 
-## Separate the two decisions
+## Decide what needs the screen
 
-Suppose a healthcare company's onboarding service needs to confirm that a new hire completed a particular administrative step. The employee list and the completion evidence are separate requirements.
+Suppose an onboarding assistant already has a worker ID. It needs to know whether a new hire has signed off on their equipment. Check [API access](https://developer.rippling.com/documentation/rest-api/essentials/how-to-get-api-access), [token permissions](https://developer.rippling.com/documentation/rest-api/essentials/api-tokens) and reports first. The example assumes the remaining step is visible only in the interface for this role.
 
-1. Check [API access](https://developer.rippling.com/documentation/rest-api/essentials/how-to-get-api-access) and [token permissions](https://developer.rippling.com/documentation/rest-api/essentials/api-tokens). If a supported endpoint or report supplies the evidence, use it.
-2. If an administrator confirms the evidence exists only in the UI and approves automation, try a read-only account in a test tenant. Missing authorization must be resolved by the administrator.
-3. Limit the return value to a status, observation time and record reference. Avoid unrelated employee information.
+The [practice portal](https://docs.zommalabs.com/examples/onboarding.html) is fictional. It has three records and no sign-in. It illustrates the decision your application needs to make. Nothing on that page connects to Rippling.
 
-## Describe the outcome
+## Test without a key
 
-Use [connect_portal](https://docs.zommalabs.com/connect) with the admin-approved entry page. Check the mapped role. If no existing action covers the task, submit this example as the instruction to [add_action](https://docs.zommalabs.com/actions).
+Download [checklist.py](https://docs.zommalabs.com/examples/checklist.py) and the [Python client](https://docs.zommalabs.com/zomma.py) into an empty folder. These commands use local examples. They never send a worker ID to a public API.
 
-```text
-Given a synthetic employee reference and a checklist item, return its status, observed time and source reference. If the person is ambiguous, the item is hidden or no timestamp is available, report the gap. Never edit a profile or send a notification.
+```bash
+curl -fsSLO https://docs.zommalabs.com/zomma.py
+curl -fsSLO https://docs.zommalabs.com/examples/checklist.py
+python3 checklist.py W-101
+python3 checklist.py W-102
+python3 checklist.py W-103
 ```
 
-Inspect the generated schema. Zomma has no universal, preinstalled Rippling action with those fields. Availability depends on the account, the workflow and the evidence visible to the authorized user.
+| Worker | Visible record | `completed` | What to do |
+| --- | --- | --- | --- |
+| W-101 | Complete · EQ-701 | `true` | Store the reference with the result. |
+| W-102 | Pending · EQ-702 | `false` | Keep the checklist open. |
+| W-103 | Access restricted | `null` | Leave the employee’s status alone. Check access. |
 
-## Verify before rollout
+The last command exits 2 on purpose. A missing worker, denied permission, sign-in request or absent evidence also means unknown. In Python check `answer["completed"] is False` before treating a result as pending. A truthiness check would also catch `None`.
 
-Use a completed, pending and inaccessible test record. A missing field is not proof that someone failed to complete a task. Run these as private [regression cases](https://docs.zommalabs.com/guides/regression-tests). Keep sensitive data out of public demos.
+## Map the practice portal
 
-For a credential-free integration exercise, [the order sandbox](https://docs.zommalabs.com/sandbox) models complete, partial and empty results with a fictional ledger. It cannot establish that a Rippling workflow is supported for your organization.
+Use this step to verify a real Zomma desktop job in an enabled workspace. Connecting the practice page starts discovery and a private test copy and uses workspace resources. Skip this step for a local demo.
+
+Download the [action definition](https://docs.zommalabs.com/examples/equipment.json) as `equipment.json` beside the client. With a personal admin key, use the [workspace API address](https://docs.zommalabs.com/authentication) and a fresh request ID. Use the same ID only for a retry of this exact request.
+
+```python [Python REST]
+import json
+import os
+from pathlib import Path
+from zomma import Zomma
+
+api = Zomma()
+target = "https://docs.zommalabs.com/examples/onboarding.html"
+definition = json.loads(Path("equipment.json").read_text())
+connection = api.connect(
+    url=target, name="Equipment practice",
+    context="Read the fictional equipment checklists. No sign-in or changes.",
+    request_id=os.environ["ZOMMA_REQUEST_ID"],
+    template=definition["template"],
+)
+print(connection["id"], connection["web_url"])
+```
+
+On platform MCP, call `connect_portal` with the same URL, context, request ID and `template` array. Check `get_portal` until the map is ready. Inspect the returned actions before using them. A template proposes a contract. Each connection still needs to verify it.
+
+## Run one lookup
+
+On the practice connection, choose **Copy setup for agent**. Keep the exact `ZOMMA_API_URL` and `PORTAL_ID`. Grant an app key access to the mapped read action. Save it as `ZOMMA_API_KEY` in backend secret storage. Use a new `ZOMMA_REQUEST_ID` for the lookup.
+
+```bash [Python REST]
+python3 checklist.py W-101 --workspace
+```
+
+On the connection’s [MCP server](https://docs.zommalabs.com/mcp), look for `check_equipment_v1` in `tools/list`. If present, use these arguments with a fresh request ID. Read the task with `get_task`. For a retry, reuse the original transport, request ID and input.
+
+```json [MCP]
+{
+  "name": "check_equipment_v1",
+  "arguments": {
+    "input": { "worker_id": "W-101" },
+    "request_id": "practice-equipment-101-1"
+  }
+}
+```
+
+Expect a successful task with `result.status` equal to `complete` and `result.source_ref` equal to `EQ-701`. Verify the source. A blocked task or a result of `unknown` must never mark an employee as behind.
+
+## Connect your own account
+
+Use an authorized test tenant. Have an admin [connect the portal](https://docs.zommalabs.com/connect) with the approved entry URL. Give them the returned `login_setup_url`. They can choose **Enter login** for the private 1Password form or **Use a saved login**. See [connecting your own vault](https://docs.zommalabs.com/authentication#use-your-own-1password). Never ask for a password in chat.
+
+Read the account’s actual schema. Zomma has no universal preinstalled Rippling action. If an existing action does not cover the task, use [add_action](https://docs.zommalabs.com/actions) with an instruction like this.
+
+```text
+Look up one worker by exact worker_id. Return the equipment checklist status and source_ref. Use complete or pending only when the record explicitly supports it. If hidden, missing or ambiguous, return unknown. Never edit the profile or send a notification.
+```
+
+Refresh the catalog and adapt the example to the returned name, version, inputs and outputs. Restrict the role and app key to the intended task. Verify complete, pending and inaccessible cases as [private regression tests](https://docs.zommalabs.com/guides/regression-tests) before relying on the result.

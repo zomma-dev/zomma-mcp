@@ -10,6 +10,8 @@ How many cartons are still due? Check a fictional order without an account or AP
 
 [Download the starter](https://docs.zommalabs.com/order-starter.zip) to run the same lookup in Python, Node.js or TypeScript. [View the code on GitHub](https://github.com/zomma-dev/zomma-mcp/tree/main/examples).
 
+For a different workflow, [check a new hire’s equipment checklist](https://docs.zommalabs.com/guides/rippling). Try a fictional practice portal and distinguish a missing permission from a pending task.
+
 ## Give it to your agent
 
 Paste this into a coding agent with internet access. It can test the integration before you give it access to a real system.

@@ -1,6 +1,11 @@
 # Agent quickstart
 
-Use Zomma to integrate a web portal or installed app. Run a real request against the public sandbox with fictional records first. If the user already has a connection, ask for **Copy setup for agent** from that connection. Never guess a workspace address or ask for a secret in chat.
+Use Zomma to integrate a web portal or installed app. If the user has a connection, ask for **Copy setup for agent**. Never guess a workspace address or ask for a secret in chat.
+
+Choose the example that matches the task.
+
+- **A custom workflow**, such as onboarding, HR or Rippling. Read the [custom action guide](https://docs.zommalabs.com/guides/rippling.md) first. Use [checklist.py](https://docs.zommalabs.com/examples/checklist.py) and [zomma.py](https://docs.zommalabs.com/zomma.py) for a working offline test and a schema-checked workspace call. Missing records, absent evidence and denied access mean unknown (`completed: null`). Only a verified pending record can return false. Run the inaccessible case too. Discover the action on the authorized account before calling it.
+- **Orders or a first protocol test**. Run the public sandbox below. It only accepts fictional orders.
 
 ## Run a check without a key
 
@@ -57,6 +62,6 @@ For a demo, use this sign-in checklist in the README and final reply. Keep the v
 
 1. An admin opens **Manage connections** and selects or connects the portal. If sign-in is required, open `login_setup_url` in Zomma. Choose **Enter login** for the private 1Password form or **Use a saved login** for an existing account. See [your own vault](https://docs.zommalabs.com/authentication#use-your-own-1password) for first-time setup.
 2. Choose **Copy setup for agent** for `ZOMMA_API_URL` and `PORTAL_ID`. Keep the exact values from the connection. Under **App key**, allow the selected action version and save the key privately as `ZOMMA_API_KEY` in the backend.
-3. Inspect the permitted schema before using a real account. For the sample scripts, set a fresh `ZOMMA_REQUEST_ID` for each new operation and use `--workspace`. The sample requires `get_order` v1. Adapt it if the connection exposes another action.
+3. Inspect the permitted schema before using a real account. For the sample scripts, set a fresh `ZOMMA_REQUEST_ID` for each new operation and use `--workspace`. The order sample requires `get_order` v1. The checklist example requires `check_equipment` v1. Adapt your code if the connection exposes a different contract.
 
 No enabled workspace? The human can [request early access](https://docs.zommalabs.com/authentication#choose-a-key). The public sandbox still works without a key.

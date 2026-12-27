@@ -110,6 +110,13 @@ try {
   await desktop.locator("#connect_portal summary").click()
   await snapshot(desktop, "reference")
   if (!process.env.SHORT) await audit(desktop, "api dark")
+  await goto(desktop, "/examples/onboarding.html")
+  await desktop.getByText("Worker W-101").click()
+  await desktop.getByText("EQ-701").waitFor()
+  await desktop.getByText("Worker W-103").click()
+  await desktop.getByText(/Access restricted/).waitFor()
+  await snapshot(desktop, "equipment")
+  if (!process.env.SHORT) await audit(desktop, "equipment")
   await desktop.close()
 
   for (const width of [390, 320, 768, 1024, 1280]) {
@@ -121,6 +128,14 @@ try {
       await page.locator("#drawer").getByRole("link", { name: "Authentication", exact: true }).click()
       await page.waitForURL("**/authentication")
       await snapshot(page, "auth-mobile")
+    }
+    if (width === 320) {
+      await goto(page, "/examples/onboarding.html")
+      await page.getByText("Worker W-102").click()
+      await page.getByText("EQ-702").waitFor()
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+      await snapshot(page, "equipment-mobile")
+      if (!process.env.SHORT) await audit(page, "equipment dark")
     }
     if (process.env.SHORT) {
       await page.close()

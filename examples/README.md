@@ -38,6 +38,12 @@ For a Python backend, import `lookup` from `order.py`. For a TypeScript tool, im
 
 The demo verifies client behavior with fictional data. A successful workspace test still requires an enabled account, a permitted action and a known result to compare.
 
+## Build a different read-only action
+
+[Check an onboarding step](https://docs.zommalabs.com/guides/rippling) in a fictional [practice portal](https://docs.zommalabs.com/examples/onboarding.html). The [Python client example](checklist.py) uses local records by default. Run `python3 checklist.py W-101` for a complete item, `W-102` for a pending item and `W-103` for restricted access. Only the pending item returns `completed: false`. Unknowns return `completed: null` and exit 2.
+
+[The example definition](equipment.json) specifies one read-only action that accepts a worker ID. The guide covers checking its schema and testing it with a workspace key. No real HR account is involved.
+
 ## Reusable task definitions
 
 [Receiving](receiving.json) defines an order lookup and a delivery posting. [Court documents](court.json) defines docket and document work. Review and adapt them to the intended application. They describe outcomes and data fields, never login grants. Mapping a definition and invoking it are separate operations. [Inspect an action](https://docs.zommalabs.com/actions#inspect-the-definition).

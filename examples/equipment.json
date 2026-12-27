@@ -1,0 +1,29 @@
+{
+  "template": [
+    {
+      "name": "check_equipment",
+      "version": 1,
+      "effect": "read",
+      "description": "Look up one worker by exact ID. Open the equipment checklist and report its displayed status and source record. Never edit the record or notify anyone. Only a visible pending status counts as pending. If access is restricted, the worker is missing or ambiguous, or the evidence is absent, return unknown with an empty source_ref.",
+      "inputs": [
+        {
+          "name": "worker_id",
+          "type": "string",
+          "description": "Exact worker ID from the authorized system."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "status",
+          "type": "string",
+          "description": "One of complete, pending or unknown."
+        },
+        {
+          "name": "source_ref",
+          "type": "string",
+          "description": "Source record shown on the checklist, or an empty string for unknown."
+        }
+      ]
+    }
+  ]
+}

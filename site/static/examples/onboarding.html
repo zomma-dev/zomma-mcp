@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Equipment checklists · Zomma practice portal</title>
+    <style>
+      @font-face {
+        font-family: Geist;
+        src: url(/sans.woff2) format("woff2");
+        font-weight: 100 900;
+        font-display: swap;
+      }
+      :root {
+        color-scheme: light dark;
+        --bg: #f7f9f4;
+        --card: white;
+        --line: #dce1d6;
+        --ink: #20271a;
+        --quiet: #526049;
+        --green: #375826;
+        --soft: #e5f0d4;
+        --accent: #c1dc76;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #131611;
+          --card: #1c201a;
+          --line: #41483d;
+          --ink: #f0f6ed;
+          --quiet: #b5bfad;
+          --green: #d4eaa6;
+          --soft: #34472b;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.55 Geist,
+          system-ui,
+          sans-serif;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px 20px;
+        padding: 19px 5%;
+        border-bottom: 1px solid var(--line);
+        background: var(--card);
+        font-size: 14px;
+      }
+      strong {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-weight: 620;
+      }
+      header strong:before {
+        content: "";
+        height: 15px;
+        width: 15px;
+        border-radius: 4px 4px 4px 0;
+        background: var(--accent);
+        box-shadow: inset 0 0 0 1px #23301026;
+      }
+      a {
+        color: var(--green);
+        text-underline-offset: 3px;
+      }
+      main {
+        max-width: 736px;
+        margin: clamp(42px, 9vw, 96px) auto;
+        padding: 0 5%;
+      }
+      @media (min-width: 820px) {
+        main {
+          padding: 0 24px;
+        }
+      }
+      h1 {
+        font-size: clamp(27px, 5vw, 40px);
+        letter-spacing: -0.04em;
+        line-height: 1.12;
+        font-weight: 590;
+        margin: 14px 0;
+      }
+      p {
+        color: var(--quiet);
+        max-width: 58ch;
+        margin: 0 0 24px;
+      }
+      small {
+        display: inline-block;
+        background: var(--soft);
+        color: var(--green);
+        border-radius: 20px;
+        padding: 4px 11px;
+        font-size: 13px;
+        font-weight: 550;
+      }
+      section {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--card);
+        box-shadow: 0 5px 16px #131b0e04;
+      }
+      details + details {
+        border-top: 1px solid var(--line);
+      }
+      summary {
+        padding: 20px;
+        cursor: pointer;
+        list-style: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-weight: 550;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      summary:after {
+        content: "";
+        width: 7px;
+        height: 7px;
+        transform: rotate(45deg);
+        border: solid var(--quiet);
+        border-width: 0 1.6px 1.6px 0;
+        margin-right: 3px;
+      }
+      details[open] summary:after {
+        transform: rotate(225deg);
+      }
+      summary:hover {
+        color: var(--green);
+      }
+      :focus-visible {
+        outline: 3px solid var(--green);
+        outline-offset: 3px;
+        border-radius: 8px;
+      }
+      dl {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 14px;
+        padding: 0 20px 22px;
+        margin: 0;
+      }
+      dt,
+      footer {
+        color: var(--quiet);
+        font-size: 14px;
+      }
+      dd {
+        margin: 3px 0 0;
+        font-weight: 520;
+      }
+      details p {
+        margin: 0;
+        padding: 0 20px 22px;
+      }
+      footer {
+        margin-top: 18px;
+      }
+    </style>
+  </head>
+  <body>
+    <header><strong>Zomma practice portal</strong><a href="/guides/rippling">Integration guide</a></header>
+    <main>
+      <small>Onboarding &nbsp;·&nbsp; Read only</small>
+      <h1>Equipment checklists</h1>
+      <p>
+        Open a worker record to check the equipment sign-off and its source. This practice page uses fictional
+        records.
+      </p>
+      <section aria-label="Worker records">
+        <details>
+          <summary>Worker W-101</summary>
+          <dl>
+            <div>
+              <dt>Checklist status</dt>
+              <dd>Complete</dd>
+            </div>
+            <div>
+              <dt>Source record</dt>
+              <dd>EQ-701</dd>
+            </div>
+            <div>
+              <dt>Last update</dt>
+              <dd>2026-03-05 09:20 UTC</dd>
+            </div>
+          </dl>
+        </details>
+        <details>
+          <summary>Worker W-102</summary>
+          <dl>
+            <div>
+              <dt>Checklist status</dt>
+              <dd>Pending</dd>
+            </div>
+            <div>
+              <dt>Source record</dt>
+              <dd>EQ-702</dd>
+            </div>
+            <div>
+              <dt>Last update</dt>
+              <dd>2026-03-05 11:15 UTC</dd>
+            </div>
+          </dl>
+        </details>
+        <details>
+          <summary>Worker W-103</summary>
+          <p>Access restricted. Your role cannot view this worker’s equipment checklist.</p>
+        </details>
+      </section>
+      <footer>3 workers · Training workspace · No changes can be made here.</footer>
+    </main>
+  </body>
+</html>
