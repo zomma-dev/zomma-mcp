@@ -1,10 +1,10 @@
-# Choose what carries over
+# Choose fresh context or a persistent session
 
 A connection keeps the specialist's knowledge of the application. A new task starts with fresh conversation context by default. Use a session key when a later action depends on one earlier case.
 
-## Independent requests
+## Does each request need a new agent?
 
-For order lookups, omit `session_key`. Each task uses the existing account and the specialist's instructions. The calling app can fetch a result without managing prior conversations or creating a new specialist per request.
+No. Use the same connection each time. For order lookups, omit `session_key`. Each task uses the existing account and the specialist's instructions. The calling app can fetch a result without managing prior conversations or creating a new specialist per request.
 
 ## Continue one case
 

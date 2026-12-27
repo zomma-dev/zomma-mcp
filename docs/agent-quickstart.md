@@ -50,6 +50,14 @@ Get the API base from **Settings → API access** and the portal ID from **Manag
 - List the actions. Prefer one task for the whole outcome. For a missing workflow, use [add_action](https://docs.zommalabs.com/actions.md) with the inputs, result fields and exception policy, then check the task and refresh the catalog. Use `ask` for a one-off if permitted.
 - Persist a new operation ID before submission. Reuse it with identical request bytes on the same endpoint for a retry. Track `id` while `queued`, `starting` or `running`. Handle [questions, reviews and uncertain writes](https://docs.zommalabs.com/tasks.md). Avoid changing the source unless authorized.
 
+## Search the docs
+
+Search by tool name, task or technology. The [search endpoint](https://docs.zommalabs.com/.well-known/search?q=add_action) returns Markdown summaries and links to the relevant pages. It accepts public search terms only. Keep customer names, identifiers and secrets out of queries.
+
+```bash
+curl -fsSG https://docs.zommalabs.com/.well-known/search --data-urlencode 'q=connect a desktop app'
+```
+
 ## Project setup
 
 If the user wants the skill and MCP config installed, see [one-command setup](https://docs.zommalabs.com/clients.md#configure-a-project). The [skill](https://docs.zommalabs.com/SKILL.md), [repository instructions](https://docs.zommalabs.com/AGENTS.md), [workspace OpenAPI](https://docs.zommalabs.com/openapi.json), [MCP tool schemas](https://docs.zommalabs.com/tools.json) and [documentation index](https://docs.zommalabs.com/llms.txt) are public. Use the authenticated schemas to determine the caller's actual permissions.

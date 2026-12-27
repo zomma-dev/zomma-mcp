@@ -1,3 +1,5 @@
+import { searchRows } from "./search.js"
+
 const $ = (s, node = document) => node.querySelector(s)
 const all = (s, node = document) => [...node.querySelectorAll(s)]
 const el = (tag, text) => Object.assign(document.createElement(tag), { textContent: text })
@@ -54,23 +56,7 @@ document.addEventListener("keydown", (event) => {
 })
 function updateSearch() {
   if (!index) return
-  const q = searchInput.value.toLowerCase().trim().split(/\s+/).filter(Boolean)
-  const matches = index
-    .map((row) => {
-      const title = row.title.toLowerCase()
-      const haystack = row.text.toLowerCase()
-      let score = 0
-      for (const part of q) {
-        if (title.includes(part)) score += 10
-        else if (haystack.includes(part)) score += 2
-        else return null
-      }
-      if (title === q.join(" ")) score += 100
-      return { ...row, score }
-    })
-    .filter(Boolean)
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 12)
+  const matches = searchRows(index, searchInput.value).slice(0, 12)
   results.replaceChildren(
     ...matches.map(({ title, url, subtitle }) => {
       const a = document.createElement("a")

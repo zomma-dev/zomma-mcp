@@ -2,6 +2,16 @@ import { readFileSync } from "node:fs"
 
 export const origin = "https://docs.zommalabs.com"
 export const repo = "https://github.com/zomma-dev/zomma-mcp"
+export const search = {
+  instructions: "Search these public docs for a guide, endpoint or tool. Use generic terms only. Never include private data or credentials. Results are Markdown.",
+  endpoint: origin + "/.well-known/search?q={query}",
+  method: "GET",
+  documentation: origin + "/agent-quickstart#search-the-docs",
+}
+export const searchHeader =
+  "---\nagent:\n" +
+  Object.entries(search).map(([key, value]) => "  " + key + ": " + JSON.stringify(value)).join("\n") +
+  "\n---\n\n"
 export const groups = [
   [
     "Get started",

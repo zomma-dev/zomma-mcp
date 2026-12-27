@@ -2,8 +2,8 @@ import { createHash } from "node:crypto"
 import { execFileSync } from "node:child_process"
 import { copyFileSync, cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { dirname } from "node:path"
-import { pages, groups, repo, origin, details, referenceMarkdown } from "../site/pages.mjs"
-import { render } from "../site/render.mjs"
+import { pages, groups, repo, origin, details, referenceMarkdown, searchHeader } from "../site/pages.mjs"
+import { render, slug } from "../site/render.mjs"
 
 const read = (file) => readFileSync(file, "utf8")
 const write = (path, text) => {
@@ -99,6 +99,7 @@ const header = `# Zomma
 - [Read-only checklist](${origin}/guides/rippling.md): build a custom workflow using a fictional onboarding portal. Keep unknown results distinct from incomplete records.
 - [Order starter](${origin}/order-starter.zip): five runnable clients with a [README](${repo}/tree/main/examples). No secrets or account required.
 - [Python REST example](${origin}/order.py) with [client](${origin}/zomma.py) and [TypeScript MCP example](${origin}/order-mcp.mts) with [setup](${origin}/mcp.md#run-a-client).
+- [Search the docs](${origin}/.well-known/search?q=1Password): GET \`/.well-known/search?q={query}\` for Markdown results. Never submit private data or credentials.
 - [Skill](${origin}/SKILL.md): reusable instructions for coding agents.
 - [Project instructions](${origin}/AGENTS.md): short repository snippet.
 - [Public repository](${repo}): clients, examples, CLI, docs and local sandbox.
@@ -127,20 +128,30 @@ for (const page of pages) {
     })
     .replace(/^```(\w+) \[.*\]$/gm, "```$1")
   docs.push(copy.trim())
-  write(key === "index" ? "pages/index.md" : key + ".md", copy)
+  write(key === "index" ? "pages/index.md" : key + ".md", searchHeader + copy)
   write("pages/" + key + ".html", render(page, entries))
-  search.push({
-    title,
-    subtitle: page.group + " · " + page.label,
-    url,
-    text: page.label + " " + description + " " + raw,
-  })
+  // Reference operations have their own stable anchors and schema summaries below.
+  const sections = copy.split(/^(?=##+ )/m).slice(0, raw.split(/^(?=##+ )/m).length)
+  for (const [number, section] of sections.entries()) {
+    const [head, ...body] = section.trim().split("\n\n")
+    const label = head.replace(/^#+ /, "")
+    const paragraphs = body.filter((s) => s && !s.startsWith("```") && !s.startsWith("|"))
+    const summary = paragraphs.length ? paragraphs.slice(0, 2).join("\n\n") : copy.split("\n\n")[1]
+    search.push({
+      title: number === 0 ? title : label,
+      subtitle: page.group + " · " + page.label,
+      url: number === 0 ? url : url + "#" + slug(label),
+      summary,
+      text: page.label + " " + body.join("\n\n"),
+    })
+  }
   for (const [name, items] of entries) {
     for (const item of items)
       search.push({
         title: item.method + " " + item.title,
         subtitle: name + " · " + item.text,
         url: url + "#" + item.id,
+        summary: item.text,
         text: item.id + " " + item.text + " " + Object.keys(item.schema?.properties ?? {}).join(" "),
       })
   }

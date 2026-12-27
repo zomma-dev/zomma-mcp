@@ -8,7 +8,7 @@ When you connect an account, Zomma starts separate discovery and test-copy jobs.
 
 The web app shows the same environment, datasets, runs and scores under **Evaluate**. An environment is the copy. A dataset contains cases, inputs and expected outcomes. A run tests a specific selection.
 
-## Seed the copy
+## Upload examples to a private evaluation
 
 Start with a few approved examples. Keep answers separate from the records the worker can see. For a text file, upload it with `POST /uploads` as multipart field `file`, then send the returned `upload_id` in `file_ids`. Each build accepts up to eight files of up to 10 MiB each.
 
@@ -57,7 +57,9 @@ Inspect the current case IDs and outcome names. Include them with the correct de
 }
 ```
 
-Read the resulting task with `get_task`. For an existing dataset, a successful change task can mean that a revision was **proposed**. Check its message and open the review link in the signed-in workspace. A workspace admin can inspect the differences and choose **Apply**. Confirm the active dataset revision and its expected answers before running it. If a run already exists for that revision and selection, inspect it first.
+## Review a dataset revision
+
+Read the resulting task with `get_task`. For an existing dataset, a successful change task can mean that a revision was **proposed**. Check its message and open the review link in the signed-in workspace. A workspace admin can inspect the differences and choose **Apply**. Until that approval, a new evaluation uses the current revision. Confirm the active dataset revision and its expected answers before running it. If a run already exists for that revision and selection, inspect it first.
 
 ## Inspect the cases
 

@@ -96,6 +96,9 @@ try {
     (await navigator.clipboard.readText()).includes("https://docs.zommalabs.com/agent-quickstart.md"),
   )
   await desktop.keyboard.press("Control+k")
+  await desktop.getByRole("searchbox").fill("connect my own 1Password vault")
+  await desktop.locator(".hits a").first().waitFor()
+  assert.equal(await desktop.locator(".hits a").first().getAttribute("href"), "/authentication#use-your-own-1password")
   await desktop.getByRole("searchbox").fill("get_task")
   await desktop.locator(".hits a").first().waitFor()
   await snapshot(desktop, "search")

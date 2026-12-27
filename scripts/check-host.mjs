@@ -1,5 +1,5 @@
 import assert from "node:assert/strict"
-import { pages, origin } from "../site/pages.mjs"
+import { pages, origin, searchHeader } from "../site/pages.mjs"
 const host = process.env.DOCS_HOST || origin
 const checks = []
 for (const page of pages) {
@@ -17,12 +17,13 @@ for (const page of pages) {
       )
       const text = await res.text()
       if (mime === "text/html") assert.ok(text.includes('rel="canonical" href="' + origin + page.url + '"'))
-      else assert.ok(text.startsWith("# " + page.title), "Unexpected Markdown for " + page.key)
+      else assert.ok(text.startsWith(searchHeader + "# " + page.title), "Unexpected Markdown for " + page.key)
     })
   }
 }
 for (const path of [
   "/robots.txt",
+  "/search.js",
   "/sitemap.xml",
   "/openapi.json",
   "/api/v1/openapi.json",
@@ -70,5 +71,17 @@ checks.push(async () => {
   assert.equal(res.status, 200)
   assert.ok(res.headers.get("content-type")?.includes("application/json"))
 })
+for (const [term, url] of [
+  ["get_task", "/reference/tools#get_task"],
+  ["how do I connect my own 1Password vault", "/authentication.md"],
+  ["Rippling onboarding checklist", "/guides/rippling.md"],
+]) {
+  checks.push(async () => {
+    const res = await fetch(host + "/.well-known/search?q=" + encodeURIComponent(term), { redirect: "error" })
+    assert.equal(res.status, 200)
+    assert.ok(res.headers.get("content-type")?.startsWith("text/markdown"))
+    assert.ok((await res.text()).includes(origin + url), "Missing search result for " + term)
+  })
+}
 for (let i = 0; i < checks.length; i += 6) await Promise.all(checks.slice(i, i + 6).map((fn) => fn()))
 console.log(`${checks.length} public responses verified at ${host}`)

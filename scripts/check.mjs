@@ -2,8 +2,9 @@ import { readFileSync, existsSync } from "node:fs"
 import { execFileSync } from "node:child_process"
 import assert from "node:assert/strict"
 import SwaggerParser from "@apidevtools/swagger-parser"
-import { pages, origin, details } from "../site/pages.mjs"
+import { pages, origin, details, searchHeader } from "../site/pages.mjs"
 import { handle } from "../sandbox/index.mjs"
+import search from "../api/search.js"
 
 const get = (name) => readFileSync("dist/" + name, "utf8")
 const links = new Map()
@@ -16,7 +17,7 @@ const check = (path, context) => {
       assert.ok(links.get(url.pathname).has(url.hash.slice(1)), "Missing anchor " + path + " on " + context)
     return
   }
-  if (url.pathname === "/api/v1/openapi.json") return
+  if (url.pathname === "/api/v1/openapi.json" || url.pathname === "/.well-known/search") return
   assert.ok(existsSync("dist/" + file), "Missing link " + path + " on " + context)
 }
 for (const p of pages) {
@@ -28,11 +29,12 @@ for (const p of pages) {
 for (const p of pages) {
   const html = get("pages/" + p.key + ".html")
   const raw = get(p.key === "index" ? "pages/index.md" : p.key + ".md")
-  assert.ok(raw.startsWith("# " + p.title))
+  assert.ok(raw.startsWith(searchHeader + "# " + p.title))
   assert.ok(!raw.includes("<!--"))
   assert.ok(!raw.includes("](/"), "Relative links in published Markdown at " + p.url)
   assert.ok(html.includes('rel="canonical" href="' + origin + p.url + '"'))
   assert.ok(html.includes("<h1>"))
+  assert.ok(html.includes('name="agent:endpoint" content="' + origin + '/.well-known/search?q={query}"'))
   assert.ok(get("sitemap.xml").includes("<loc>" + origin + p.url + "</loc>"))
   for (const [, url] of html.matchAll(/ (?:href|src)="([^"]+)"/g)) check(url, p.url)
   for (const [, url] of raw.matchAll(/\]\(([^)]+)\)/g)) check(url, p.url)
@@ -47,6 +49,40 @@ for (const p of pages) {
     if (language === "bash") execFileSync("bash", ["-n"], { input: example })
   }
 }
+for (const row of JSON.parse(get("search.json"))) {
+  check(row.url, "/")
+  assert.ok(row.summary, row.title + " needs a summary")
+  assert.ok(!row.summary.includes("](/"), "Relative search link for " + row.url)
+}
+function findDocs(method, q) {
+  const result = {
+    headers: {},
+    setHeader(name, value) {
+      this.headers[name] = value
+    },
+    end(text) {
+      this.text = text
+    },
+  }
+  search({ method, url: "/.well-known/search?q=" + encodeURIComponent(q) }, result)
+  return result
+}
+for (const [query, path] of [
+  ["get_task", "/reference/tools#get_task"],
+  ["how do I connect my own 1Password vault", "/authentication#use-your-own-1password"],
+  ["Rippling onboarding checklist", "/guides/rippling"],
+  ["fresh context each run", "/sessions"],
+  ["upload examples for an evaluation", "/evaluations#upload-examples-to-a-private-evaluation"],
+]) {
+  const result = findDocs("GET", query)
+  assert.equal(result.statusCode, 200)
+  assert.ok(result.headers["Content-Type"].includes("text/markdown"))
+  assert.ok(result.text.split("\n")[2].includes(origin + path), "Top result for " + query)
+}
+assert.equal(findDocs("HEAD", "get_task").text, undefined)
+assert.equal(findDocs("GET", "").statusCode, 400)
+assert.equal(findDocs("POST", "get_task").statusCode, 405)
+assert.ok(!findDocs("GET", "<example-untrusted-query>").text.includes("<example-untrusted-query>"))
 for (const file of ["llms.txt", "SKILL.md", "AGENTS.md", "CLAUDE.md"]) {
   for (const [, url] of get(file).matchAll(/\]\(([^)]+)\)/g)) check(url, "/" + file)
 }

@@ -5,6 +5,9 @@
   "installCommand": "npm ci --ignore-scripts --no-audit --no-fund",
   "outputDirectory": "dist",
   "trailingSlash": false,
+  "functions": {
+    "api/search.js": { "includeFiles": "dist/search.json" }
+  },
   "headers": [
     {
       "source": "/(.*)",
@@ -114,6 +117,10 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/.well-known/search",
+      "destination": "/api/search"
+    },
     {
       "source": "/index.md",
       "destination": "/pages/index.md"

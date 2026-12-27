@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs"
 import MarkdownIt from "markdown-it"
 import { createHighlighter } from "shiki"
-import { origin, pages, groups, repo, parameters } from "./pages.mjs"
+import { origin, pages, groups, repo, parameters, search } from "./pages.mjs"
 import { orders, snippets } from "./demo.mjs"
 
 const md = new MarkdownIt({ html: false, typographer: false })
@@ -10,7 +10,7 @@ const highlighter = await createHighlighter({
   themes: ["github-light", "github-dark-default"],
   langs: ["bash", "json", "python", "js", "toml"],
 })
-const slug = (name) =>
+export const slug = (name) =>
   name
     .toLowerCase()
     .replace(/[.’']/g, "")
@@ -211,6 +211,7 @@ export function render(page, entries = []) {
 <title>${name}</title><meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${canonical}"><link rel="icon" type="image/png" href="/favicon.png">
 <link rel="alternate" type="text/markdown" href="${origin + textURL}">
+${Object.entries(search).map(([name, value]) => `<meta name="agent:${name}" content="${esc(value)}">`).join("\n")}
 <link rel="api-catalog" type="application/linkset+json" href="${origin}/.well-known/api-catalog">
 <link rel="service-desc" type="application/vnd.oai.openapi+json" href="${origin}/openapi.json">
 <link rel="help" href="${origin}/llms.txt"><link rel="sitemap" type="application/xml" href="/sitemap.xml">
