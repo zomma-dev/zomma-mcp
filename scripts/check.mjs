@@ -1,0 +1,72 @@
+import { readFileSync, existsSync } from "node:fs"
+import { execFileSync } from "node:child_process"
+import assert from "node:assert/strict"
+import SwaggerParser from "@apidevtools/swagger-parser"
+import { pages, origin, details } from "../site/pages.mjs"
+import { handle } from "../sandbox/index.mjs"
+
+const get = (name) => readFileSync("dist/" + name, "utf8")
+const links = new Map()
+const check = (path, context) => {
+  const url = new URL(path, new URL(context, origin))
+  if (url.origin !== origin) return
+  const file = url.pathname === "/index.md" ? "pages/index.md" : url.pathname.slice(1)
+  if (links.has(url.pathname)) {
+    if (url.hash)
+      assert.ok(links.get(url.pathname).has(url.hash.slice(1)), "Missing anchor " + path + " on " + context)
+    return
+  }
+  if (url.pathname === "/api/v1/openapi.json") return
+  assert.ok(existsSync("dist/" + file), "Missing link " + path + " on " + context)
+}
+for (const p of pages) {
+  const html = get("pages/" + p.key + ".html")
+  const ids = [...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1])
+  assert.equal(new Set(ids).size, ids.length, "Duplicate element ID on " + p.url)
+  links.set(p.url, new Set(ids))
+}
+for (const p of pages) {
+  const html = get("pages/" + p.key + ".html")
+  const raw = get(p.key === "index" ? "pages/index.md" : p.key + ".md")
+  assert.ok(raw.startsWith("# " + p.title))
+  assert.ok(!raw.includes("<!--"))
+  assert.ok(!raw.includes("](/"), "Relative links in published Markdown at " + p.url)
+  assert.ok(html.includes('rel="canonical" href="' + origin + p.url + '"'))
+  assert.ok(html.includes("<h1>"))
+  assert.ok(get("sitemap.xml").includes("<loc>" + origin + p.url + "</loc>"))
+  for (const [, url] of html.matchAll(/ (?:href|src)="([^"]+)"/g)) check(url, p.url)
+  for (const [, url] of raw.matchAll(/\]\(([^)]+)\)/g)) check(url, p.url)
+  for (const [, language, example] of raw.matchAll(/^```(\w+)\n([\s\S]*?)\n```/gm)) {
+    if (language === "json") JSON.parse(example)
+    if (language === "python")
+      execFileSync("python3", ["-c", 'import sys; compile(sys.stdin.read(), "example", "exec")'], {
+        input: example,
+      })
+    if (language === "js")
+      execFileSync(process.execPath, ["--input-type=module", "--check"], { input: example })
+    if (language === "bash") execFileSync("bash", ["-n"], { input: example })
+  }
+}
+for (const file of ["llms.txt", "SKILL.md", "AGENTS.md", "CLAUDE.md"]) {
+  for (const [, url] of get(file).matchAll(/\]\(([^)]+)\)/g)) check(url, "/" + file)
+}
+const index = JSON.parse(get(".well-known/skills/index.json"))
+for (const skill of index.skills)
+  for (const file of skill.files) {
+    const full = get(".well-known/skills/" + skill.name + "/" + file)
+    assert.equal(full, get("SKILL.md"))
+    assert.ok(full.includes("description: " + skill.description + "\n"))
+  }
+const api = await SwaggerParser.validate("openapi.json")
+const demo = await (await handle(new Request(origin + "/api/v1/openapi.json"))).json()
+await SwaggerParser.validate(demo)
+const catalog = details("reference/tools").flatMap(([, values]) => values)
+assert.equal(new Set(catalog.map((t) => t.id)).size, catalog.length)
+const operations = details("reference/api").flatMap(([, values]) => values)
+const ids = Object.values(api.paths).flatMap((entry) => Object.values(entry).map((v) => v.operationId))
+assert.deepEqual(new Set(operations.map((o) => o.id)), new Set(ids))
+for (const { id } of catalog) assert.ok(links.get("/reference/tools").has(id))
+for (const { id } of operations) assert.ok(links.get("/reference/api").has(id))
+console.log(
+  `Checked ${pages.length} pages, both OpenAPI contracts, ${ids.length} operations and ${catalog.length} tool schemas.`,
+)

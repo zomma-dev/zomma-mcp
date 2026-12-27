@@ -1,0 +1,190 @@
+import { readFileSync } from "node:fs"
+
+export const origin = "https://docs.zommalabs.com"
+export const repo = "https://github.com/zomma-dev/zomma-mcp"
+export const groups = [
+  [
+    "Get started",
+    [
+      ["index", "Overview", "book-open"],
+      ["quickstart", "Quickstart", "zap"],
+      ["agent-quickstart", "For coding agents", "bot"],
+      ["sandbox", "Sandbox", "box"],
+    ],
+  ],
+  [
+    "Integrate",
+    [
+      ["mcp", "MCP server", "plug"],
+      ["clients", "SDKs and CLI", "square-terminal"],
+      ["authentication", "Authentication", "key-round"],
+      ["connect", "Connect a portal", "app-window"],
+      ["actions", "Actions", "workflow"],
+      ["tasks", "Tasks and retries", "refresh-ccw"],
+      ["sessions", "Sessions", "messages-square"],
+      ["evaluations", "Evaluations", "flask-conical"],
+      ["workspace", "Workspace", "layers"],
+      ["security", "Security", "shield-check"],
+    ],
+  ],
+  [
+    "Reference",
+    [
+      ["reference/api", "REST API", "braces"],
+      ["reference/tools", "MCP tools", "blocks"],
+    ],
+  ],
+  [
+    "Guides",
+    [
+      ["guides/software-without-an-api", "Software without an API"],
+      ["guides/windows-to-python", "Windows apps with Python"],
+      ["guides/prevent-duplicate-submissions", "Prevent duplicate writes"],
+      ["guides/regression-tests", "Run regression tests"],
+      ["guides/migrate-rpa", "Migrate from UiPath"],
+      ["guides/rippling", "Rippling integrations"],
+      ["guides/choosing-an-integration", "Compare approaches"],
+    ],
+  ],
+]
+
+export const pages = groups.flatMap(([group, entries]) =>
+  entries.map(([key, label, icon]) => {
+    const raw = readFileSync("docs/" + key + ".md", "utf8").replaceAll("](" + origin + "/", "](/")
+    const [title, description] = raw.trim().split("\n\n")
+    return {
+      key,
+      group,
+      label,
+      icon,
+      title: title.replace(/^# /, ""),
+      description,
+      raw,
+      url: key === "index" ? "/" : "/" + key,
+    }
+  }),
+)
+
+const spec = JSON.parse(readFileSync("openapi.json"))
+const { tools } = JSON.parse(readFileSync("tools.json"))
+export function details(section) {
+  const groups = new Map()
+  function add(name, entry) {
+    if (!groups.has(name)) groups.set(name, [])
+    groups.get(name).push(entry)
+  }
+  if (section === "reference/api") {
+    for (const [path, methods] of Object.entries(spec.paths)) {
+      for (const [method, op] of Object.entries(methods)) {
+        const body = op.requestBody?.content ?? {}
+        const format = Object.keys(body)[0]
+        const schema = body[format]?.schema
+        const shape = schema?.$ref ? spec.components.schemas[schema.$ref.split("/").pop()] : schema
+        const id = op.operationId
+        const args = (op.parameters ?? []).map((p) => ({
+          name: p.name,
+          role: p.in,
+          required: p.required,
+          prop: p.schema,
+        }))
+        const response = Object.entries(op.responses).find(([key]) => key.startsWith("2"))
+        const success = response?.[1].content?.["application/json"]?.schema
+        const result = success?.$ref?.split("/").pop()
+        const summary = op.summary.replaceAll(" Api", " API")
+        const descriptor = {
+          id,
+          title: path,
+          method: method.toUpperCase(),
+          name: summary,
+          text: op.description ?? summary + ".",
+          schema: shape,
+          args,
+          format,
+          outcome: response
+            ? [response[0], result ?? "", response[1].description].filter(Boolean).join(" · ")
+            : "",
+          href: "/openapi.json#/paths/" + path.replaceAll("/", "~1") + "/" + method,
+        }
+        add(op.tags[0][0].toUpperCase() + op.tags[0].slice(1), descriptor)
+      }
+    }
+  } else if (section === "reference/tools") {
+    for (const tool of tools) {
+      const key = tool.name
+      const group =
+        key.includes("eval") || ["ever_failed", "upload_text"].includes(key)
+          ? "Evaluations"
+          : key.includes("portal") || key === "list_computers" || key === "get_template"
+            ? "Connections"
+            : key.includes("conversation") || key.includes("message") || key.includes("turn")
+              ? "Conversations"
+              : key.includes("specialist") ||
+                  key.includes("job") ||
+                  key.includes("case") ||
+                  ["get_teach", "get_procedure"].includes(key)
+                ? "Workspace"
+                : "Actions and tasks"
+      add(group, {
+        id: key,
+        title: key,
+        text: tool.description,
+        schema: tool.inputSchema,
+        method: "Tool",
+        args: [],
+        href: "/tools.json#/tools/" + tools.indexOf(tool),
+      })
+    }
+  }
+  return [...groups.entries()]
+}
+
+export function parameters(entry) {
+  const body = Object.entries(entry.schema?.properties ?? {}).map(([name, prop]) => ({
+    name,
+    prop,
+    role: entry.method === "Tool" ? "argument" : "body",
+    required: entry.schema?.required?.includes(name),
+  }))
+  return [...entry.args, ...body].map(({ name, role, prop, required }) => {
+    const p = prop.anyOf?.find((p) => p.type !== "null") ?? prop
+    const type = p.$ref?.split("/").pop() ?? p.type ?? "value"
+    return { name, role, type, required: !!required, note: prop.description ?? "" }
+  })
+}
+
+export function referenceMarkdown(entries) {
+  return entries
+    .map(
+      ([group, fields]) =>
+        "## " +
+        group +
+        "\n\n" +
+        fields
+          .map((entry) => {
+            const props = parameters(entry).map(
+              (p) =>
+                "- `" +
+                p.name +
+                "` (" +
+                p.role +
+                ", " +
+                p.type +
+                (p.required ? ", required" : "") +
+                ") " +
+                p.note,
+            )
+            return [
+              "### " + entry.method + " " + entry.title,
+              entry.text,
+              entry.format,
+              props.join("\n"),
+              entry.outcome,
+              "[Full schema](" + entry.href + ")",
+            ]
+              .filter(Boolean)
+              .join("\n\n")
+          })
+          .join("\n\n"),
+    )
+    .join("\n\n")
+}

@@ -1,0 +1,1449 @@
+{
+  "tools": [
+    {
+      "name": "get_task",
+      "description": "Read progress, a question or verified results for one task.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "portal_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.@-]*$"
+          },
+          "task_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.@-]*$"
+          }
+        },
+        "required": [
+          "portal_id",
+          "task_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "list_actions",
+      "description": "List available versions, input and output fields and effects.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "portal_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.@-]*$"
+          }
+        },
+        "required": [
+          "portal_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "list_files",
+      "description": "Get authenticated download paths for this job's published files.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "portal_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.@-]*$"
+          },
+          "task_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.@-]*$"
+          }
+        },
+        "required": [
+          "portal_id",
+          "task_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "cancel_task",
+      "description": "Stop a task. Completed changes remain.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "portal_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.@-]*$"
+          },
+          "task_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.@-]*$"
+          },
+          "request_id": {
+            "type": "string",
+            "pattern": "^[!-~]{1,128}$",
+            "description": "Unique per operation. Reuse this ID and the same arguments on a retry."
+          }
+        },
+        "required": [
+          "portal_id",
+          "task_id",
+          "request_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "reset_session",
+      "description": "Forget this case's handoff for the next job.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "session_key": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Session Key",
+            "type": "string"
+          },
+          "portal_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.@-]*$"
+          },
+          "request_id": {
+            "type": "string",
+            "pattern": "^[!-~]{1,128}$",
+            "description": "Unique per operation. Reuse this ID and the same arguments on a retry."
+          }
+        },
+        "required": [
+          "session_key",
+          "portal_id",
+          "request_id"
+        ],
+        "title": "Session"
+      },
+      "annotations": {
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "ask",
+      "description": "Run an instruction. Omit session_key for a fresh job.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "file_ids": {
+            "description": "Files from /api/v1/uploads. Available with personal access for cloud jobs.",
+            "items": {
+              "pattern": "^upl_[a-f0-9-]{32,64}$",
+              "type": "string"
+            },
+            "title": "File Ids",
+            "type": "array"
+          },
+          "instruction": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "title": "Instruction",
+            "type": "string"
+          },
+          "session_key": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Session Key"
+          },
+          "portal_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.@-]*$"
+          },
+          "request_id": {
+            "type": "string",
+            "pattern": "^[!-~]{1,128}$",
+            "description": "Unique per operation. Reuse this ID and the same arguments on a retry."
+          }
+        },
+        "required": [
+          "instruction",
+          "portal_id",
+          "request_id"
+        ],
+        "title": "Ask"
+      },
+      "annotations": {
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "list_portals",
+      "description": "List connected accounts in this workspace.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "list_computers",
+      "description": "Find a linked computer for an installed application.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "list_specialists",
+      "description": "Find specialists in this workspace, including connected portals.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_specialist",
+      "description": "Inspect a specialist and your access.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "specialist_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.@-]*$"
+          }
+        },
+        "required": [
+          "specialist_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_procedure",
+      "description": "Read this specialist's current procedure.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "specialist_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.@-]*$"
+          }
+        },
+        "required": [
+          "specialist_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_teach",
+      "description": "Read teaching questions and answers for this specialist.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "specialist_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.@-]*$"
+          }
+        },
+        "required": [
+          "specialist_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "case_overview",
+      "description": "See the specialist's case workload.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "specialist_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.@-]*$"
+          }
+        },
+        "required": [
+          "specialist_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_case",
+      "description": "Read a case visible to you.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "specialist_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.@-]*$"
+          },
+          "case_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.@-]*$"
+          }
+        },
+        "required": [
+          "specialist_id",
+          "case_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "list_jobs",
+      "description": "List recent jobs on this specialist's job board.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "specialist_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.@-]*$"
+          }
+        },
+        "required": [
+          "specialist_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_job",
+      "description": "Read a specialist job and its outcome.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "specialist_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.@-]*$"
+          },
+          "job_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.@-]*$"
+          }
+        },
+        "required": [
+          "specialist_id",
+          "job_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "job_evidence",
+      "description": "Inspect evidence for this job.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "specialist_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.@-]*$"
+          },
+          "job_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.@-]*$"
+          }
+        },
+        "required": [
+          "specialist_id",
+          "job_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "job_files",
+      "description": "List this job's published attachments.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "specialist_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.@-]*$"
+          },
+          "job_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.@-]*$"
+          }
+        },
+        "required": [
+          "specialist_id",
+          "job_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "connect_portal",
+      "description": "Connect a URL or app and map actions alongside a private test copy.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "$defs": {
+          "Parameter": {
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,63}$",
+                "title": "Name",
+                "type": "string"
+              },
+              "type": {
+                "enum": [
+                  "string",
+                  "integer",
+                  "number",
+                  "boolean",
+                  "object",
+                  "array"
+                ],
+                "title": "Type",
+                "type": "string"
+              },
+              "description": {
+                "minLength": 1,
+                "title": "Description",
+                "type": "string"
+              },
+              "required": {
+                "default": true,
+                "title": "Required",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "name",
+              "type",
+              "description"
+            ],
+            "title": "Parameter",
+            "type": "object"
+          },
+          "TemplateAction": {
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "pattern": "^[a-z][a-z0-9_]{0,47}$",
+                "title": "Name",
+                "type": "string"
+              },
+              "description": {
+                "maxLength": 1200,
+                "minLength": 1,
+                "title": "Description",
+                "type": "string"
+              },
+              "effect": {
+                "enum": [
+                  "read",
+                  "write"
+                ],
+                "title": "Effect",
+                "type": "string"
+              },
+              "inputs": {
+                "items": {
+                  "$ref": "#/$defs/Parameter"
+                },
+                "title": "Inputs",
+                "type": "array"
+              },
+              "outputs": {
+                "items": {
+                  "$ref": "#/$defs/Parameter"
+                },
+                "minItems": 1,
+                "title": "Outputs",
+                "type": "array"
+              },
+              "version": {
+                "default": 1,
+                "maximum": 2147483647,
+                "minimum": 1,
+                "title": "Version",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "name",
+              "description",
+              "effect",
+              "inputs",
+              "outputs"
+            ],
+            "title": "TemplateAction",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "template": {
+            "description": "Reusable action contracts to verify on this account. Supply only generic field descriptions.",
+            "items": {
+              "$ref": "#/$defs/TemplateAction"
+            },
+            "title": "Template",
+            "type": "array"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "maxLength": 2048,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "HTTPS entry page without sign-in tokens.",
+            "title": "Url"
+          },
+          "app_name": {
+            "anyOf": [
+              {
+                "maxLength": 160,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "App Name"
+          },
+          "device_id": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "A linked computer with the app already installed.",
+            "title": "Device Id"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "maxLength": 160,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Name"
+          },
+          "context": {
+            "default": "",
+            "description": "Which account, role and workflows matter. Never include credentials.",
+            "maxLength": 1600,
+            "title": "Context",
+            "type": "string"
+          },
+          "specialist_id": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Use a dedicated existing specialist. Omit to create one.",
+            "title": "Specialist Id"
+          },
+          "request_id": {
+            "type": "string",
+            "pattern": "^[!-~]{1,128}$",
+            "description": "Unique per operation. Reuse this ID and the same arguments on a retry."
+          }
+        },
+        "title": "ConnectPortal",
+        "required": [
+          "request_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "run_action",
+      "description": "Run an exact action version from list_actions. Poll get_task.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "file_ids": {
+            "description": "Files from /api/v1/uploads. Available with personal access for cloud jobs.",
+            "items": {
+              "pattern": "^upl_[a-f0-9-]{32,64}$",
+              "type": "string"
+            },
+            "title": "File Ids",
+            "type": "array"
+          },
+          "input": {
+            "additionalProperties": true,
+            "title": "Input",
+            "type": "object"
+          },
+          "session_key": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Session Key"
+          },
+          "portal_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.@-]*$"
+          },
+          "action": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.@-]*$"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "request_id": {
+            "type": "string",
+            "pattern": "^[!-~]{1,128}$",
+            "description": "Unique per operation. Reuse this ID and the same arguments on a retry."
+          }
+        },
+        "title": "Invoke",
+        "required": [
+          "portal_id",
+          "action",
+          "version",
+          "request_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "start_conversation",
+      "description": "Start a regular persistent conversation with a specialist.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "specialistId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Specialistid",
+            "type": "string"
+          },
+          "title": {
+            "default": "API conversation",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "request_id": {
+            "type": "string",
+            "pattern": "^[!-~]{1,128}$",
+            "description": "Unique per operation. Reuse this ID and the same arguments on a retry."
+          }
+        },
+        "required": [
+          "specialistId",
+          "request_id"
+        ],
+        "title": "ConversationBody"
+      },
+      "annotations": {
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "get_conversation",
+      "description": "Read an existing conversation.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "conversation_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.@-]*$"
+          }
+        },
+        "required": [
+          "conversation_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_messages",
+      "description": "Read the conversation's messages.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "conversation_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.@-]*$"
+          }
+        },
+        "required": [
+          "conversation_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_turn",
+      "description": "Read a specialist conversation turn.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "turn_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.@-]*$"
+          }
+        },
+        "required": [
+          "turn_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "message",
+      "description": "Continue a conversation. Send a unique turn_id and omit stream.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "message": {
+            "maxLength": 100000,
+            "minLength": 1,
+            "title": "Message",
+            "type": "string"
+          },
+          "turn_id": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "title": "Turn Id",
+            "type": "string"
+          },
+          "attachments": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "maxItems": 20,
+            "title": "Attachments",
+            "type": "array"
+          },
+          "timezone": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Timezone"
+          },
+          "executionTargetId": {
+            "anyOf": [
+              {
+                "maxLength": 160,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Executiontargetid"
+          },
+          "stream": {
+            "default": false,
+            "title": "Stream",
+            "type": "boolean"
+          },
+          "conversation_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.@-]*$"
+          },
+          "request_id": {
+            "type": "string",
+            "pattern": "^[!-~]{1,128}$",
+            "description": "Unique per operation. Reuse this ID and the same arguments on a retry."
+          }
+        },
+        "required": [
+          "message",
+          "turn_id",
+          "conversation_id",
+          "request_id"
+        ],
+        "title": "MessageBody"
+      },
+      "annotations": {
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "get_portal",
+      "description": "Inspect the connection, sign-in state, specialist and actions.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "portal_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.@-]*$"
+          }
+        },
+        "required": [
+          "portal_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_template",
+      "description": "Review reusable action contracts before connecting another account.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "portal_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.@-]*$"
+          }
+        },
+        "required": [
+          "portal_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "map_portal",
+      "description": "Inspect access, check any new template versions and update the test copy.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "$defs": {
+          "Parameter": {
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,63}$",
+                "title": "Name",
+                "type": "string"
+              },
+              "type": {
+                "enum": [
+                  "string",
+                  "integer",
+                  "number",
+                  "boolean",
+                  "object",
+                  "array"
+                ],
+                "title": "Type",
+                "type": "string"
+              },
+              "description": {
+                "minLength": 1,
+                "title": "Description",
+                "type": "string"
+              },
+              "required": {
+                "default": true,
+                "title": "Required",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "name",
+              "type",
+              "description"
+            ],
+            "title": "Parameter",
+            "type": "object"
+          },
+          "TemplateAction": {
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "pattern": "^[a-z][a-z0-9_]{0,47}$",
+                "title": "Name",
+                "type": "string"
+              },
+              "description": {
+                "maxLength": 1200,
+                "minLength": 1,
+                "title": "Description",
+                "type": "string"
+              },
+              "effect": {
+                "enum": [
+                  "read",
+                  "write"
+                ],
+                "title": "Effect",
+                "type": "string"
+              },
+              "inputs": {
+                "items": {
+                  "$ref": "#/$defs/Parameter"
+                },
+                "title": "Inputs",
+                "type": "array"
+              },
+              "outputs": {
+                "items": {
+                  "$ref": "#/$defs/Parameter"
+                },
+                "minItems": 1,
+                "title": "Outputs",
+                "type": "array"
+              },
+              "version": {
+                "default": 1,
+                "maximum": 2147483647,
+                "minimum": 1,
+                "title": "Version",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "name",
+              "description",
+              "effect",
+              "inputs",
+              "outputs"
+            ],
+            "title": "TemplateAction",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "template": {
+            "description": "Reusable action contracts to verify on this account. Supply only generic field descriptions.",
+            "items": {
+              "$ref": "#/$defs/TemplateAction"
+            },
+            "title": "Template",
+            "type": "array"
+          },
+          "portal_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.@-]*$"
+          },
+          "request_id": {
+            "type": "string",
+            "pattern": "^[!-~]{1,128}$",
+            "description": "Unique per operation. Reuse this ID and the same arguments on a retry."
+          }
+        },
+        "title": "ActionTemplate",
+        "required": [
+          "portal_id",
+          "request_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "add_action",
+      "description": "Describe a new action to map without performing it.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "instruction": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "title": "Instruction",
+            "type": "string"
+          },
+          "portal_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.@-]*$"
+          },
+          "request_id": {
+            "type": "string",
+            "pattern": "^[!-~]{1,128}$",
+            "description": "Unique per operation. Reuse this ID and the same arguments on a retry."
+          }
+        },
+        "required": [
+          "instruction",
+          "portal_id",
+          "request_id"
+        ],
+        "title": "Design"
+      },
+      "annotations": {
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "answer_task",
+      "description": "Answer a waiting task. Never enter credentials here.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "answer": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Answer",
+            "type": "string"
+          },
+          "portal_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.@-]*$"
+          },
+          "task_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.@-]*$"
+          },
+          "request_id": {
+            "type": "string",
+            "pattern": "^[!-~]{1,128}$",
+            "description": "Unique per operation. Reuse this ID and the same arguments on a retry."
+          }
+        },
+        "required": [
+          "answer",
+          "portal_id",
+          "task_id",
+          "request_id"
+        ],
+        "title": "AnswerBody"
+      },
+      "annotations": {
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "upload_text",
+      "description": "Stage unstructured text for an evaluation. Pass the returned upload_id in file_ids.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "text"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "change_evaluation",
+      "description": "Create or update the mock portal, seed records and find edge cases.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "file_ids": {
+            "description": "Files from /api/v1/uploads. Available with personal access for cloud jobs.",
+            "items": {
+              "pattern": "^upl_[a-f0-9-]{32,64}$",
+              "type": "string"
+            },
+            "title": "File Ids",
+            "type": "array"
+          },
+          "instruction": {
+            "anyOf": [
+              {
+                "maxLength": 3000,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Describe changes to the test copy. Omit to run the standard build with any supplied examples.",
+            "title": "Instruction"
+          },
+          "task_ids": {
+            "description": "Use finished asks or actions from this connection as test examples. Include corrections in instruction.",
+            "items": {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            },
+            "title": "Task Ids",
+            "type": "array"
+          },
+          "portal_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.@-]*$"
+          },
+          "request_id": {
+            "type": "string",
+            "pattern": "^[!-~]{1,128}$",
+            "description": "Unique per operation. Reuse this ID and the same arguments on a retry."
+          }
+        },
+        "title": "EvalChange",
+        "required": [
+          "portal_id",
+          "request_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "schedule_evaluation",
+      "description": "Set up repeating checks in Agent schedules.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "dataset_id": {
+            "pattern": "^[a-z0-9][a-z0-9._-]{1,79}(@[a-z0-9][a-z0-9_-]{0,39})?$",
+            "title": "Dataset Id",
+            "type": "string"
+          },
+          "every": {
+            "description": "Interval understood by Agent schedules, e.g. 24h or 7d.",
+            "minLength": 1,
+            "title": "Every",
+            "type": "string"
+          },
+          "portal_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.@-]*$"
+          },
+          "request_id": {
+            "type": "string",
+            "pattern": "^[!-~]{1,128}$",
+            "description": "Unique per operation. Reuse this ID and the same arguments on a retry."
+          }
+        },
+        "required": [
+          "dataset_id",
+          "every",
+          "portal_id",
+          "request_id"
+        ],
+        "title": "Check"
+      },
+      "annotations": {
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "list_evaluations",
+      "description": "List private evaluation environments, datasets and recent runs.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "specialist_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.@-]*$"
+          }
+        },
+        "required": [
+          "specialist_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "list_evaluation_cases",
+      "description": "Inspect current case IDs, expected outcomes and sources. Pass next_offset as offset for the next page.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "offset": {
+            "default": 0,
+            "minimum": 0,
+            "title": "Offset",
+            "type": "integer"
+          },
+          "limit": {
+            "default": 50,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "specialist_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.@-]*$"
+          },
+          "dataset_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.@-]*$"
+          }
+        },
+        "title": "EvaluationCasePage",
+        "required": [
+          "specialist_id",
+          "dataset_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "run_evaluation",
+      "description": "Run selected cases, a sample or Ever failed on the private copy.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "dataset_id": {
+            "pattern": "^[a-z0-9][a-z0-9._-]{1,79}(@[a-z0-9][a-z0-9_-]{0,39})?$",
+            "title": "Dataset Id",
+            "type": "string"
+          },
+          "case_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "maxLength": 200,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "maxItems": 5000,
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Case Ids"
+          },
+          "procedure_version": {
+            "anyOf": [
+              {
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Procedure Version"
+          },
+          "sample": {
+            "anyOf": [
+              {
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Sample"
+          },
+          "regression_revision": {
+            "anyOf": [
+              {
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Run Ever failed on this saved dataset revision. Omit case_ids for every regression on that revision.",
+            "title": "Regression Revision"
+          },
+          "specialist_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.@-]*$"
+          },
+          "request_id": {
+            "type": "string",
+            "pattern": "^[!-~]{1,128}$",
+            "description": "Unique per operation. Reuse this ID and the same arguments on a retry."
+          }
+        },
+        "required": [
+          "dataset_id",
+          "specialist_id",
+          "request_id"
+        ],
+        "title": "EvaluationRun"
+      },
+      "annotations": {
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "get_evaluation",
+      "description": "Get progress and scored results.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "specialist_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.@-]*$"
+          },
+          "run_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.@-]*$"
+          }
+        },
+        "required": [
+          "specialist_id",
+          "run_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "ever_failed",
+      "description": "List cases that have failed, including later passes.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "specialist_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.@-]*$"
+          },
+          "dataset_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.@-]*$"
+          }
+        },
+        "required": [
+          "specialist_id",
+          "dataset_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    }
+  ]
+}

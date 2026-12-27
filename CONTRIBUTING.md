@@ -1,0 +1,27 @@
+# Contribute to Zomma's clients and docs
+
+Changes should help someone complete a task. Start with the result a developer needs and show a runnable request, the expected result and one way it can fail. Use fictional data. Never commit credentials, actual job responses, screenshots with source records or a workspace export.
+
+## Develop locally
+
+1. Install Node.js 22 or later, Python 3.10 or later and Git. Run `npm ci --ignore-scripts`.
+2. Run `node cli.mjs demo`. For a longer integration session, `node cli.mjs serve` binds the local fixture to loopback.
+3. Run `npm run check`. This builds the static pages and checks the clients, OpenAPI, Markdown, internal links, CLI and example syntax.
+4. Run `npx playwright install chromium` once, then `npm run test:browser`. The test intercepts the docs origin with the built files. Use `DOCS_LIVE=1` only to verify a public docs deployment. The test sends no credentials.
+5. Run `node scripts/check-host.mjs` to verify the public site and content negotiation. Set `DOCS_HOST` to test an alternate deployment of the public docs.
+
+## Change a guide
+
+The source is Markdown under [docs](docs). The first heading is the title and the first paragraph is the page description. Add new pages to [the navigation](site/pages.mjs). Contiguous fenced examples with labels like `python [Python]` and `js [Node.js]` become a tab group. Each page has a Markdown URL, and the build generates the search index, sitemap, agent indexes and HTML. Do not edit generated files.
+
+Test copy buttons, mobile layout, keyboard navigation and both themes. The [social card](site/static/social.png) is rendered with `node scripts/cover.mjs` after the fonts and Chromium are installed.
+
+## Update a contract
+
+The public workspace schema is [openapi.json](openapi.json). It describes requests and common portal receipts. Keep operation paths, input shapes, required headers, action versions and MCP arguments consistent with the supported public API. Use [tools.json](tools.json) for the platform catalog. Only include generic public definitions. Never publish a customer's connection schema.
+
+The [sandbox](sandbox/index.mjs) deliberately supports a small read-only subset. It must never retrieve a secret, make a request to a workspace, or execute a real workflow. A permission-sensitive feature needs an explicit test of the denied path. Run both clients against the same practice record and use the official MCP SDK interoperability test.
+
+## Security
+
+Use [private reporting](SECURITY.md) for a suspected vulnerability. Use synthetic minimal reproductions in public issues and pull requests.

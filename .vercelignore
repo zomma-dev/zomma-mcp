@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.git/
+.env*
+**/.env*
+*.tgz
+**/__pycache__/
+.venv/
+.DS_Store
+.vercel/

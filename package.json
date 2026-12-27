@@ -1,0 +1,56 @@
+{
+  "name": "zomma-portals",
+  "version": "1.0.0",
+  "description": "Run and verify workflows on web portals and installed applications through Zomma. REST and MCP clients, a CLI and a synthetic order sandbox.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "homepage": "https://docs.zommalabs.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zomma-dev/zomma-mcp.git"
+  },
+  "license": "MIT",
+  "bin": {
+    "zomma": "./cli.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./zomma.d.mts",
+      "import": "./zomma.mjs"
+    },
+    "./mcp": "./mcp.mjs"
+  },
+  "files": [
+    "cli.mjs",
+    "mcp.mjs",
+    "zomma.mjs",
+    "zomma.d.mts",
+    "sandbox/",
+    "skills/",
+    "AGENTS.md"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.mjs && python3 -m unittest discover -s tests",
+    "build": "node scripts/build.mjs",
+    "demo": "node cli.mjs demo",
+    "check": "npm run build && npm test && tsc --noEmit --strict --module nodenext --target es2022 tests/client-types.mts && node scripts/check.mjs",
+    "test:browser": "node scripts/browser.mjs"
+  },
+  "devDependencies": {
+    "@apidevtools/swagger-parser": "13.1.0",
+    "@axe-core/playwright": "4.14.1",
+    "@fontsource-variable/geist": "6.0.0",
+    "@fontsource-variable/geist-mono": "6.0.0",
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
+    "lucide-static": "1.96.0",
+    "markdown-it": "15.2.1",
+    "prettier": "3.10.3",
+    "shiki": "4.8.2",
+    "simple-icons": "16.41.0",
+    "typescript": "7.1.2"
+  }
+}

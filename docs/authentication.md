@@ -1,0 +1,51 @@
+# Set up credentials
+
+There are two sign-ins. Your application uses a Zomma key. Zomma uses a separate login for the portal where the work happens. Keep the portal password out of your code, MCP arguments and agent conversation.
+
+## Choose a key
+
+| Goal | Credential | Where to get it |
+| --- | --- | --- |
+| Try a fictional order | None | [Sandbox](https://docs.zommalabs.com/sandbox) |
+| Connect accounts, map actions or run evaluations | Personal key with the relevant permissions | **Settings → API access** |
+| Call one customer's tools from a backend | App key pinned to one connection and selected action versions | **Manage connections → select a connection → Create app key** |
+
+A workspace admin must enable API access. For portal setup, use a workspace admin's personal key. Open **Settings → API access**, choose a name and expiration, then **Create key**. Save the secret once in your backend secret store. A key cannot issue another key or switch workspaces. If **Manage connections** is unavailable, [try the sandbox](https://docs.zommalabs.com/sandbox) while your workspace gets access.
+
+Configure these variables outside source control.
+
+| Variable | Value |
+| --- | --- |
+| `ZOMMA_API_URL` | The **API base URL** copied from Settings, ending in `/api/v1` |
+| `ZOMMA_API_KEY` | The personal or app key for this workspace |
+| `PORTAL_ID` | The connection ID, needed when addressing one portal |
+
+Use `Authorization: Bearer <key>` over HTTPS. For MCP, use the client's secret store or an environment variable reference. Do not paste the key into an agent chat, client bundle or URL. Use a trusted configuration for the origin. The docs domain is only for public examples.
+
+## Sign in to a portal
+
+If a specialist already has access, there is no extra step. Otherwise [connect the portal](https://docs.zommalabs.com/connect) and give a workspace admin the returned `login_setup_url`. This signed-in page opens the right connection. It confers no access by itself. If only `web_url` is present, open it and choose **Connect login**. The API does not issue an anonymous password form or accept login secrets.
+
+### Enter a new login
+
+1. Confirm the exact sign-in site. If the portal redirects to an identity provider, check its actual address and account.
+2. Choose **Enter login** to open a private form. If another person owns the account, choose **Create secure link** and send the one-time link to that person privately. The recipient needs no Zomma account. Treat this link as sensitive. The default expiry is seven days.
+3. Submit the credentials in the form and return to the open Zomma tab. The form saves the login in the workspace's connected 1Password vault and grants this specialist access. A Zomma-managed vault can be created where available.
+
+### Use your own 1Password
+
+If an admin already mapped the item, choose **Use a saved login** on the connection. Check both the account label and site before granting it to this specialist.
+
+To connect a vault for the first time, open **Settings → Integrations → 1Password → Connect your 1Password**. Create a [1Password service account](https://www.1password.dev/service-accounts/get-started) scoped to a dedicated vault. Give it **Read Items** and **Write Items** for saving new logins. Enter its token only in Settings, choose the item and map it to the sign-in site. Return to the connection to select it. You can also manage grants from the specialist's **Settings → Apps & logins**.
+
+> Connecting a vault and granting a login are separate. Limit the vault itself to items Zomma is allowed to access. Review existing mappings before changing vault providers.
+
+## Resume the same work
+
+Read the latest task first. If it asks for access, use **Tell Zomma to retry sign-in** or answer that task with a nonsecret confirmation. A completed `needs_login` map needs a fresh `map_portal` request. If the admin already restarted discovery, follow that task instead. A separate test copy can also ask a question.
+
+If a site asks for a human challenge, use the signed-in job page. Never send verification codes or session cookies through an API task.
+
+## Who can read passwords?
+
+Zomma's services can retrieve a granted login to sign in. Normal action and tool results do not return the password. In a managed vault, Zomma's 1Password administrators have vault access. With your own vault, your organization controls the service account and can revoke its access. Neither arrangement guarantees that only you can read the credential. See [security and revocation](https://docs.zommalabs.com/security).

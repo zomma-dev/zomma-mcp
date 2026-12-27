@@ -1,0 +1,50 @@
+import assert from "node:assert/strict"
+import { pages, origin } from "../site/pages.mjs"
+const host = process.env.DOCS_HOST || origin
+const checks = []
+for (const page of pages) {
+  for (const [url, accept, mime] of [
+    [page.url, "text/html", "text/html"],
+    [page.url, "text/markdown", "text/markdown"],
+    ["/" + page.key + ".md", "*/*", "text/markdown"],
+  ]) {
+    checks.push(async () => {
+      const res = await fetch(host + url, { redirect: "error", headers: { Accept: accept } })
+      assert.equal(res.status, 200, url)
+      assert.ok(
+        res.headers.get("content-type")?.startsWith(mime),
+        url + " asked for " + accept + ", received " + res.headers.get("content-type"),
+      )
+      const text = await res.text()
+      if (mime === "text/html") assert.ok(text.includes('rel="canonical" href="' + origin + page.url + '"'))
+      else assert.ok(text.startsWith("# " + page.title), "Unexpected Markdown for " + page.key)
+    })
+  }
+}
+for (const path of [
+  "/robots.txt",
+  "/sitemap.xml",
+  "/openapi.json",
+  "/api/v1/openapi.json",
+  "/llms.txt",
+  "/llms-full.txt",
+  "/SKILL.md",
+  "/AGENTS.md",
+  "/tools.json",
+  "/.well-known/skills/index.json",
+  "/.well-known/skills/zomma/SKILL.md",
+  "/zomma.py",
+  "/zomma.mjs",
+  "/zomma-portals-1.0.0.tgz",
+  "/social.png",
+]) {
+  checks.push(async () => {
+    const res = await fetch(host + path, { redirect: "error" })
+    assert.equal(res.status, 200, path)
+    assert.ok(!res.headers.get("content-type").includes("text/html"))
+    if (path.endsWith(".json")) await res.json()
+    else assert.ok((await res.arrayBuffer()).byteLength > 40)
+  })
+}
+for (let i = 0; i < checks.length; i += 6) await Promise.all(checks.slice(i, i + 6).map((fn) => fn()))
+console.log(`${checks.length} public responses verified at ${host}`)

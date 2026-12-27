@@ -1,0 +1,132 @@
+{
+  "template": [
+    {
+      "name": "get_docket",
+      "version": 1,
+      "effect": "read",
+      "description": "Look up a known civil case in the connected court. Return the public docket in entry order and identify any gaps. Do not incur a fee.",
+      "inputs": [
+        {
+          "name": "case_number",
+          "type": "string",
+          "description": "Civil case number, including punctuation."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "case_number",
+          "type": "string",
+          "description": "Civil case number, including punctuation."
+        },
+        {
+          "name": "caption",
+          "description": "Case title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "entries",
+          "description": "Docket entries with entry number, filing date and description.",
+          "type": "array",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "list_documents",
+      "version": 1,
+      "effect": "read",
+      "description": "List the documents for one filing, including restricted or unavailable items. Do not open restricted material or incur a fee.",
+      "inputs": [
+        {
+          "name": "case_number",
+          "type": "string",
+          "description": "Civil case number, including punctuation."
+        },
+        {
+          "name": "entry",
+          "type": "string",
+          "description": "Docket entry number as printed."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "case_number",
+          "type": "string",
+          "description": "Civil case number, including punctuation."
+        },
+        {
+          "name": "entry",
+          "type": "string",
+          "description": "Docket entry number as printed."
+        },
+        {
+          "name": "documents",
+          "description": "One item per main document or attachment with its identifier, label and public, restricted or unavailable status.",
+          "type": "array",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "build_packet",
+      "version": 1,
+      "effect": "read",
+      "description": "Collect only missing, free public PDFs for one filing. Preserve the originals. Publish a ZIP with these PDFs and a CSV index recording each identifier, title, status and file name. Account for every item, including existing, restricted, unavailable or billable items. Do not incur fees or access restricted material.",
+      "inputs": [
+        {
+          "name": "case_number",
+          "type": "string",
+          "description": "Civil case number, including punctuation."
+        },
+        {
+          "name": "entry",
+          "type": "string",
+          "description": "Docket entry number as printed."
+        },
+        {
+          "name": "already_have",
+          "description": "Document identifiers already collected. Leave their PDFs out of this ZIP.",
+          "type": "array",
+          "required": false
+        },
+        {
+          "name": "matter_ref",
+          "description": "Optional matter reference to prefix the filenames.",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "case_number",
+          "type": "string",
+          "description": "Civil case number, including punctuation."
+        },
+        {
+          "name": "entry",
+          "type": "string",
+          "description": "Docket entry number as printed."
+        },
+        {
+          "name": "index",
+          "description": "One item per document including identifier, title, disposition and filename if included.",
+          "type": "array",
+          "required": true
+        },
+        {
+          "name": "filename",
+          "description": "Published ZIP filename.",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "fee_cents",
+          "description": "Total fees incurred in US cents. This action only works with free records.",
+          "type": "integer",
+          "required": true
+        }
+      ]
+    }
+  ]
+}

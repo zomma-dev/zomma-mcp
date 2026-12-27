@@ -1,0 +1,79 @@
+{
+  "template": [
+    {
+      "name": "get_order",
+      "version": 1,
+      "effect": "read",
+      "description": "Read the selected order and its receipt ledger without posting anything.",
+      "inputs": [
+        {
+          "name": "order_id",
+          "type": "string",
+          "description": "Purchase order number."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "ordered",
+          "type": "integer",
+          "description": "Total units ordered."
+        },
+        {
+          "name": "received",
+          "type": "integer",
+          "description": "Total units received."
+        },
+        {
+          "name": "remaining",
+          "type": "integer",
+          "description": "Outstanding units."
+        },
+        {
+          "name": "receipts",
+          "type": "array",
+          "description": "Recorded receipts with reference, number and quantity."
+        }
+      ]
+    },
+    {
+      "name": "receive_goods",
+      "version": 1,
+      "effect": "write",
+      "description": "Post one delivery to a practice purchase order. Inspect the outstanding units and check for an existing delivery reference first. Reuse a matching receipt without posting again. Stop on a conflict or excess quantity. Verify the receipt in the updated ledger and the new balance.",
+      "inputs": [
+        {
+          "name": "order_id",
+          "type": "string",
+          "description": "Purchase order number."
+        },
+        {
+          "name": "reference",
+          "type": "string",
+          "description": "Unique delivery reference."
+        },
+        {
+          "name": "quantity",
+          "type": "integer",
+          "description": "Whole units delivered."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "receipt",
+          "type": "string",
+          "description": "Receipt number in the ledger."
+        },
+        {
+          "name": "remaining",
+          "type": "integer",
+          "description": "Outstanding units after this delivery."
+        },
+        {
+          "name": "already_received",
+          "type": "boolean",
+          "description": "True if this exact receipt already existed."
+        }
+      ]
+    }
+  ]
+}

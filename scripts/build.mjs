@@ -1,0 +1,162 @@
+import { createHash } from "node:crypto"
+import { execFileSync } from "node:child_process"
+import { copyFileSync, cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
+import { dirname } from "node:path"
+import { pages, groups, repo, origin, details, referenceMarkdown } from "../site/pages.mjs"
+import { render } from "../site/render.mjs"
+
+const read = (file) => readFileSync(file, "utf8")
+const write = (path, text) => {
+  mkdirSync(dirname("dist/" + path), { recursive: true })
+  writeFileSync("dist/" + path, text)
+}
+rmSync("dist", { recursive: true, force: true })
+cpSync("site/static", "dist", { recursive: true })
+for (const [file, dest] of [
+  ["@fontsource-variable/geist/files/geist-latin-wght-normal.woff2", "sans.woff2"],
+  ["@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2", "mono.woff2"],
+])
+  copyFileSync("node_modules/" + file, "dist/" + dest)
+const notices = [
+  "@fontsource-variable/geist/LICENSE",
+  "@fontsource-variable/geist-mono/LICENSE",
+  "lucide-static/LICENSE",
+  "simple-icons/LICENSE.md",
+]
+write("third-party-notices.txt", notices.map((f) => f + "\n\n" + read("node_modules/" + f)).join("\n\n"))
+
+const skill = read("skills/zomma/SKILL.md")
+const skillDesc = skill
+  .split("\n")
+  .find((l) => l.startsWith("description: "))
+  .slice(13)
+const downloads = [
+  "zomma.mjs",
+  "zomma.d.mts",
+  "mcp.mjs",
+  "AGENTS.md",
+  "openapi.json",
+  "tools.json",
+  "examples/receiving.json",
+  "examples/court.json",
+]
+for (const file of downloads) write(file, read(file))
+write("SKILL.md", skill)
+write("CLAUDE.md", read("AGENTS.md"))
+write(".well-known/skills/zomma/SKILL.md", skill)
+write(
+  ".well-known/skills/index.json",
+  JSON.stringify({ skills: [{ name: "zomma", description: skillDesc, files: ["SKILL.md"] }] }),
+)
+write("zomma.py", read("python/zomma.py"))
+write("order.py", read("examples/order.py"))
+write("order.mjs", read("examples/order.mjs").replace("../zomma.mjs", "./zomma.mjs"))
+write("order-mcp.mjs", read("examples/order-mcp.mjs").replace("../mcp.mjs", "./mcp.mjs"))
+write("order_mcp.py", read("examples/order_mcp.py"))
+
+const header = `# Zomma
+
+> Zomma gives developers and agents a REST API and MCP tools for work in web portals and installed desktop apps. Use a vendor API when it covers the task. The public read-only sandbox needs no key. Real jobs require an enabled workspace.
+
+## Start here
+
+- [Agent quickstart](${origin}/agent-quickstart.md): build and verify an order lookup, then connect an authorized account.
+- [Skill](${origin}/SKILL.md): reusable instructions for coding agents.
+- [Project instructions](${origin}/AGENTS.md): short repository snippet.
+- [Public repository](${repo}): clients, examples, CLI, docs and local sandbox.
+- [Workspace OpenAPI](${origin}/openapi.json): reference snapshot. Use the workspace host from Settings, never send keys here.
+- [MCP schemas](${origin}/tools.json): platform tools and their input fields.
+- [Sandbox OpenAPI](${origin}/api/v1/openapi.json): executable fictional purchase orders.
+- [Full documentation](${origin}/llms-full.txt): all guides as Markdown.
+`
+const urls = new Map(pages.map((p) => [p.url, "/" + p.key + ".md"]))
+const search = []
+const docs = []
+for (const page of pages) {
+  const { key, raw, title, group, url, description } = page
+  const entries = details(key)
+  const copy = raw
+    .replace(
+      "<!-- interactive -->",
+      "Run [the working HTTP example](/quickstart) or [connect a sandbox MCP client](/mcp). Verify the result for PO-417 is 3 units outstanding.",
+    )
+    .replace(/<!-- (operations|tools) -->/, () => referenceMarkdown(entries))
+    .replace(/\]\((\/[^)]*)\)/g, (_, relative) => {
+      const [path, fragment] = relative.split("#")
+      return "](" + origin + (urls.get(path) ?? path) + (fragment ? "#" + fragment : "") + ")"
+    })
+    .replace(/^```(\w+) \[.*\]$/gm, "```$1")
+  docs.push(copy.trim())
+  write(key === "index" ? "pages/index.md" : key + ".md", copy)
+  write("pages/" + key + ".html", render(page, entries))
+  search.push({
+    title,
+    subtitle: page.group + " · " + page.label,
+    url,
+    text: page.label + " " + description + " " + raw,
+  })
+  for (const [name, items] of entries) {
+    for (const item of items)
+      search.push({
+        title: item.method + " " + item.title,
+        subtitle: name + " · " + item.text,
+        url: url + "#" + item.id,
+        text: item.id + " " + item.text + " " + Object.keys(item.schema?.properties ?? {}).join(" "),
+      })
+  }
+}
+write("search.json", JSON.stringify(search))
+write(
+  "llms.txt",
+  header +
+    groups
+      .map(
+        ([name]) =>
+          "\n## " +
+          name +
+          "\n\n" +
+          pages
+            .filter((p) => p.group === name)
+            .map((p) => `- [${p.title}](${origin}/${p.key}.md): ${p.description}`)
+            .join("\n") +
+          "\n",
+      )
+      .join(""),
+)
+write("llms-full.txt", header + "\n" + docs.join("\n\n---\n\n") + "\n")
+write(
+  "sitemap.xml",
+  '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    pages.map((p) => "  <url><loc>" + origin + p.url + "</loc></url>").join("\n") +
+    "\n</urlset>\n",
+)
+write(
+  "robots.txt",
+  "User-agent: *\nAllow: /\nDisallow: /api/\nAllow: /api/v1/openapi.json\n\nSitemap: " +
+    origin +
+    "/sitemap.xml\n",
+)
+write(
+  "404.html",
+  '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Page not found | Zomma Docs</title><link rel="stylesheet" href="/styles.css"><main><article><h1>Page not found</h1><p>Try the <a href="/">docs home</a>, <a href="/agent-quickstart">agent quickstart</a> or <a href="/reference/api">API reference</a>.</p></article></main></html>',
+)
+
+const tarball = execFileSync("npm", ["pack", "--silent", "--ignore-scripts", "--pack-destination", "dist"], {
+  encoding: "utf8",
+}).trim()
+write(
+  "SHA256SUMS",
+  [tarball, ...downloads, "zomma.py", "order.py", "order.mjs", "order-mcp.mjs", "order_mcp.py", "SKILL.md"]
+    .map(
+      (file) =>
+        createHash("sha256")
+          .update(readFileSync("dist/" + file))
+          .digest("hex") +
+        "  " +
+        file,
+    )
+    .join("\n") + "\n",
+)
+console.log(
+  "Built " + pages.length + " HTML and Markdown pages, " + search.length + " search entries and " + tarball,
+)
