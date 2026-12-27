@@ -18,11 +18,11 @@ Read https://docs.zommalabs.com/guides/rippling.md. Build a Python tool for a se
 
 ## Test without a key
 
-Download [checklist.py](https://docs.zommalabs.com/examples/checklist.py) and the [Python client](https://docs.zommalabs.com/zomma.py) into an empty folder. These commands use local examples. They never send a worker ID to a public API.
+[Download the checklist starter](https://docs.zommalabs.com/checklist-starter.zip) and open the extracted `zomma-checklist` folder. You need Python 3.10 or later. The included tests use simulated REST and MCP responses and run offline with no dependencies. They check the worker ID, evidence and access errors.
 
 ```bash
-curl -fsSLO https://docs.zommalabs.com/zomma.py
-curl -fsSLO https://docs.zommalabs.com/examples/checklist.py
+python3 -m unittest discover -s tests
+cd examples
 python3 checklist.py W-101
 python3 checklist.py W-102
 python3 checklist.py W-103
@@ -40,7 +40,7 @@ The last command exits 2 on purpose. A missing worker, denied permission, sign-i
 
 Use this step to verify a real Zomma desktop job in an enabled workspace. Connecting the practice page starts discovery and a private test copy and uses workspace resources. Skip this step for a local demo.
 
-Download the [action definition](https://docs.zommalabs.com/examples/equipment.json) as `equipment.json` beside the client. With a personal admin key, use the [workspace API address](https://docs.zommalabs.com/authentication) and a fresh request ID. Use the same ID only for a retry of this exact request.
+Stay in the starter’s `examples` folder. It includes [the action definition](https://docs.zommalabs.com/examples/equipment.json), [checklist.py](https://docs.zommalabs.com/examples/checklist.py) and the [Python client](https://docs.zommalabs.com/zomma.py). With a personal admin key, use the [workspace API address](https://docs.zommalabs.com/authentication) and a fresh request ID. Use the same ID only for a retry of this exact request.
 
 ```python [Python REST]
 import json
@@ -86,10 +86,9 @@ On the practice connection, choose **Copy setup for agent**. Keep the exact `ZOM
 python3 checklist.py W-101 --workspace
 ```
 
-For Python MCP, keep the two files from the offline exercise and add [checklist_mcp.py](https://docs.zommalabs.com/examples/checklist_mcp.py). It uses the official Python MCP SDK to initialize a session, discover tools, verify the action contract, call the tool and fetch its task. Install the SDK inside a virtual environment. Choose one transport for a lookup. Running both examples with different IDs creates two jobs.
+For Python MCP, use the included [checklist_mcp.py](https://docs.zommalabs.com/examples/checklist_mcp.py). It uses the official Python MCP SDK to initialize a session, discover tools, verify the action contract, call the tool and fetch its task. Install the SDK inside a virtual environment. Choose one transport for a lookup. Running both examples with different IDs creates two jobs.
 
 ```bash [Python MCP]
-curl -fsSLO https://docs.zommalabs.com/examples/checklist_mcp.py
 python3 -m pip install 'mcp>=1.25,<2'
 python3 checklist_mcp.py W-101 --workspace
 ```

@@ -1,4 +1,6 @@
 import assert from "node:assert/strict"
+import { createHash } from "node:crypto"
+import { readFileSync } from "node:fs"
 import { pages, origin, searchHeader } from "../site/pages.mjs"
 const host = process.env.DOCS_HOST || origin
 const checks = []
@@ -21,41 +23,42 @@ for (const page of pages) {
     })
   }
 }
+// Check every downloadable file against the local build, including all SDK dependencies.
+const manifest = readFileSync("dist/SHA256SUMS", "utf8")
+const assets = new Map(
+  manifest
+    .trim()
+    .split("\n")
+    .map((line) => {
+      const [hash, name] = line.split("  ")
+      return ["/" + name, hash]
+    }),
+)
 for (const path of [
+  ...assets.keys(),
+  "/SHA256SUMS",
   "/robots.txt",
   "/search.js",
   "/sitemap.xml",
-  "/openapi.json",
   "/api/v1/openapi.json",
   "/llms.txt",
   "/llms-full.txt",
-  "/SKILL.md",
-  "/AGENTS.md",
-  "/tools.json",
   "/.well-known/api-catalog",
   "/.well-known/apis.json",
   "/.well-known/skills/index.json",
   "/.well-known/skills/zomma/SKILL.md",
-  "/zomma.py",
-  "/zomma.mjs",
-  "/mcp.d.mts",
-  "/order.py",
-  "/order_mcp.py",
-  "/order.mjs",
-  "/order-mcp.mjs",
-  "/order-mcp.mts",
-  "/order-starter.zip",
-  "/examples/equipment.json",
-  "/examples/checklist.py",
-  "/examples/checklist_mcp.py",
-  "/zomma-portals-1.0.2.tgz",
   "/social.png",
 ]) {
   checks.push(async () => {
     const res = await fetch(host + path, { redirect: "error" })
     assert.equal(res.status, 200, path)
     assert.ok(!res.headers.get("content-type").includes("text/html"))
-    if (path === "/.well-known/api-catalog") {
+    if (path === "/SHA256SUMS") assert.equal(await res.text(), manifest)
+    else if (assets.has(path)) {
+      const data = new Uint8Array(await res.arrayBuffer())
+      assert.equal(createHash("sha256").update(data).digest("hex"), assets.get(path), path)
+      if (path.endsWith(".json")) JSON.parse(new TextDecoder().decode(data))
+    } else if (path === "/.well-known/api-catalog") {
       assert.ok(res.headers.get("content-type")?.startsWith("application/linkset+json"))
       const catalog = await res.json()
       assert.deepEqual(

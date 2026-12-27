@@ -8,7 +8,7 @@ Changes should help someone complete a task. Start with the result a developer n
 2. Run `node cli.mjs demo`. For a longer integration session, `node cli.mjs serve` binds the local fixture to loopback.
 3. Run `npm run check`. This builds the static pages and checks the clients, OpenAPI, Markdown, internal links, CLI and example syntax.
 4. Run `npx playwright install chromium` once, then `npm run test:browser`. The test intercepts the docs origin with the built files. Use `DOCS_LIVE=1` only to verify a public docs deployment. The test sends no credentials.
-5. Run `node scripts/check-host.mjs` to verify the public site and content negotiation. Set `DOCS_HOST` to test an alternate deployment of the public docs.
+5. After building the published revision, run `node scripts/check-host.mjs` to verify public page formats and all downloadable files against your local checksums. Set `DOCS_HOST` to test an alternate deployment of the public docs.
 
 ## Change a guide
 

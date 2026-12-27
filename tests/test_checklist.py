@@ -3,9 +3,9 @@ from pathlib import Path
 import sys
 import unittest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "python"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "examples"))
+from checklist import lookup, practice
 from zomma import Zomma, ZommaError
-from examples.checklist import lookup, practice
 
 
 class Practice:

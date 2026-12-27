@@ -96,7 +96,7 @@ const header = `# Zomma
 ## Start here
 
 - [Agent quickstart](${origin}/agent-quickstart.md): build and verify an order lookup, then connect an authorized account.
-- [Read-only checklist](${origin}/guides/rippling.md): build a custom workflow using a fictional onboarding portal. Keep unknown results distinct from incomplete records.
+- [Read-only checklist](${origin}/guides/rippling.md): [download the starter](${origin}/checklist-starter.zip) for a fictional onboarding portal. Test REST and MCP offline.
 - [Order starter](${origin}/order-starter.zip): five runnable clients with a [README](${repo}/tree/main/examples). No secrets or account required.
 - [Python REST example](${origin}/order.py) with [client](${origin}/zomma.py) and [TypeScript MCP example](${origin}/order-mcp.mts) with [setup](${origin}/mcp.md#run-a-client).
 - [Search the docs](${origin}/.well-known/search?q=1Password): GET \`/.well-known/search?q={query}\` for Markdown results. Never submit private data or credentials.
@@ -197,7 +197,7 @@ const tarball = execFileSync("npm", ["pack", "--silent", "--ignore-scripts", "--
 }).trim()
 write(
   "SHA256SUMS",
-  [tarball, ...downloads, "zomma.py", "order.py", "order.mjs", "order-mcp.mjs", "order-mcp.mts", "order_mcp.py", "order-starter.zip", "SKILL.md"]
+  [tarball, ...downloads, "zomma.py", "order.py", "order.mjs", "order-mcp.mjs", "order-mcp.mts", "order_mcp.py", "order-starter.zip", "checklist-starter.zip", "SKILL.md"]
     .map(
       (file) =>
         createHash("sha256")

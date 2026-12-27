@@ -29,6 +29,15 @@ jobs:
           cd zomma-orders
           python -c 'from order import lookup'
           node --input-type=module -e 'import {lookup} from "./order-mcp.mts"'
+      - name: Run offline REST and MCP checks from the checklist download
+        run: |
+          cd "$(mktemp -d)"
+          python -m zipfile -e "$GITHUB_WORKSPACE/dist/checklist-starter.zip" .
+          cd zomma-checklist
+          python -m unittest discover -s tests
+          cd examples
+          python checklist.py W-101
+          python checklist_mcp.py W-102
       - name: Install both packages as a consumer
         run: |
           python -m pip wheel --no-deps --wheel-dir dist .

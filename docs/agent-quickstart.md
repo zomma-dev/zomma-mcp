@@ -8,6 +8,8 @@ For a first protocol check, use the fictional orders below. For other workflows,
 
 For onboarding, read the [equipment guide](https://docs.zommalabs.com/guides/rippling.md). The example uses a separate fictional portal. If the checklist is inside Rippling, use a supported API or approved report. Do not ask for a personal login or automate its UI without express permission. Return unknown if the required data is unavailable.
 
+[Download the checklist starter](https://docs.zommalabs.com/checklist-starter.zip) into an empty directory. Run `python3 -m zipfile -e checklist-starter.zip .`, then `cd zomma-checklist` and `python3 -m unittest discover -s tests`. The tests exercise both clients offline. Reuse the files in `examples/` in your integration. For individual downloads, choose the requested transport.
+
 - **Python REST**. Download [checklist.py](https://docs.zommalabs.com/examples/checklist.py) and [zomma.py](https://docs.zommalabs.com/zomma.py) for local tests and the workspace client.
 - **Python MCP**. Also download [checklist_mcp.py](https://docs.zommalabs.com/examples/checklist_mcp.py) and use its `lookup(session, worker_id, request_id)`. MCP uses `session.list_tools()` and `session.call_tool()`. The REST client's `portal.run()` uses HTTP directly.
 - **Verification**. Keep the requested protocol and say which calls were tested offline. Wrong worker IDs, missing records, absent evidence and denied access mean unknown (`completed: null`). Only a verified pending record can return false. Run the inaccessible case too. Discover the action on the authorized account before calling it.
@@ -28,7 +30,7 @@ python3 order.py PO-000
 
 ```bash [TypeScript MCP]
 for file in zomma.mjs zomma.d.mts mcp.mjs mcp.d.mts order-mcp.mts; do
-  curl -fsSLO "https://docs.zommalabs.com/$file"
+  curl --retry 3 -fsSLO "https://docs.zommalabs.com/$file" || exit 1
 done
 node order-mcp.mts PO-417
 node order-mcp.mts PO-419
