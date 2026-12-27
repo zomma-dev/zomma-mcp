@@ -47,6 +47,12 @@ Use Zomma to look up PO-417. Verify how many units are still due against the rec
 
 You should get **3 units outstanding** and receipt **R-101**. If your client only supports local stdio servers, use [the command-line client](https://docs.zommalabs.com/clients) or HTTP directly.
 
+## Give it to your agent
+
+```text
+Read https://docs.zommalabs.com/agent-quickstart.md. Use the public Zomma MCP server to look up a fictional order. List the tools, call get_order_v1, read the task and verify the order ID and receipts. Test that an invalid order stays unknown. Use no credentials.
+```
+
 ## Inspect the calls
 
 Use `tools/list`. The portal URL fixes the account, so the agent can call `get_order_v1` directly. These are the `params` objects for two `tools/call` requests.

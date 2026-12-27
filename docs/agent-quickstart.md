@@ -2,10 +2,15 @@
 
 Use Zomma to integrate a web portal or installed app. If the user has a connection, ask for **Copy setup for agent**. Never guess a workspace address or ask for a secret in chat.
 
-Choose the example that matches the task.
+For a first protocol check, use the fictional orders below. For other workflows, confirm the account permits automation and inspect the connection’s action schema.
 
-- **A custom workflow**, such as onboarding, HR or Rippling. Read the [custom action guide](https://docs.zommalabs.com/guides/rippling.md) first. Download [checklist.py](https://docs.zommalabs.com/examples/checklist.py) and [zomma.py](https://docs.zommalabs.com/zomma.py) for Python REST and local tests. **For Python MCP also download [checklist_mcp.py](https://docs.zommalabs.com/examples/checklist_mcp.py)** and use its `lookup(session, worker_id, request_id)`. MCP uses `session.list_tools()` and `session.call_tool()`. The REST client's `portal.run()` uses HTTP directly. Keep the requested protocol and say which calls were tested offline. Wrong worker IDs, missing records, absent evidence and denied access mean unknown (`completed: null`). Only a verified pending record can return false. Run the inaccessible case too. Discover the action on the authorized account before calling it.
-- **Orders or a first protocol test**. Run the public sandbox below. It only accepts fictional orders.
+## Build a custom checklist
+
+For onboarding, read the [equipment guide](https://docs.zommalabs.com/guides/rippling.md). The example uses a separate fictional portal. If the checklist is inside Rippling, use a supported API or approved report. Do not ask for a personal login or automate its UI without express permission. Return unknown if the required data is unavailable.
+
+- **Python REST**. Download [checklist.py](https://docs.zommalabs.com/examples/checklist.py) and [zomma.py](https://docs.zommalabs.com/zomma.py) for local tests and the workspace client.
+- **Python MCP**. Also download [checklist_mcp.py](https://docs.zommalabs.com/examples/checklist_mcp.py) and use its `lookup(session, worker_id, request_id)`. MCP uses `session.list_tools()` and `session.call_tool()`. The REST client's `portal.run()` uses HTTP directly.
+- **Verification**. Keep the requested protocol and say which calls were tested offline. Wrong worker IDs, missing records, absent evidence and denied access mean unknown (`completed: null`). Only a verified pending record can return false. Run the inaccessible case too. Discover the action on the authorized account before calling it.
 
 ## Run a check without a key
 

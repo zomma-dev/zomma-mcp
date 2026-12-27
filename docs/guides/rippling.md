@@ -1,12 +1,20 @@
 # Check an onboarding step with Rippling and Zomma
 
-Keep using [Rippling’s API](https://developer.rippling.com/documentation/rest-api) for the data it provides. If an authorized user can see a required checklist only in the admin portal, use one read-only Zomma action to check it.
+Use [Rippling’s API](https://developer.rippling.com/documentation/rest-api) for worker IDs. This example uses Zomma to check a separate, fictional equipment portal and distinguish a pending checklist from missing access.
 
 ## Decide what needs the screen
 
-Suppose an onboarding assistant already has a worker ID. It needs to know whether a new hire has signed off on their equipment. Check [API access](https://developer.rippling.com/documentation/rest-api/essentials/how-to-get-api-access), [token permissions](https://developer.rippling.com/documentation/rest-api/essentials/api-tokens) and reports first. The example assumes the remaining step is visible only in the interface for this role.
+If the checklist lives inside Rippling, check [API access](https://developer.rippling.com/documentation/rest-api/essentials/how-to-get-api-access), [custom objects](https://developer.rippling.com/documentation/rest-api/guides/customobjects) and approved reports first. If the field is unavailable, return **unknown** and ask your administrator about a supported integration.
+
+> Rippling’s [customer terms](https://app.rippling.com/tos) and [user terms](https://app.rippling.com/legal/user) restrict automated access and sharing personal logins. Do not give Zomma a person’s Rippling credentials. Keep automated access to the Rippling interface out of the workflow unless your agreement expressly permits it. Check the [current terms](https://www.rippling.com/legal) with your administrator.
 
 The [practice portal](https://docs.zommalabs.com/examples/onboarding.html) is fictional. It has three records and no sign-in. It illustrates the decision your application needs to make. Nothing on that page connects to Rippling.
+
+## Give it to your agent
+
+```text
+Read https://docs.zommalabs.com/guides/rippling.md. Build a Python tool for a separate equipment portal using Zomma. Test complete, pending, restricted and wrong-worker cases with fictional data. Only report false for a verified pending record. Leave Rippling and real accounts untouched.
+```
 
 ## Test without a key
 
@@ -104,9 +112,9 @@ Expect a successful task with `result.worker_id` equal to `W-101`, `result.statu
 
 ## Connect your own account
 
-Use an authorized test tenant. Have an admin [connect the portal](https://docs.zommalabs.com/connect) with the approved entry URL. Give them the returned `login_setup_url`. They can choose **Enter login** for the private 1Password form or **Use a saved login**. See [connecting your own vault](https://docs.zommalabs.com/authentication#use-your-own-1password). Never ask for a password in chat.
+For a separate equipment system that permits automation, start with a read-only test account. Have an admin [connect the portal](https://docs.zommalabs.com/connect) with the approved entry URL. Give them the returned `login_setup_url`. They can choose **Enter login** for the private 1Password form or **Use a saved login**. See [connecting your own vault](https://docs.zommalabs.com/authentication#use-your-own-1password). Never ask for a password in chat.
 
-Read the account’s actual schema. Zomma has no universal preinstalled Rippling action. If an existing action does not cover the task, use [add_action](https://docs.zommalabs.com/actions) with an instruction like this.
+Read the equipment portal’s actual schema. If an existing action does not cover the task, use [add_action](https://docs.zommalabs.com/actions) with an instruction like this.
 
 ```text
 Look up one worker by exact worker_id. Return the worker_id shown on the matched record, the equipment checklist status and source_ref. Never echo the input as proof. Use complete or pending only when the record explicitly supports it. If hidden, missing or ambiguous, return unknown. Never edit the profile or send a notification.

@@ -81,6 +81,12 @@ HTTP 202 means Zomma accepted the request. Read the task ID from `id`. Once `sta
 
 Check the task ID against the receipt and `order_id` against the order you asked for. The receipts add up to 69 units. Subtract that from 72 ordered to verify the three outstanding units. Run `PO-419` with a new request ID to check that your application displays **0**, even if it normally hides empty values.
 
+## Give it to your agent
+
+```text
+Read https://docs.zommalabs.com/agent-quickstart.md. Use REST to add a verified purchase order lookup in this project’s language. Test partial, complete and invalid orders in the public sandbox. Do not use real credentials or accounts.
+```
+
 ## Move to a real workspace
 
 On a connection, **Copy setup for agent** gives you the exact endpoints without a key. If you are setting up the connection yourself, [get the workspace address](https://docs.zommalabs.com/authentication#give-your-agent-the-right-settings) first. Leave it blank until you have it.

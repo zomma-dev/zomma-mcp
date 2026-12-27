@@ -90,7 +90,7 @@ const prompt = $("#agent-prompt")
 if (prompt)
   prompt.onclick = async () => {
     try {
-      await navigator.clipboard.writeText($(".plain code").textContent)
+      await navigator.clipboard.writeText($("#give-it-to-your-agent ~ .code-block .plain code").textContent)
       announce("Agent prompt copied")
     } catch {
       location.hash = "give-it-to-your-agent"

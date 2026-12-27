@@ -232,7 +232,7 @@ ${brand}</div>${controls}</div></header>
     <div class="meta">
       <span>${group} ${icon("chevron-right")} <strong>${esc(label)}</strong></span>
       <div class="page-tools">
-        ${key === "index" ? '<button type="button" id="agent-prompt">' + icon("bot") + "Copy agent prompt</button>" : ""}
+        ${headings.some((h) => h.id === "give-it-to-your-agent") ? '<button type="button" id="agent-prompt">' + icon("bot") + "Copy agent prompt</button>" : ""}
         <button type="button" id="copy-page" aria-label="Copy page" title="Copy Markdown to the clipboard">${icon("copy")}<span>Copy page</span></button>
         <a href="${textURL}" title="View Markdown" aria-label="View Markdown">${icon("file-text")}</a>
       </div>

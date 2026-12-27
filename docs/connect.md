@@ -4,6 +4,8 @@ To connect a new portal, give Zomma its sign-in URL. A connection ties one autho
 
 ## Check existing connections
 
+Check that the vendor and your organization permit the planned automation, including any data transfer. Choose an account with only the necessary access.
+
 Use a personal admin key. With REST, call `GET /portals` relative to `ZOMMA_API_URL`. With platform MCP, call `list_portals`. Open the matching connection and confirm the account and role. Two customers can use the same URL.
 
 If the connection already exists, [inspect its actions](https://docs.zommalabs.com/actions). If you only have an app key, use the portal ID and [portal-specific schema](https://docs.zommalabs.com/reference/api) your admin provided.

@@ -1345,12 +1345,12 @@ body:has(dialog[open]) {
   margin-top: 17px;
 }
 @media (max-width: 700px) {
-  [data-page="index"] .page-tools button span,
-  [data-page="index"] .meta strong,
-  [data-page="index"] .meta > span svg {
+  .meta:has(#agent-prompt) .page-tools button span,
+  .meta:has(#agent-prompt) strong,
+  .meta:has(#agent-prompt) > span svg {
     display: none;
   }
-  [data-page="index"] #copy-page {
+  #agent-prompt + #copy-page {
     padding: 8px;
   }
   .playground-code pre {
@@ -1362,7 +1362,7 @@ body:has(dialog[open]) {
   }
 }
 @media (max-width: 360px) {
-  [data-page="index"] .meta > span {
+  .meta:has(#agent-prompt) > span {
     display: none;
   }
 }
