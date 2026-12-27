@@ -8,6 +8,8 @@ How many cartons are still due? Check a fictional order without an account or AP
 
 <!-- interactive -->
 
+[Download the starter](https://docs.zommalabs.com/order-starter.zip) to run the same lookup in Python, Node.js or TypeScript. [View the code on GitHub](https://github.com/zomma-dev/zomma-mcp/tree/main/examples).
+
 ## Give it to your agent
 
 Paste this into a coding agent with internet access. It can test the integration before you give it access to a real system.

@@ -84,6 +84,7 @@ write("order.mjs", read("examples/order.mjs").replace("../zomma.mjs", "./zomma.m
 write("order-mcp.mjs", read("examples/order-mcp.mjs").replace("../mcp.mjs", "./mcp.mjs"))
 write("order-mcp.mts", read("examples/order-mcp.mts").replaceAll('from "../', 'from "./'))
 write("order_mcp.py", read("examples/order_mcp.py"))
+execFileSync("python3", ["scripts/starter.py"])
 
 const header = `# Zomma
 
@@ -92,6 +93,7 @@ const header = `# Zomma
 ## Start here
 
 - [Agent quickstart](${origin}/agent-quickstart.md): build and verify an order lookup, then connect an authorized account.
+- [Order starter](${origin}/order-starter.zip): five runnable clients with a [README](${repo}/tree/main/examples). No secrets or account required.
 - [Python REST example](${origin}/order.py) with [client](${origin}/zomma.py) and [TypeScript MCP example](${origin}/order-mcp.mts) with [setup](${origin}/mcp.md#run-a-client).
 - [Skill](${origin}/SKILL.md): reusable instructions for coding agents.
 - [Project instructions](${origin}/AGENTS.md): short repository snippet.
@@ -180,7 +182,7 @@ const tarball = execFileSync("npm", ["pack", "--silent", "--ignore-scripts", "--
 }).trim()
 write(
   "SHA256SUMS",
-  [tarball, ...downloads, "zomma.py", "order.py", "order.mjs", "order-mcp.mjs", "order_mcp.py", "SKILL.md"]
+  [tarball, ...downloads, "zomma.py", "order.py", "order.mjs", "order-mcp.mjs", "order-mcp.mts", "order_mcp.py", "order-starter.zip", "SKILL.md"]
     .map(
       (file) =>
         createHash("sha256")

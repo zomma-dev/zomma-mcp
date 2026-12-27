@@ -6,6 +6,8 @@ Use Zomma to integrate a web portal or installed app. Run a real request against
 
 Start with the matching example in an empty directory. Preserve the user's language and transport. The Python and TypeScript files export a reusable `lookup` function. Node.js 24 runs TypeScript directly.
 
+For a new project, [download the complete starter](https://docs.zommalabs.com/order-starter.zip) and extract it into its own directory. The included [README](https://github.com/zomma-dev/zomma-mcp/tree/main/examples) has the run commands, test cases and sign-in checklist. In an existing project, download just the files you need below.
+
 ```bash [Python REST]
 curl -fsSLO https://docs.zommalabs.com/zomma.py
 curl -fsSLO https://docs.zommalabs.com/order.py

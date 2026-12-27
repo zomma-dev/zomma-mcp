@@ -4,6 +4,8 @@ Read a purchase order and verify its outstanding quantity. These examples use a 
 
 ## Run the example
 
+Want ready-to-run files? [Download the order starter](https://docs.zommalabs.com/order-starter.zip) and open the `zomma-orders` folder. Run `python3 order.py PO-417` or `node order-mcp.mts PO-417` with Node.js 24. [View all five examples](https://github.com/zomma-dev/zomma-mcp/tree/main/examples).
+
 Choose one client. Each example submits one action, then reads its task. The sandbox completes on the first status check. A workspace task may take longer.
 
 ```bash [cURL]

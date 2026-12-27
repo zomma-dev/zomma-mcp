@@ -1,17 +1,42 @@
-# Order lookup examples
+# Check a purchase order with Zomma
 
-These commands run from the repository root. All four examples default to the public **fictional** order fixture.
+Look up a fictional order and check the receipt ledger. These files call a public, read-only sandbox over the internet. You don't need a key, browser or supplier login.
 
-| Protocol | Command | Prerequisite |
+[Download the starter](https://docs.zommalabs.com/order-starter.zip) · [API quickstart](https://docs.zommalabs.com/quickstart) · [MCP setup](https://docs.zommalabs.com/mcp) · [Instructions for coding agents](https://docs.zommalabs.com/agent-quickstart.md)
+
+## Run one file
+
+Open the extracted `zomma-orders` folder or the `examples` folder in a checkout. Choose one command.
+
+| Client | Command | Requirement |
 | --- | --- | --- |
-| REST | `python3 examples/order.py PO-417` | Python 3.10+ |
-| REST | `node examples/order.mjs PO-417` | Node 22+ |
-| MCP | `python3 examples/order_mcp.py PO-417` | Python 3.10+ with `python3 -m pip install 'mcp>=1.25,<2'` in a virtual environment |
-| MCP | `node examples/order-mcp.mjs PO-417` | Node 22+ |
+| Python REST | `python3 order.py PO-417` | Python 3.10+ |
+| TypeScript MCP | `node order-mcp.mts PO-417` | Node.js 24+ |
+| Node.js REST | `node order.mjs PO-417` | Node.js 22+ |
+| Node.js MCP | `node order-mcp.mjs PO-417` | Node.js 22+ |
+| Python MCP | `python3 order_mcp.py PO-417` | In a virtual environment, install `python3 -m pip install 'mcp>=1.25,<2'` |
 
-The result for PO-417 is 72 units ordered and 69 already received, leaving 3 due. Use PO-418 and PO-419 to check the two boundary cases. PO-000 is invalid.
+The task ID goes to standard error. The result is JSON on standard output. For PO-417, the ledger contains 69 units on receipt R-101. Subtract 69 from 72 to get **3 units due**.
 
-To exercise a configured workspace, first read the [sign-in guide](https://docs.zommalabs.com/authentication). Set `ZOMMA_API_URL`, `PORTAL_ID`, `ZOMMA_API_KEY` and a unique `ZOMMA_REQUEST_ID` in the caller's environment. Append `--workspace` only for an authorized connection with a matching `get_order` v1 read action. A real job consumes workspace resources.
+| Input | Expected result |
+| --- | --- |
+| `PO-417` | 3 outstanding |
+| `PO-418` | 30 outstanding and no receipts |
+| `PO-419` | 0 outstanding, fully received |
+| `PO-000` | Invalid input. A nonzero exit or validation error means the balance is unknown. |
+
+## Integrate it
+
+For a Python backend, import `lookup` from `order.py`. For a TypeScript tool, import `lookup` from `order-mcp.mts`. Supply the client, order ID and a request ID. Keep the ledger check. Only return a balance from a successful task and keep a real zero distinct from a failed lookup.
+
+## Connect a real account
+
+1. Ask an admin to select or connect the supplier in **Manage connections**. If a login is needed, open the returned `login_setup_url`. The admin can choose **Enter login** for the private form or **Use a saved login** for a 1Password account. The [credential guide](https://docs.zommalabs.com/authentication) covers connecting your own vault.
+2. Choose **Copy setup for agent**. Use the exact `ZOMMA_API_URL` and `PORTAL_ID` from that connection. Set `ZOMMA_API_KEY` in server-side secret storage. Keep passwords and keys out of files and chat.
+3. Verify the connection permits `get_order` v1 and compare its schema with this example. If it differs, adapt the code before using it. Persist a fresh `ZOMMA_REQUEST_ID` for each new operation and reuse it only for an identical retry.
+4. Pass an authorized order ID and append `--workspace` to the command. Without that flag the scripts use the public fixture, even when credentials exist. Never supply a private ID to the fixture.
+
+The demo verifies client behavior with fictional data. A successful workspace test still requires an enabled account, a permitted action and a known result to compare.
 
 ## Reusable task definitions
 

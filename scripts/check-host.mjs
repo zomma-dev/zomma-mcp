@@ -43,6 +43,7 @@ for (const path of [
   "/order.mjs",
   "/order-mcp.mjs",
   "/order-mcp.mts",
+  "/order-starter.zip",
   "/zomma-portals-1.0.1.tgz",
   "/social.png",
 ]) {
