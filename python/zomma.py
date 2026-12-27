@@ -139,7 +139,10 @@ class Portal:
         return self.client._request(self.path + "/actions/" + _id(action) + f"/v{version}", body, request_id)
 
     def task(self, task_id: str):
-        return self.client._request(self.path + "/tasks/" + _id(task_id))
+        data = self.client._request(self.path + "/tasks/" + _id(task_id))
+        if data.get("id") != task_id:
+            raise ValueError("The response belongs to a different task.")
+        return data
 
     def wait(self, receipt: dict, *, interval: float = 3):
         """Stop at a result, question, review or other state that needs attention."""

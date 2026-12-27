@@ -19,6 +19,8 @@ Request `GET /portals/{portal_id}/tasks/{id}` with the submitting key. MCP clien
 
 ## Handle each state
 
+If a task fails, check its job and any change in the source portal before submitting more work. If your caller stops waiting, keep the task ID. Desktop work can take several minutes. Resume from a background worker with the same ID.
+
 | State | Next step |
 | --- | --- |
 | `queued`, `starting`, `running` | Poll the same task every few seconds. A desktop may be starting or reconnecting. |

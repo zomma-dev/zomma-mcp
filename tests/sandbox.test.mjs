@@ -14,6 +14,15 @@ test("the TypeScript example distinguishes complete, missing and inconsistent or
   const client = await mcp({ sandbox: true, baseURL: server.baseURL, portalId: "portal_orchard" })
   const complete = await lookup(client, "PO-419", randomUUID())
   assert.equal(complete.remaining, 0)
+  const swapped = {
+    ...client,
+    async call(name, input) {
+      const task = await client.call(name, input)
+      if (task.result) task.result.order_id = "PO-417"
+      return task
+    },
+  }
+  await assert.rejects(lookup(swapped, "PO-419", randomUUID()), /requested order/)
   await assert.rejects(lookup(client, "PO-000", randomUUID()), { status: 422 })
   const broken = {
     ...client,
@@ -51,6 +60,7 @@ test("a developer discovers a read, checks all three receipt ledgers and retries
     assert.equal((await send()).id, receipt.id)
     const task = await portal.wait(receipt)
     assert.equal(task.state, "succeeded")
+    assert.equal(task.result.order_id, order_id)
     assert.equal(task.result.remaining, remaining)
     assert.equal(
       task.result.received,
@@ -97,6 +107,7 @@ test("both scopes interoperate with the official MCP SDK over Streamable HTTP", 
         name: "get_task",
         arguments: { ...scope, task_id: receipt.structuredContent.id },
       })
+      assert.equal(check.structuredContent.result.order_id, "PO-417")
       assert.equal(check.structuredContent.result.remaining, 3)
       assert.deepEqual(check.structuredContent, JSON.parse(check.content[0].text))
       assert.equal(

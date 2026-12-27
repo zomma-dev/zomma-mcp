@@ -1,6 +1,6 @@
 # Connect a portal
 
-A connection ties one authorized account to a Zomma specialist, the agent that learns how to work in that application. Discovery checks what the account can do and proposes actions. A separate job builds a private test copy.
+To connect a new portal, give Zomma its sign-in URL. A connection ties one authorized account to a Zomma specialist, the agent that learns how to work in that application. Discovery checks what the account can do and proposes actions. A separate job builds a private test copy.
 
 ## Check existing connections
 
@@ -76,7 +76,7 @@ A successful connection request does not mean discovery is complete. Poll `GET /
 
 ## Connect an installed application
 
-Install and sign in to Zomma Desktop on the authorized machine first. Call `list_computers` or `GET /runtime-devices`. Choose an online computer with the application installed and available to this specialist. Supply `app_name` and `device_id` instead of a URL.
+To connect a desktop app, install and sign in to Zomma Desktop on the authorized machine. Call `list_computers` or `GET /runtime-devices`. Choose an online computer with the application installed and available to this specialist. Supply `app_name` and `device_id` instead of a URL.
 
 ```json
 {

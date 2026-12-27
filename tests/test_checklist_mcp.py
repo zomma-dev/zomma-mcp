@@ -42,12 +42,19 @@ class ChecklistMCP(unittest.IsolatedAsyncioTestCase):
     async def test_verified_and_unknown(self):
         for state, ref, completed in (("complete", "EQ-701", True), ("pending", "EQ-702", False),
                                       ("pending", "", None), ("unknown", "", None)):
-            session = Connection({"state": "succeeded", "result": {"status": state, "source_ref": ref}})
+            session = Connection({"state": "succeeded", "result": {"worker_id": "W-101", "status": state, "source_ref": ref}})
             answer = await lookup(session, "W-101", "practice-1")
             self.assertIs(answer["completed"], completed)
         for final in (None, {"state": "needs_login"}, {"state": "blocked"}, {"state": "uncertain"}):
             answer = await lookup(Connection(final), "W-101", "practice-1")
             self.assertIsNone(answer["completed"])
+        for subject in ("W-102", "", None):
+            other = Connection({"state": "succeeded", "result": {
+                "worker_id": subject, "status": "complete", "source_ref": "EQ-702",
+            }})
+            result = await lookup(other, "W-101", "practice-1")
+            self.assertIsNone(result["completed"])
+            self.assertIsNone(result["source_ref"])
         denied = Connection(None)
         denied.action["effect"] = "write"
         self.assertIsNone((await lookup(denied, "W-101", "practice-1"))["completed"])

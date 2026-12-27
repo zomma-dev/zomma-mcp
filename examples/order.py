@@ -20,6 +20,8 @@ def lookup(portal, order_id: str, request_id: str) -> dict:
     if task["state"] != "succeeded":
         raise RuntimeError(f"{task['state']} — check task {task['id']}")
     row = task["result"]
+    if (task.get("sandbox") or "order_id" in row) and row.get("order_id") != order_id:
+        raise ValueError("The result does not match the requested order.")
     if (not all(type(row[k]) is int for k in ("ordered", "received", "remaining"))
             or row["ordered"] - row["received"] != row["remaining"]
             or not isinstance(row.get("receipts"), list)

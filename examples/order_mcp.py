@@ -32,10 +32,15 @@ async def lookup(server, headers, order_id, request_id):
                 while task["state"] in ("queued", "starting", "running"):
                     if headers:
                         await asyncio.sleep(3)
-                    task = await call("get_task", {"task_id": task["id"]})
+                    task_id = task["id"]
+                    task = await call("get_task", {"task_id": task_id})
+                    if task.get("id") != task_id:
+                        raise ValueError("The response belongs to a different task.")
                 if task["state"] != "succeeded":
                     raise RuntimeError(f"Check task {task['id']} ({task['state']})")
                 data = task["result"]
+                if (task.get("sandbox") or "order_id" in data) and data.get("order_id") != order_id:
+                    raise ValueError("The result does not match the requested order.")
                 if (not all(type(data[k]) is int for k in ("ordered", "received", "remaining"))
                         or data["ordered"] - data["received"] != data["remaining"]
                         or not isinstance(data.get("receipts"), list)

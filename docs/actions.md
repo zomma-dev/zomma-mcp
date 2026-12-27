@@ -6,7 +6,7 @@ An action is a complete business task with a name, version, input fields and exp
 
 Read `GET /portals/{portal_id}/actions` or call `list_actions`. Check the name, numeric version, `effect`, inputs, outputs and returned `path` and `tool`. The available names depend on the connection and key. A read action still starts a job.
 
-An example from the fictional warehouse is `get_order` version 1. Its single input is `order_id`. It returns `ordered`, `received`, `remaining` and `receipts`. The app sends the following body to `POST /portals/{portal_id}/actions/get_order/v1` with a stable `Idempotency-Key`.
+An example from the fictional warehouse is `get_order` version 1. Its single input is `order_id`. It returns `order_id`, `ordered`, `received`, `remaining` and `receipts`. The app sends the following body to `POST /portals/{portal_id}/actions/get_order/v1` with a stable `Idempotency-Key`.
 
 ```json
 {"input":{"order_id":"PO-417"}}
@@ -26,7 +26,7 @@ Use `POST /portals/{portal_id}/ask` or `ask` to give a free-form instruction. Th
 
 ## Add a repeatable workflow
 
-Use admin access and `POST /portals/{portal_id}/actions` or `add_action`. Say which inputs identify the record, how to handle exceptions and what evidence the caller needs. Discovery inspects the workflow without carrying out the transaction.
+To make a new action, use admin access and `POST /portals/{portal_id}/actions` or `add_action`. Say which inputs identify the record, how to handle exceptions and what evidence the caller needs. Discovery inspects the workflow without carrying out the transaction. Use the same action to create an MCP tool and a versioned HTTP endpoint.
 
 ```python [Python]
 import os
@@ -34,7 +34,7 @@ from zomma import Zomma
 
 portal = Zomma().portal(os.environ["PORTAL_ID"])
 design = portal.add_action(
-    "Given order_id, return ordered, received, remaining and the receipt ledger. "
+    "Given order_id, return the ID read from the record, ordered, received, remaining and the receipt ledger. "
     "If two records match, ask which one. Do not post anything.",
     request_id=os.environ["ZOMMA_REQUEST_ID"],
 )
@@ -51,7 +51,7 @@ else:
   "arguments": {
     "portal_id": "<connection id>",
     "request_id": "orders-design-1",
-    "instruction": "Given order_id, return ordered, received, remaining and the receipt ledger. If two records match, ask which one. Do not post anything."
+    "instruction": "Given order_id, return the ID read from the record, ordered, received, remaining and the receipt ledger. If two records match, ask which one. Do not post anything."
   }
 }
 ```

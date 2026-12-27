@@ -13,7 +13,7 @@ For a demo, use **only** fictional data. No key, customer URL or workspace crede
 
 - REST base `https://docs.zommalabs.com/api/v1`. POST `/portals/portal_orchard/actions/get_order/v1` with `{"input":{"order_id":"PO-417"}}`, JSON content type and `Idempotency-Key: agent-demo-1`. Read `GET /portals/portal_orchard/tasks/{id}` using the returned ID.
 - Streamable HTTP MCP `https://docs.zommalabs.com/api/v1/portals/portal_orchard/mcp`. Discover tools, call `get_order_v1` with `{"input":{"order_id":"PO-417"},"request_id":"agent-demo-1"}` and `get_task` with `{"task_id":"<returned id>"}`. Check `isError` before reading `structuredContent`.
-- Verify `succeeded` and reconcile 72 ordered with 69 received, 3 outstanding. PO-418 has 30 outstanding and PO-419 has zero. PO-000 should fail. Do not hardcode answers.
+- Verify `succeeded`, match the task and order IDs, and reconcile 72 ordered with 69 received, 3 outstanding. PO-418 has 30 outstanding and PO-419 has zero. PO-000 should fail. Do not hardcode answers.
 
 ## Use the customer's workspace
 

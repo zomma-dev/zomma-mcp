@@ -27,7 +27,7 @@ The task ID goes to standard error. The result is JSON on standard output. For P
 
 ## Integrate it
 
-For a Python backend, import `lookup` from `order.py`. For a TypeScript tool, import `lookup` from `order-mcp.mts`. Supply the client, order ID and a request ID. Keep the ledger check. Only return a balance from a successful task and keep a real zero distinct from a failed lookup.
+For a Python backend, import `lookup` from `order.py`. For a TypeScript tool, import `lookup` from `order-mcp.mts`. Supply the client, order ID and a request ID. Check that the returned task and order IDs match the request and keep the ledger check. Some custom workspace actions omit the order ID. Request it as an output if you need to verify the matched record. Only return a balance from a successful task and keep a real zero distinct from a failed lookup.
 
 ## Connect a real account
 

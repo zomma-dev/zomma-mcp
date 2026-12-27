@@ -29,6 +29,7 @@ export type State =
   | "removed"
   | "uncertain"
 export type Receipt<T = Values> = {
+  sandbox?: boolean
   id: string
   state: State
   status_url: string

@@ -38,6 +38,7 @@ async function demo(order) {
     const { ordered, received, remaining } = task.result
     if (
       task.id !== checked.id ||
+      task.result.order_id !== order ||
       task.state !== "succeeded" ||
       checked.state !== "succeeded" ||
       JSON.stringify(task.result) !== JSON.stringify(checked.result) ||

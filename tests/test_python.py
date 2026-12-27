@@ -35,6 +35,7 @@ class Integration(unittest.TestCase):
             self.assertEqual(task["state"], "queued")
             done = portal.wait(task)
             self.assertEqual(done["state"], "succeeded")
+            self.assertEqual(done["result"]["order_id"], order)
             self.assertEqual(done["result"]["remaining"], balance)
         with self.assertRaises(ZommaError) as ctx:
             portal.run(name, 1, {"order_id": "PO-000"}, request_id="error-1")
@@ -56,6 +57,16 @@ class Integration(unittest.TestCase):
         with self.assertRaises(ZommaError) as ctx:
             lookup(portal, "PO-000", "missing-order")
         self.assertEqual(ctx.exception.status, 422)
+
+    def test_wrong_task_or_order_cannot_supply_a_valid_balance(self):
+        api = Zomma.sandbox(self.url)
+        portal = api.portal("portal_orchard")
+        receipt = portal.run("get_order", 1, {"order_id": "PO-419"}, request_id="complete")
+        complete = portal.wait(receipt)
+        with patch.object(api, "_request", return_value=complete), self.assertRaisesRegex(ValueError, "different task"):
+            portal.task("pt_other")
+        with patch.object(portal, "wait", return_value=complete), self.assertRaisesRegex(ValueError, "requested order"):
+            lookup(portal, "PO-417", "different-order")
 
     def test_origin_and_ids(self):
         for base in ("http://host.example/api/v1", "https://docs.zommalabs.com/api/v1", "https://demo.example/api/v1?debug=true"):

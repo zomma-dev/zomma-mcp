@@ -46,15 +46,18 @@ class Checklist(unittest.TestCase):
             self.assertIsNone(practice(worker)["completed"])
         for task in [
             {"state": "needs_login"}, {"state": "blocked"}, {"state": "succeeded"},
-            {"state": "succeeded", "result": {"status": "pending", "source_ref": " "}},
+            {"state": "succeeded", "result": {"worker_id": "W-103", "status": "pending", "source_ref": " "}},
             {"state": "succeeded", "result": {"status": "unknown", "source_ref": "EQ-70"}},
             ZommaError(403, "access denied", "read-1"),
         ]:
             self.assertIsNone(lookup(Practice(task), "W-103", "read-1")["completed"])
 
     def test_contract_and_evidence(self):
-        portal = Practice({"state": "succeeded", "result": {"status": "pending", "source_ref": "EQ-702"}})
+        portal = Practice({"state": "succeeded", "result": {"worker_id": "W-102", "status": "pending", "source_ref": "EQ-702"}})
         self.assertEqual(lookup(portal, "W-102", "read-2"), practice("W-102"))
+        other = lookup(portal, "W-101", "read-other")
+        self.assertIsNone(other["completed"])
+        self.assertIsNone(other["source_ref"])
         portal.action["effect"] = "write"
         self.assertIsNone(lookup(portal, "W-102", "read-2")["completed"])
         portal.action["effect"] = "read"

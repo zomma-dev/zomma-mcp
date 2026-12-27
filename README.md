@@ -8,12 +8,14 @@ Zomma lets software call a workflow in a web portal or desktop app when the vend
 
 This repository contains the clients, CLI, agent skill, synthetic sandbox and source for [docs.zommalabs.com](https://docs.zommalabs.com). The hosted Zomma desktop service runs separately. You can try both protocols without an account or a real login.
 
+**[Download the Python, Node.js and TypeScript starter](https://docs.zommalabs.com/order-starter.zip)** or try a [custom onboarding checklist](https://docs.zommalabs.com/guides/rippling) with complete, pending and access-restricted records.
+
 ## See it work
 
 With Node.js 22 or later, run one command.
 
 ```sh
-npx --yes --package=https://docs.zommalabs.com/zomma-portals-1.0.1.tgz zomma demo
+npx --yes --package=https://docs.zommalabs.com/zomma-portals-1.0.2.tgz zomma demo
 ```
 
 Or run it from a checkout. No npm install, key or cloud desktop required.
@@ -56,7 +58,7 @@ The [skill](skills/zomma/SKILL.md) and [short project instructions](AGENTS.md) a
 Install the Python 3.10+ client in your virtual environment.
 
 ```sh
-python3 -m pip install https://github.com/zomma-dev/zomma-mcp/releases/download/v1.0.1/zomma_portals-1.0.1-py3-none-any.whl
+python3 -m pip install https://github.com/zomma-dev/zomma-mcp/releases/download/v1.0.2/zomma_portals-1.0.2-py3-none-any.whl
 ```
 
 Run `python3 examples/order.py PO-417` in the checkout, or place [zomma.py](python/zomma.py) beside your script. Requires Python 3.10 or later.

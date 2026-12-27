@@ -71,6 +71,10 @@ for (const [query, path] of [
   ["get_task", "/reference/tools#get_task"],
   ["how do I connect my own 1Password vault", "/authentication#use-your-own-1password"],
   ["Rippling onboarding checklist", "/guides/rippling"],
+  ["how do I make a new action", "/actions#add-a-repeatable-workflow"],
+  ["new portal", "/connect"],
+  ["connect a desktop app", "/connect#connect-an-installed-application"],
+  ["stateful", "/sessions"],
   ["fresh context each run", "/sessions"],
   ["upload examples for an evaluation", "/evaluations#upload-examples-to-a-private-evaluation"],
 ]) {

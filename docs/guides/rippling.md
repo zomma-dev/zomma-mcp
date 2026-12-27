@@ -54,6 +54,22 @@ print(connection["id"], connection["web_url"])
 
 On platform MCP, call `connect_portal` with the same URL, context, request ID and `template` array. Check `get_portal` until the map is ready. Inspect the returned actions before using them. A template proposes a contract. Each connection still needs to verify it.
 
+## Upgrade an existing example
+
+The [equipment template](https://docs.zommalabs.com/examples/equipment.json) is version 2. It includes the worker ID read from the record. If you have the original practice connection, skip the connection creation above. Use its `PORTAL_ID`, a new `ZOMMA_REQUEST_ID` and a personal admin key to call `map_portal` or the Python client with the new template. This also refreshes the private test copy. Wait for the map to finish and grant the new version to a test key. Existing app keys stay pinned. A new connection can start directly with version 2.
+
+```python
+import json
+import os
+from pathlib import Path
+from zomma import Zomma
+
+portal = Zomma().portal(os.environ["PORTAL_ID"])
+definition = json.loads(Path("equipment.json").read_text())
+refresh = portal.map(template=definition["template"], request_id=os.environ["ZOMMA_REQUEST_ID"])
+print(portal.wait(refresh["map"])["state"])
+```
+
 ## Run one lookup
 
 On the practice connection, choose **Copy setup for agent**. Keep the exact `ZOMMA_API_URL` and `PORTAL_ID`. Grant an app key access to the mapped read action. Save it as `ZOMMA_API_KEY` in backend secret storage. Use a new `ZOMMA_REQUEST_ID` for the lookup.
@@ -72,11 +88,11 @@ python3 checklist_mcp.py W-101 --workspace
 
 Without `--workspace` the script only runs local samples. To test MCP calls offline, pass a test session to `lookup`. See the [protocol test](https://github.com/zomma-dev/zomma-mcp/blob/main/tests/test_checklist_mcp.py).
 
-On the connection’s [MCP server](https://docs.zommalabs.com/mcp), look for `check_equipment_v1` in `tools/list`. If present, use these arguments with a fresh request ID. Read the task with `get_task`. For a retry, reuse the original transport, request ID and input.
+On the connection’s [MCP server](https://docs.zommalabs.com/mcp), look for `check_equipment_v2` in `tools/list`. If present, use these arguments with a fresh request ID. Read the task with `get_task`. For a retry, reuse the original transport, request ID and input.
 
 ```json [MCP]
 {
-  "name": "check_equipment_v1",
+  "name": "check_equipment_v2",
   "arguments": {
     "input": { "worker_id": "W-101" },
     "request_id": "practice-equipment-101-1"
@@ -84,7 +100,7 @@ On the connection’s [MCP server](https://docs.zommalabs.com/mcp), look for `ch
 }
 ```
 
-Expect a successful task with `result.status` equal to `complete` and `result.source_ref` equal to `EQ-701`. Verify the source. A blocked task or a result of `unknown` must never mark an employee as behind.
+Expect a successful task with `result.worker_id` equal to `W-101`, `result.status` equal to `complete` and `result.source_ref` equal to `EQ-701`. The example checks the ID read from the record before returning the status. A mismatch, a blocked task or a result of `unknown` must never mark an employee as behind.
 
 ## Connect your own account
 
@@ -93,7 +109,7 @@ Use an authorized test tenant. Have an admin [connect the portal](https://docs.z
 Read the account’s actual schema. Zomma has no universal preinstalled Rippling action. If an existing action does not cover the task, use [add_action](https://docs.zommalabs.com/actions) with an instruction like this.
 
 ```text
-Look up one worker by exact worker_id. Return the equipment checklist status and source_ref. Use complete or pending only when the record explicitly supports it. If hidden, missing or ambiguous, return unknown. Never edit the profile or send a notification.
+Look up one worker by exact worker_id. Return the worker_id shown on the matched record, the equipment checklist status and source_ref. Never echo the input as proof. Use complete or pending only when the record explicitly supports it. If hidden, missing or ambiguous, return unknown. Never edit the profile or send a notification.
 ```
 
 Refresh the catalog and adapt the example to the returned name, version, inputs and outputs. Restrict the role and app key to the intended task. Verify complete, pending and inaccessible cases as [private regression tests](https://docs.zommalabs.com/guides/regression-tests) before relying on the result.

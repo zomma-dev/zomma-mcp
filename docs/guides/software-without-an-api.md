@@ -1,6 +1,6 @@
 # Automate software without a usable API
 
-Identify one task a person can finish on screen. Agree on the inputs, the evidence and the conditions that should stop the work. Give your application one versioned operation for that task.
+If a portal has no API for a workflow, start with one task a person can finish on screen. Agree on the inputs, the evidence and the conditions that should stop the work. Give your application one versioned operation for that task.
 
 ## Start with the outcome
 
@@ -29,6 +29,8 @@ def outstanding(portal, order_id, operation_id):
     if task["state"] != "succeeded":
         raise RuntimeError(f"Check task {task['id']} ({task['state']})")
     row = task["result"]
+    if row["order_id"] != order_id:
+        raise ValueError("Wrong order")
     posted = sum(item["quantity"] for item in row["receipts"])
     if posted != row["received"] or row["ordered"] - posted != row["remaining"]:
         raise ValueError("Check the source ledger")

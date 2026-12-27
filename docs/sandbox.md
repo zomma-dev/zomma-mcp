@@ -14,7 +14,7 @@ Start with a working [Python REST lookup](https://docs.zommalabs.com/clients#pyt
 | PO-418 | Tape rolls | 30 | 0 | 30 |
 | PO-419 | Reusable totes | 12 | 12 | 0 |
 
-Use `PO-000` to exercise validation. The lookup returns HTTP 422. An MCP client sees `isError: true` and `structuredContent.status: 422`. Do not interpret invalid input as zero outstanding.
+Check that `result.order_id` matches your request before using a balance. Use `PO-000` to exercise validation. The lookup returns HTTP 422. An MCP client sees `isError: true` and `structuredContent.status: 422`. Do not interpret invalid input as zero outstanding.
 
 ## Addresses
 

@@ -100,7 +100,12 @@ function client(baseURL, apiKey, demo) {
     const root = "/portals/" + segment(id)
     const post = (suffix, data, requestId) => send(root + suffix, { data, requestId })
     const taskPath = (task) => "/tasks/" + segment(typeof task === "string" ? task : task?.id)
-    const task = (receipt, { signal } = {}) => send(root + taskPath(receipt), { signal })
+    const task = async (receipt, { signal } = {}) => {
+      const id = typeof receipt === "string" ? receipt : receipt?.id
+      const data = await send(root + taskPath(id), { signal })
+      if (data?.id !== id) throw new ZommaError("The response belongs to a different task.")
+      return data
+    }
     const scoped = (data, fileIds) => ({ ...data, session_key: sessionKey, file_ids: fileIds })
     return {
       id,

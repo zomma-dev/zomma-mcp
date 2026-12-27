@@ -48,7 +48,7 @@ for (const path of [
   "/examples/equipment.json",
   "/examples/checklist.py",
   "/examples/checklist_mcp.py",
-  "/zomma-portals-1.0.1.tgz",
+  "/zomma-portals-1.0.2.tgz",
   "/social.png",
 ]) {
   checks.push(async () => {

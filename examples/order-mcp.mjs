@@ -23,6 +23,8 @@ while (["queued", "starting", "running"].includes(task.state)) {
   }
 }
 if (task.state !== "succeeded") throw new Error(task.state + " — check the existing task " + task.id)
+if ((task.sandbox || "order_id" in task.result) && task.result.order_id !== orderId)
+  throw new Error("The result does not match the requested order.")
 const { ordered, received, remaining, receipts } = task.result
 if (
   ![ordered, received, remaining].every(Number.isSafeInteger) ||

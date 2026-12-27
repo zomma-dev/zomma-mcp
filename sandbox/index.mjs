@@ -19,6 +19,7 @@ const action = {
   tool: "get_order_v1",
   inputs: [{ name: "order_id", type: "string", description: "Purchase order number.", required: true }],
   outputs: [
+    { name: "order_id", type: "string", description: "Order number read from the record.", required: true },
     { name: "ordered", type: "integer", description: "Units ordered.", required: true },
     { name: "received", type: "integer", description: "Units received.", required: true },
     { name: "remaining", type: "integer", description: "Units outstanding.", required: true },
@@ -49,6 +50,7 @@ const request = object({ input })
 const int = { type: "integer" }
 const str = { type: "string" }
 const result = object({
+  order_id: str,
   ordered: int,
   received: int,
   remaining: int,
@@ -73,7 +75,7 @@ const schema = {
   openapi: "3.1.0",
   info: {
     title: "Zomma · Orchard Supply sandbox",
-    version: "1.0.0",
+    version: "1.0.2",
     description: "Fictional orders only. Send no credentials. Use the workspace API for real accounts.",
   },
   servers: [{ url: docs }],
@@ -138,13 +140,13 @@ function task(id) {
   return Response.json({
     ...stub(id),
     state: "succeeded",
-    result: { ordered, received, remaining: ordered - received, receipts },
+    result: { order_id: orderId, ordered, received, remaining: ordered - received, receipts },
     evidence: `Orchard Supply sample · ${orderId} · ${received} of ${ordered} units received.`,
   })
 }
 
 const versions = ["2026-07-28", "2025-11-25", "2025-06-18", "2025-03-26"]
-const serverInfo = { name: "zomma-sandbox", version: "1.0.0" }
+const serverInfo = { name: "zomma-sandbox", version: "1.0.2" }
 const instructions =
   "Fictional orders only. Never send keys or private records. Try PO-417. Read get_task after each lookup. " +
   docs +

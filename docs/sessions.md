@@ -1,6 +1,6 @@
 # Choose fresh context or a persistent session
 
-A connection keeps the specialist's knowledge of the application. A new task starts with fresh conversation context by default. Use a session key when a later action depends on one earlier case.
+A connection keeps the specialist's knowledge of the application. Tasks are **stateless** by default. Each starts with fresh conversation context. For a **stateful** workflow, give related tasks the same session key.
 
 ## Does each request need a new agent?
 

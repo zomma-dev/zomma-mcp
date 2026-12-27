@@ -49,9 +49,9 @@ If a specialist already has access, there is no extra step. Otherwise [connect t
 
 ### Use your own 1Password
 
-If an admin already mapped the item, choose **Use a saved login** on the connection. Check both the account label and site before granting it to this specialist.
+You can connect your own vault or use a 1Password item already mapped by your admin. For an existing item, choose **Use a saved login** on the connection. Check both the account label and site before granting it to this specialist.
 
-To connect a vault for the first time, open **Settings → Integrations → 1Password → Connect your 1Password**. Create a [1Password service account](https://www.1password.dev/service-accounts/get-started) scoped to a dedicated vault. Give it **Read Items** and **Write Items** for saving new logins. Enter its token only in Settings, choose the item and map it to the sign-in site. Return to the connection to select it. You can also manage grants from the specialist's **Settings → Apps & logins**.
+For a new vault, open **Settings → Integrations → 1Password → Connect your 1Password**. Create a [1Password service account](https://www.1password.dev/service-accounts/get-started) scoped to a dedicated vault. Give it **Read Items** and **Write Items** for saving new logins. Enter its token only in Settings, choose the item and map it to the sign-in site. Return to the connection to select it. You can also manage grants from the specialist's **Settings → Apps & logins**.
 
 > Connecting a vault and granting a login are separate. Limit the vault itself to items Zomma is allowed to access. Review existing mappings before changing vault providers.
 

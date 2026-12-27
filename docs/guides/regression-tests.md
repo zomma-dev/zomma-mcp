@@ -14,7 +14,8 @@ portal = Zomma.sandbox().portal("portal_orchard")
 for order, due in {"PO-417": 3, "PO-418": 30, "PO-419": 0}.items():
     receipt = portal.run("get_order", 1, {"order_id": order}, request_id=str(uuid4()))
     task = portal.wait(receipt)
-    if task["state"] != "succeeded" or task["result"]["remaining"] != due:
+    if (task["state"] != "succeeded" or task["result"]["order_id"] != order
+            or task["result"]["remaining"] != due):
         raise RuntimeError(f"Investigate {order} in task {task['id']}")
     print(order, "passed")
 ```

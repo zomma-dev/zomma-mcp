@@ -18,21 +18,21 @@ async def lookup(session, worker_id, request_id):
         return reply.structuredContent
 
     tools = await session.list_tools()
-    if not {"list_actions", "check_equipment_v1", "get_task"} <= {t.name for t in tools.tools}:
+    if not {"list_actions", "check_equipment_v2", "get_task"} <= {t.name for t in tools.tools}:
         return unknown("missing_tool")
     catalog = await call("list_actions", {})
     if not catalog:
         return unknown("catalog_unavailable")
-    action = next((row for row in catalog["actions"] if row["tool"] == "check_equipment_v1"), None)
+    action = next((row for row in catalog["actions"] if row["tool"] == "check_equipment_v2"), None)
     if not action or action["effect"] != "read":
         return unknown("read_action_unavailable")
     inputs = {f["name"]: f["type"] for f in action["inputs"]}
     outputs = {f["name"]: f["type"] for f in action["outputs"]}
     if (inputs != {"worker_id": "string"}
-            or any(outputs.get(key) != "string" for key in ("status", "source_ref"))):
+            or any(outputs.get(key) != "string" for key in ("worker_id", "status", "source_ref"))):
         return unknown("schema_mismatch")
 
-    task = await call("check_equipment_v1", {"input": {"worker_id": worker_id}, "request_id": request_id})
+    task = await call("check_equipment_v2", {"input": {"worker_id": worker_id}, "request_id": request_id})
     if not task:
         return unknown("submission_error")
     task_id = task["id"]
@@ -43,7 +43,7 @@ async def lookup(session, worker_id, request_id):
             return unknown("task_unavailable")
         if task["state"] in ("queued", "starting", "running"):
             await asyncio.sleep(3)
-    return interpret(task)
+    return interpret(task, worker_id)
 
 
 async def workspace(worker_id):

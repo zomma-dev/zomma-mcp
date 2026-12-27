@@ -245,6 +245,7 @@ if (order) {
       if (
         task.state !== "succeeded" ||
         !task.sandbox ||
+        task.result.order_id !== order.value ||
         ordered - received !== remaining ||
         received !== receipts.reduce((total, r) => total + r.quantity, 0)
       )

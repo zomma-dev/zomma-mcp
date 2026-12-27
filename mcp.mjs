@@ -36,7 +36,7 @@ export async function mcp({ sandbox = false, baseURL, apiKey, portalId, signal }
   const { protocolVersion, instructions } = await rpc("initialize", {
     protocolVersion: "2025-11-25",
     capabilities: {},
-    clientInfo: { name: "zomma-portals", version: "1.0.0" },
+    clientInfo: { name: "zomma-portals", version: "1.0.2" },
   })
   if (protocolVersion !== "2025-11-25") throw new ZommaError("Unsupported MCP protocol version")
   headers["MCP-Protocol-Version"] = protocolVersion
@@ -54,6 +54,8 @@ export async function mcp({ sandbox = false, baseURL, apiKey, portalId, signal }
           requestId: args.request_id,
         })
       if (!data) throw new ZommaError("Missing structured tool result")
+      if (name === "get_task" && data.id !== args.task_id)
+        throw new ZommaError("The response belongs to a different task.")
       return data
     },
   }

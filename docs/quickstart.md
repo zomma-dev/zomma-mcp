@@ -36,6 +36,8 @@ with urlopen(portal + "/tasks/" + receipt["id"]) as response:
     task = json.load(response)
 if task["state"] != "succeeded":
     raise RuntimeError(task["state"])
+if task["id"] != receipt["id"] or task["result"]["order_id"] != "PO-417":
+    raise ValueError("Unexpected task or order")
 print(task["result"])
 ```
 
@@ -55,6 +57,7 @@ const status = await fetch(portal + "/tasks/" + receipt.id)
 if (!status.ok) throw new Error(await status.text())
 const task = await status.json()
 if (task.state !== "succeeded") throw new Error(task.state)
+if (task.id !== receipt.id || task.result.order_id !== "PO-417") throw new Error("Unexpected task or order")
 console.log(task.result)
 ```
 
@@ -66,6 +69,7 @@ HTTP 202 means Zomma accepted the request. Read the task ID from `id`. Once `sta
 
 ```json
 {
+  "order_id": "PO-417",
   "ordered": 72,
   "received": 69,
   "remaining": 3,
@@ -75,7 +79,7 @@ HTTP 202 means Zomma accepted the request. Read the task ID from `id`. Once `sta
 }
 ```
 
-The receipts add up to 69 units. Subtract that from 72 ordered to verify the three outstanding units. Run `PO-419` with a new request ID to check that your application displays **0**, even if it normally hides empty values.
+Check the task ID against the receipt and `order_id` against the order you asked for. The receipts add up to 69 units. Subtract that from 72 ordered to verify the three outstanding units. Run `PO-419` with a new request ID to check that your application displays **0**, even if it normally hides empty values.
 
 ## Move to a real workspace
 

@@ -17,7 +17,7 @@ test("continue one case, recover a lost response, and stop polling when a person
     assert.equal(options.headers.Authorization, "Bearer local-example")
     if (options.method === "GET") {
       assert.equal(url, config.baseURL + "portals/portal_a/tasks/pt_1")
-      return Response.json(results.shift())
+      return Response.json({ id: "pt_1", ...results.shift() })
     }
     records.push({ url, id: options.headers["Idempotency-Key"], body: JSON.parse(options.body) })
     if (lost) {
@@ -53,6 +53,14 @@ test("continue one case, recover a lost response, and stop polling when a person
       { instruction: "Start again" },
     ],
   )
+})
+
+test("never return a successful result for another task", async (t) => {
+  t.mock.method(globalThis, "fetch", async () =>
+    Response.json({ id: "pt_other", state: "succeeded", result: { remaining: 0 } }),
+  )
+  const portal = zomma(config).portal("portal_a")
+  await assert.rejects(portal.wait({ id: "pt_requested" }), /different task/)
 })
 
 test("the key stays on the configured origin and a conflict never retries a write", async (t) => {
