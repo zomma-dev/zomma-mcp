@@ -50,7 +50,7 @@ You should get **3 units outstanding** and receipt **R-101**. If your client onl
 ## Give it to your agent
 
 ```text
-Read https://docs.zommalabs.com/agent-quickstart.md. Use the public Zomma MCP server to look up a fictional order. List the tools, call get_order_v1, read the task and verify the order ID and receipts. Test that an invalid order stays unknown. Use no credentials.
+Read https://docs.zommalabs.com/agent-quickstart.md. Reuse the starter’s MCP lookup function with the public Zomma server. Check PO-417 against its receipts and test a complete and an invalid order. For real sign-in, link to its WORKSPACE.md unchanged. Leave configuration blank.
 ```
 
 ## Inspect the calls

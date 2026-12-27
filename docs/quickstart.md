@@ -84,7 +84,7 @@ Check the task ID against the receipt and `order_id` against the order you asked
 ## Give it to your agent
 
 ```text
-Read https://docs.zommalabs.com/agent-quickstart.md. Use REST to add a verified purchase order lookup in this project’s language. Test partial, complete and invalid orders in the public sandbox. Do not use real credentials or accounts.
+Read https://docs.zommalabs.com/agent-quickstart.md. Reuse the starter’s REST lookup function in this project’s language. Test partial, complete and invalid orders in the public sandbox. For real sign-in, link to its WORKSPACE.md unchanged. Leave configuration blank.
 ```
 
 ## Move to a real workspace

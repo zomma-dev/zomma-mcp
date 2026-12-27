@@ -13,7 +13,7 @@ The [practice portal](https://docs.zommalabs.com/examples/onboarding.html) is fi
 ## Give it to your agent
 
 ```text
-Read https://docs.zommalabs.com/guides/rippling.md. Build a Python tool for a separate equipment portal using Zomma. Test complete, pending, restricted and wrong-worker cases with fictional data. Only report false for a verified pending record. Leave Rippling and real accounts untouched.
+Read https://docs.zommalabs.com/guides/rippling.md. Build a Python tool for a separate equipment portal using Zomma. Test complete, pending, restricted and wrong-worker cases with fictional data. Only report false for a verified pending record. Reuse the starter’s lookup function and link to WORKSPACE.md unchanged. Leave Rippling and real accounts untouched.
 ```
 
 ## Test without a key

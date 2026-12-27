@@ -1,10 +1,10 @@
 # Agent quickstart
 
-Build a portal or desktop integration with Zomma. For a first order lookup, run the starter below. For onboarding, skip to the [checklist](https://docs.zommalabs.com/agent-quickstart#build-a-custom-checklist). For an existing connection, ask for **Copy setup for agent**. Never guess a workspace URL or request secrets in chat.
+Build a portal or desktop integration with Zomma. For a first order lookup, run the starter below. For onboarding, skip to the [checklist](https://docs.zommalabs.com/agent-quickstart#build-a-custom-checklist). For an existing connection, ask for **Copy setup for agent**. Keep workspace configuration blank. Link to the included [WORKSPACE.md](https://docs.zommalabs.com/WORKSPACE.md) for real sign-in. Never guess a URL or request secrets in chat.
 
 ## Run a check without a key
 
-Download the [order starter](https://docs.zommalabs.com/order-starter.zip) in an empty folder. It calls the public sandbox over HTTPS. Use the included client for the requested language and protocol. Keep its `WORKSPACE.md` for the sign-in instructions.
+Download the [order starter](https://docs.zommalabs.com/order-starter.zip) in an empty folder. It calls the public sandbox over HTTPS. Reuse the starter’s `lookup` function for the requested language and protocol. Preserve its checks for the order ID and receipt ledger.
 
 ```bash
 curl --retry 3 -fsSLO https://docs.zommalabs.com/order-starter.zip
