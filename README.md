@@ -13,7 +13,7 @@ This repository contains the clients, CLI, agent skill, synthetic sandbox and so
 With Node.js 22 or later, run one command.
 
 ```sh
-npx --yes --package=https://docs.zommalabs.com/zomma-portals-1.0.0.tgz zomma demo
+npx --yes --package=https://docs.zommalabs.com/zomma-portals-1.0.1.tgz zomma demo
 ```
 
 Or run it from a checkout. No npm install, key or cloud desktop required.
@@ -52,6 +52,12 @@ The [skill](skills/zomma/SKILL.md) and [short project instructions](AGENTS.md) a
 | Verify a workflow after a change | [Private evaluations](https://docs.zommalabs.com/evaluations) · [regression guide](https://docs.zommalabs.com/guides/regression-tests) |
 
 ### Python
+
+Install the Python 3.10+ client in your virtual environment.
+
+```sh
+python3 -m pip install https://github.com/zomma-dev/zomma-mcp/releases/download/v1.0.1/zomma_portals-1.0.1-py3-none-any.whl
+```
 
 Run `python3 examples/order.py PO-417` in the checkout, or place [zomma.py](python/zomma.py) beside your script. Requires Python 3.10 or later.
 
@@ -97,7 +103,7 @@ For a local client, `node cli.mjs serve` keeps the practice server available on 
 
 ## Move to a workspace
 
-Real work requires a Zomma workspace with **Settings → API access → Manage connections** enabled. A workspace admin can create a personal key, connect an authorized URL or linked computer and verify the account. If a login is needed, direct the person to the signed-in setup page. Never send a password, cookie or 1Password token in a request or prompt.
+[Request early access](mailto:hello@zommalabs.com?subject=Zomma%20API%20access) if your team needs a workspace. Real work requires a Zomma workspace with **Settings → API access → Manage connections** enabled. A workspace admin can create a personal key, connect an authorized URL or linked computer and verify the account. If a login is needed, give the workspace admin the returned `login_setup_url`. [See the private sign-in steps](https://docs.zommalabs.com/authentication). Never send a password, cookie or 1Password token in a request or prompt.
 
 1. Inspect `list_actions` or `GET /portals/{portal_id}/actions`. A missing workflow can be described in natural language with `add_action`. Check the design task and refresh the catalog.
 2. Create an app key for just the connection and versions you need. Configure `ZOMMA_API_URL` (including `/api/v1`), `ZOMMA_API_KEY` and `PORTAL_ID` on the backend. Never send a workspace key to the docs domain.

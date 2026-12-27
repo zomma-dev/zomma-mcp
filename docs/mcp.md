@@ -67,7 +67,26 @@ Check `result.isError` and read the task ID from `result.structuredContent.id`. 
 {"name":"get_task","arguments":{"task_id":"<returned id>"}}
 ```
 
-Read `result.structuredContent.state` before using `result.structuredContent.result.remaining`. A tool can report a failure inside an HTTP 200 response. See [task states](https://docs.zommalabs.com/tasks). For runnable clients, download [Node.js](https://github.com/zomma-dev/zomma-mcp/blob/main/examples/order-mcp.mjs) or [Python](https://github.com/zomma-dev/zomma-mcp/blob/main/examples/order_mcp.py).
+Read `result.structuredContent.state` before using `result.structuredContent.result.remaining`. A tool can report a failure inside an HTTP 200 response. See [task states](https://docs.zommalabs.com/tasks). The [Node.js client](https://github.com/zomma-dev/zomma-mcp/blob/main/examples/order-mcp.mjs) and [Python client](https://github.com/zomma-dev/zomma-mcp/blob/main/examples/order_mcp.py) show both calls.
+
+## Run a client
+
+In an empty directory, choose a language. The Python example uses the official MCP SDK. Use a virtual environment for its dependencies. Both examples initialize the connection, discover the named tool, submit the lookup and check the receipt ledger.
+
+```bash [Node.js]
+curl -fsSLO https://docs.zommalabs.com/zomma.mjs
+curl -fsSLO https://docs.zommalabs.com/mcp.mjs
+curl -fsSLO https://docs.zommalabs.com/order-mcp.mjs
+node order-mcp.mjs PO-417
+```
+
+```bash [Python]
+python3 -m pip install 'mcp>=1.25,<2'
+curl -fsSLO https://docs.zommalabs.com/order_mcp.py
+python3 order_mcp.py PO-417
+```
+
+Run the same command with `PO-419` for zero outstanding. If a client validates the input enum locally, it can reject an unknown order before a tool call reaches the server.
 
 ## Platform or portal server?
 

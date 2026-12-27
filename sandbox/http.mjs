@@ -14,13 +14,15 @@ export async function serve(req, res, origin) {
     chunks.push(chunk)
   }
   const body = ["GET", "HEAD"].includes(req.method) ? undefined : Buffer.concat(chunks)
-  const response = await handle(new Request(url, { method: req.method, headers: req.headers, body }))
+  const response = await handle(
+    new Request(url, { method: req.method === "HEAD" ? "GET" : req.method, headers: req.headers, body }),
+  )
   res.writeHead(response.status, {
     ...Object.fromEntries(response.headers),
     "Cache-Control": "no-store",
     "X-Content-Type-Options": "nosniff",
   })
-  res.end(Buffer.from(await response.arrayBuffer()))
+  res.end(req.method === "HEAD" ? undefined : Buffer.from(await response.arrayBuffer()))
 }
 
 export function start(port = 0) {

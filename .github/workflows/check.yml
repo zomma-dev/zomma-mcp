@@ -20,5 +20,13 @@ jobs:
           python-version: '3.12'
       - run: npm ci --ignore-scripts
       - run: npm run check
+      - name: Install both packages as a consumer
+        run: |
+          python -m pip wheel --no-deps --wheel-dir dist .
+          cd "$(mktemp -d)"
+          python -m pip install --no-index "$GITHUB_WORKSPACE"/dist/*.whl
+          python -c 'from zomma import Zomma; Zomma.sandbox()'
+          npm install --ignore-scripts --no-audit --no-fund "$GITHUB_WORKSPACE"/dist/*.tgz
+          ./node_modules/.bin/zomma demo
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser

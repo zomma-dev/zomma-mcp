@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zomma-portals"
+version = "1.0.1"
+description = "Use Zomma's portal API from Python or try the fictional order sandbox without a key."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+
+[project.urls]
+Documentation = "https://docs.zommalabs.com/clients"
+Repository = "https://github.com/zomma-dev/zomma-mcp"
+Issues = "https://github.com/zomma-dev/zomma-mcp/issues"
+
+[tool.setuptools]
+package-dir = {"" = "python"}
+py-modules = ["zomma"]

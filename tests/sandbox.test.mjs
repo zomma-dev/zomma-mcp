@@ -10,6 +10,10 @@ import { sandbox, zomma } from "../zomma.mjs"
 test("a developer discovers a read, checks all three receipt ledgers and retries a lost acknowledgment", async (t) => {
   const server = await start()
   t.after(server.close)
+  const probe = await fetch(server.baseURL + "/openapi.json", { method: "HEAD" })
+  assert.equal(probe.status, 200)
+  assert.ok(probe.headers.get("content-type").includes("application/json"))
+  assert.equal(await probe.text(), "")
   const api = sandbox(server.baseURL)
   const [connection] = await api.portals()
   const portal = api.portal(connection.id)

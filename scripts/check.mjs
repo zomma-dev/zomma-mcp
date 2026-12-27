@@ -57,6 +57,12 @@ for (const skill of index.skills)
     assert.equal(full, get("SKILL.md"))
     assert.ok(full.includes("description: " + skill.description + "\n"))
   }
+const discovery = JSON.parse(get(".well-known/api-catalog"))
+for (const service of discovery.linkset) {
+  for (const rel of ["service-doc", "service-desc", "service-meta"]) {
+    for (const { href } of service[rel] ?? []) check(href, "/.well-known/api-catalog")
+  }
+}
 const api = await SwaggerParser.validate("openapi.json")
 const demo = await (await handle(new Request(origin + "/api/v1/openapi.json"))).json()
 await SwaggerParser.validate(demo)

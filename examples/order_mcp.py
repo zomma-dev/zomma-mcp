@@ -36,7 +36,11 @@ async def lookup(server, headers, order_id, request_id):
                 if task["state"] != "succeeded":
                     raise RuntimeError(f"Check task {task['id']} ({task['state']})")
                 data = task["result"]
-                if data["ordered"] - data["received"] != data["remaining"]:
+                if (not all(type(data[k]) is int for k in ("ordered", "received", "remaining"))
+                        or data["ordered"] - data["received"] != data["remaining"]
+                        or not isinstance(data.get("receipts"), list)
+                        or not all(isinstance(r, dict) and type(r.get("quantity")) is int for r in data["receipts"])
+                        or sum(r["quantity"] for r in data["receipts"]) != data["received"]):
                     raise ValueError("Order totals do not reconcile.")
                 return data
 

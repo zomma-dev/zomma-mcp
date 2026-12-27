@@ -19,7 +19,7 @@ To use only local fixtures, clone [the public client](https://github.com/zomma-d
 - **Human sign-in:** give the admin the returned `login_setup_url` when present. Otherwise use `web_url` and **Connect login**. The human completes [1Password setup](https://docs.zommalabs.com/authentication.md) privately. Never ask for a password, cookie, one-time link, token or authentication code in chat. Recheck the same task after setup.
 - List the actions. Prefer one task for the whole outcome. For a missing workflow, use [add_action](https://docs.zommalabs.com/actions.md) with the inputs, result fields and exception policy, then check the task and refresh the catalog. Use `ask` for a one-off if permitted.
 - Persist a new operation ID before submission. Reuse it with identical request bytes on the same endpoint for a retry. Track `id` while `queued`, `starting` or `running`. Handle [questions, reviews and uncertain writes](https://docs.zommalabs.com/tasks.md). Avoid changing the source unless authorized.
-- Deliver working code, a test, required environment variable names, the verified output and the workspace job link where available. State clearly whether you exercised a synthetic fixture or a live account. If only the demo is available, identify the remaining permission or credential step.
+- Deliver working code, a test, required environment variable names, the verified output and the workspace job link where available. State clearly whether you exercised a synthetic fixture or a live account. If only the demo is available, identify the remaining permission or credential step. A team without an enabled workspace can [request early access](https://docs.zommalabs.com/authentication#choose-a-key). Leave contact to the human.
 
 ## Project setup
 

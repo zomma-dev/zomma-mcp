@@ -22,6 +22,12 @@ The public workspace schema is [openapi.json](openapi.json). It describes reques
 
 The [sandbox](sandbox/index.mjs) deliberately supports a small read-only subset. It must never retrieve a secret, make a request to a workspace, or execute a real workflow. A permission-sensitive feature needs an explicit test of the denied path. Run both clients against the same practice record and use the official MCP SDK interoperability test.
 
+## Cut a release
+
+Keep the Node and Python package versions in sync. Run `npm run check` and `python3 -m pip wheel --no-deps --wheel-dir dist .`. Test the packages from an empty project and publish the wheel, tarball and checksums together on the matching GitHub tag. Keep older package URLs working by redirecting them to the original release artifact. Never replace a published package with different bytes.
+
+The docs project builds from this repository with the settings in [vercel.json](vercel.json). After a deploy, run the public response and browser checks. Verify that the tarball matches the tagged release before sharing a new install command.
+
 ## Security
 
 Use [private reporting](SECURITY.md) for a suspected vulnerability. Use synthetic minimal reproductions in public issues and pull requests.

@@ -164,7 +164,7 @@ const brand =
   '<a class="brand" href="/" aria-label="Zomma docs home"><span class="wordmark">zomma<i></i></span><span class="divider"></span>Docs</a>'
 const controls = `<button class="search" type="button" aria-label="Search documentation" aria-keyshortcuts="Meta+k Control+k">${icon("search")}<span>Search docs…</span><kbd>⌘ K</kbd></button>
   <div class="actions">${github}<button class="icon-button" id="theme" type="button" aria-label="Toggle theme">${icon("moon")}${icon("sun")}</button>
-  <a class="visit" href="https://www.zommalabs.com/">Zomma ${icon("arrow-up-right")}</a></div>`
+  <a class="visit" href="https://zommalabs.com/">Zomma ${icon("arrow-up-right")}</a></div>`
 const dialog = `<dialog id="search-dialog" aria-label="Search documentation"><form method="dialog">
   <div class="search-bar">${icon("search")}<input type="search" aria-label="Search all pages" placeholder="Search docs and API methods…" autocomplete="off" autofocus>
   <button type="submit" aria-label="Close search">Esc</button></div>
@@ -201,7 +201,7 @@ export function render(page, entries = []) {
     inLanguage: "en",
     mainEntityOfPage: canonical,
     url: canonical,
-    publisher: { "@type": "Organization", name: "Zomma", url: "https://www.zommalabs.com" },
+    publisher: { "@type": "Organization", name: "Zomma", url: "https://zommalabs.com" },
   }
   const name = esc(title) + (key === "index" ? " | Zomma API & MCP documentation" : " | Zomma Docs")
   const side = nav(key)
@@ -211,7 +211,8 @@ export function render(page, entries = []) {
 <title>${name}</title><meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${canonical}"><link rel="icon" type="image/png" href="/favicon.png">
 <link rel="alternate" type="text/markdown" href="${origin + textURL}">
-<link rel="alternate" type="application/vnd.oai.openapi+json" href="${origin}/openapi.json">
+<link rel="api-catalog" type="application/linkset+json" href="${origin}/.well-known/api-catalog">
+<link rel="service-desc" type="application/vnd.oai.openapi+json" href="${origin}/openapi.json">
 <link rel="help" href="${origin}/llms.txt"><link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <meta property="og:type" content="article"><meta property="og:site_name" content="Zomma Docs">
 <meta property="og:title" content="${name}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${canonical}">

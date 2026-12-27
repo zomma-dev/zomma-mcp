@@ -21,7 +21,10 @@ def lookup(portal, order_id: str, request_id: str) -> dict:
         raise RuntimeError(f"{task['state']} — check task {task['id']}")
     row = task["result"]
     if (not all(type(row[k]) is int for k in ("ordered", "received", "remaining"))
-            or row["ordered"] - row["received"] != row["remaining"]):
+            or row["ordered"] - row["received"] != row["remaining"]
+            or not isinstance(row.get("receipts"), list)
+            or not all(isinstance(r, dict) and type(r.get("quantity")) is int for r in row["receipts"])
+            or sum(r["quantity"] for r in row["receipts"]) != row["received"]):
         raise ValueError("Order totals do not reconcile. Inspect the evidence.")
     return row
 

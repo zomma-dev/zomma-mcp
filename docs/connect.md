@@ -31,6 +31,8 @@ connection = api.connect(
     request_id=os.environ["ZOMMA_REQUEST_ID"],
 )
 print(connection["id"], connection["web_url"])
+if connection.get("login_setup_url"):
+    print("If sign-in is needed, open", connection["login_setup_url"])
 ```
 
 ```js [Node.js]
@@ -42,6 +44,7 @@ const connection = await api.connect({
   context: "Seattle warehouse. Find purchase order lookups and receipt history. Read only.",
 }, { requestId: process.env.ZOMMA_REQUEST_ID })
 console.log(connection.id, connection.web_url)
+if (connection.login_setup_url) console.log("If sign-in is needed, open", connection.login_setup_url)
 ```
 
 ```json [MCP]

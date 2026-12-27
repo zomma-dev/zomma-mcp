@@ -34,6 +34,7 @@ const downloads = [
   "zomma.mjs",
   "zomma.d.mts",
   "mcp.mjs",
+  "mcp.d.mts",
   "AGENTS.md",
   "openapi.json",
   "tools.json",
@@ -47,6 +48,33 @@ write(".well-known/skills/zomma/SKILL.md", skill)
 write(
   ".well-known/skills/index.json",
   JSON.stringify({ skills: [{ name: "zomma", description: skillDesc, files: ["SKILL.md"] }] }),
+)
+const apiLinks = (route, title, schema, guide, tools) => ({
+  anchor: origin + route,
+  "service-desc": [{ href: origin + schema, type: "application/vnd.oai.openapi+json", title }],
+  "service-doc": [{ href: origin + guide, type: "text/html" }],
+  ...(tools
+    ? { "service-meta": [{ href: origin + tools, type: "application/json", title: "MCP tools" }] }
+    : {}),
+})
+write(
+  ".well-known/api-catalog",
+  JSON.stringify(
+    {
+      linkset: [
+        apiLinks("/api/v1", "Fictional orders. No credentials.", "/api/v1/openapi.json", "/sandbox"),
+        apiLinks(
+          "/reference/api",
+          "Enabled workspace. Use the host from Settings.",
+          "/openapi.json",
+          "/reference/api",
+          "/tools.json",
+        ),
+      ],
+    },
+    null,
+    2,
+  ) + "\n",
 )
 write("zomma.py", read("python/zomma.py"))
 write("order.py", read("examples/order.py"))
@@ -64,6 +92,7 @@ const header = `# Zomma
 - [Skill](${origin}/SKILL.md): reusable instructions for coding agents.
 - [Project instructions](${origin}/AGENTS.md): short repository snippet.
 - [Public repository](${repo}): clients, examples, CLI, docs and local sandbox.
+- [API catalog](${origin}/.well-known/api-catalog): discover the sandbox and workspace descriptions.
 - [Workspace OpenAPI](${origin}/openapi.json): reference snapshot. Use the workspace host from Settings, never send keys here.
 - [MCP schemas](${origin}/tools.json): platform tools and their input fields.
 - [Sandbox OpenAPI](${origin}/api/v1/openapi.json): executable fictional purchase orders.

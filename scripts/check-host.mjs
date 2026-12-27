@@ -31,20 +31,38 @@ for (const path of [
   "/SKILL.md",
   "/AGENTS.md",
   "/tools.json",
+  "/.well-known/api-catalog",
   "/.well-known/skills/index.json",
   "/.well-known/skills/zomma/SKILL.md",
   "/zomma.py",
   "/zomma.mjs",
-  "/zomma-portals-1.0.0.tgz",
+  "/mcp.d.mts",
+  "/order.py",
+  "/order_mcp.py",
+  "/order.mjs",
+  "/order-mcp.mjs",
+  "/zomma-portals-1.0.1.tgz",
   "/social.png",
 ]) {
   checks.push(async () => {
     const res = await fetch(host + path, { redirect: "error" })
     assert.equal(res.status, 200, path)
     assert.ok(!res.headers.get("content-type").includes("text/html"))
-    if (path.endsWith(".json")) await res.json()
+    if (path === "/.well-known/api-catalog") {
+      assert.ok(res.headers.get("content-type")?.startsWith("application/linkset+json"))
+      const catalog = await res.json()
+      assert.deepEqual(
+        catalog.linkset.map((x) => x["service-desc"][0].href),
+        [origin + "/api/v1/openapi.json", origin + "/openapi.json"],
+      )
+    } else if (path.endsWith(".json")) await res.json()
     else assert.ok((await res.arrayBuffer()).byteLength > 40)
   })
 }
+checks.push(async () => {
+  const res = await fetch(host + "/api/v1/openapi.json", { method: "HEAD" })
+  assert.equal(res.status, 200)
+  assert.ok(res.headers.get("content-type")?.includes("application/json"))
+})
 for (let i = 0; i < checks.length; i += 6) await Promise.all(checks.slice(i, i + 6).map((fn) => fn()))
 console.log(`${checks.length} public responses verified at ${host}`)

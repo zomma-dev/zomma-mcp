@@ -29,4 +29,4 @@ Use a vendor API when it supports the operation and access you need. Zomma cover
 
 A single action can open the app, find the record, check exceptions and return evidence. Your code asks for the outcome once. [See how an action works](https://docs.zommalabs.com/actions).
 
-> The public sandbox is available to everyone. Real connections, desktop jobs and evaluations require a Zomma workspace with **API access** and **Manage connections** enabled. Get the API address from that workspace.
+> The public sandbox is available to everyone. Real connections, desktop jobs and evaluations require a Zomma workspace with **API access** and **Manage connections** enabled. Get the API address from that workspace. [Set up access](https://docs.zommalabs.com/authentication#choose-a-key).

@@ -10,3 +10,13 @@ const workspace = zomma()
 const { id, map } = await workspace.connect({ url: "https://orders.example.com" })
 const discovery = await workspace.portal(id).wait(map)
 if (discovery.state === "ready") console.log(await workspace.portal(id).actions())
+
+import { mcp } from "zomma-portals/mcp"
+import type { Receipt } from "zomma-portals"
+const remote = await mcp({ sandbox: true, portalId: "portal_orchard" })
+const { name } = (await remote.tools())[0]
+const response = await remote.call<Receipt>(name, { input: { order_id: "PO-417" }, request_id: "sample" })
+const taskId: string = response.id
+console.log(taskId)
+// @ts-expect-error No bearer on a sandbox connection.
+await mcp({ sandbox: true, apiKey: "placeholder" })

@@ -10,6 +10,8 @@ There are two sign-ins. Your application uses a Zomma key. Zomma uses a separate
 | Connect accounts, map actions or run evaluations | Personal key with the relevant permissions | **Settings → API access** |
 | Call one customer's tools from a backend | App key pinned to one connection and selected action versions | **Manage connections → select a connection → Create app key** |
 
+No workspace yet? [Request early access](mailto:hello@zommalabs.com?subject=Zomma%20API%20access) or use the [no-key demo](https://docs.zommalabs.com/quickstart). Give the team a brief description of the application and the outcome. Leave out account details, credentials and private records.
+
 A workspace admin must enable API access. For portal setup, use a workspace admin's personal key. Open **Settings → API access**, choose a name and expiration, then **Create key**. Save the secret once in your backend secret store. A key cannot issue another key or switch workspaces. If **Manage connections** is unavailable, [try the sandbox](https://docs.zommalabs.com/sandbox) while your workspace gets access.
 
 Configure these variables outside source control.
