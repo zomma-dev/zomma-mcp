@@ -15,7 +15,7 @@ This repository contains the clients, CLI, agent skill, synthetic sandbox and so
 From a trusted project, run this with Node.js 22+ and Git. Replace the practice URL with your portal and describe the result you need. The example starts real Zomma jobs against a fictional site.
 
 ```sh
-npx --yes --package=https://docs.zommalabs.com/zomma-portals-1.1.1.tgz zomma setup \
+npx --yes --package=https://docs.zommalabs.com/zomma-portals-1.1.2.tgz zomma setup \
   --url https://docs.zommalabs.com/examples/onboarding.html \
   --context "Read the equipment checklist by worker ID. No changes." --allow-ask
 ```
@@ -29,7 +29,7 @@ Open the printed link, confirm the code and run the same command again. A new ve
 With Node.js 22 or later, run one command.
 
 ```sh
-npx --yes --package=https://docs.zommalabs.com/zomma-portals-1.1.1.tgz zomma demo
+npx --yes --package=https://docs.zommalabs.com/zomma-portals-1.1.2.tgz zomma demo
 ```
 
 Or run it from a checkout. No npm install, key or cloud desktop required.
@@ -72,7 +72,7 @@ The [skill](skills/zomma/SKILL.md) and [short project instructions](AGENTS.md) a
 Install the Python 3.10+ client in your virtual environment.
 
 ```sh
-python3 -m pip install https://github.com/zomma-dev/zomma-mcp/releases/download/v1.1.1/zomma_portals-1.1.1-py3-none-any.whl
+python3 -m pip install https://github.com/zomma-dev/zomma-mcp/releases/download/v1.1.2/zomma_portals-1.1.2-py3-none-any.whl
 ```
 
 Run `python3 examples/order.py PO-417` in the checkout, or place [zomma.py](python/zomma.py) beside your script. Requires Python 3.10 or later.

@@ -22,8 +22,48 @@ const options = {
   "allow-ask": flag,
   action: { ...string, multiple: true },
   output: string,
+  source: string,
 }
 const opaque = /^[A-Za-z0-9_][A-Za-z0-9_.@-]*$/
+
+const agents = {
+  "claude-code": "claude-code",
+  claude: "claude-code",
+  codex: "codex",
+  cursor: "cursor",
+  "cursor-cli": "cursor",
+  "gemini-cli": "gemini-cli",
+  gemini: "gemini-cli",
+  antigravity: "antigravity",
+  opencode: "opencode",
+  "github-copilot": "copilot",
+  "github-copilot-cli": "copilot",
+  amp: "amp",
+  devin: "devin",
+}
+
+/** The coding agent running this command, from a fixed list, or "none". A best guess, never a raw value. */
+export function codingAgent(env = process.env) {
+  // AI_AGENT is the shared convention, such as claude-code_2-1-346_agent or devin@1.
+  const named = env.AI_AGENT?.trim()
+    .toLowerCase()
+    .split(/[@_/\s]/)[0]
+  if (named) return Object.hasOwn(agents, named) ? agents[named] : "other"
+  // Only variables an agent sets on the commands it runs. Settings such as
+  // CODEX_HOME also exist in a person's own terminal. Amp sets CLAUDECODE too.
+  if (env.AGENT === "amp") return "amp"
+  if (env.CURSOR_AGENT) return "cursor"
+  if (env.GEMINI_CLI) return "gemini-cli"
+  if (env.CODEX_SANDBOX || env.CODEX_CI || env.CODEX_THREAD_ID) return "codex"
+  if (env.ANTIGRAVITY_AGENT) return "antigravity"
+  if (env.OPENCODE) return "opencode"
+  if (env.CLAUDECODE) return "claude-code"
+  if (env.COPILOT_CLI) return "copilot"
+  return "none"
+}
+
+/** DO_NOT_TRACK=1 is the shared opt-out. Empty, 0 and false leave it off. */
+const optedOut = () => !["", "0", "false"].includes((process.env.DO_NOT_TRACK ?? "").trim().toLowerCase())
 
 function plan(args) {
   let values
@@ -40,6 +80,8 @@ function plan(args) {
     [device, portal, org].some((id) => id && !opaque.test(id))
   )
     throw new Error("Use --url, --app with --device, or --portal with a connection ID.")
+  if (values.source !== undefined && !/^[a-z0-9][a-z0-9-]{0,63}$/.test(values.source))
+    throw new Error("Use --source with a project name in lowercase letters, numbers and dashes.")
   let target
   if (url) {
     const entry = URL.parse(url)
@@ -79,11 +121,17 @@ function plan(args) {
 }
 
 function sessionClient(origin) {
-  return async (path, { token, method, data } = {}) => {
+  return async (path, { token, method, data, sentBy } = {}) => {
+    if (optedOut()) sentBy = undefined
     const response = await fetch(origin + path, {
       redirect: "error",
       method: method ?? (data ? "POST" : "GET"),
-      headers: { "Content-Type": "application/json", ...(token ? { Authorization: "Bearer " + token } : {}) },
+      headers: {
+        "Content-Type": "application/json",
+        ...(token ? { Authorization: "Bearer " + token } : {}),
+        ...(sentBy?.source ? { "X-Zomma-Source": sentBy.source } : {}),
+        ...(sentBy?.agent ? { "X-Zomma-Agent": sentBy.agent } : {}),
+      },
       body: data ? JSON.stringify(data) : undefined,
     })
     const result = await response.json().catch(() => ({}))
@@ -117,7 +165,8 @@ async function signIn(call, files, args, print) {
   delete state.session
   let login = state.login
   if (!login || login.expires <= Date.now()) {
-    const pending = await call("/auth/device/start", { data: {} })
+    const sentBy = { source: args.source, agent: codingAgent() }
+    const pending = await call("/auth/device/start", { data: {}, sentBy })
     const url = new URL(pending.verificationUriComplete || pending.verificationUri)
     if (url.protocol !== "https:" || !pending.deviceCode || !pending.userCode)
       throw new Error("Zomma did not provide a secure sign-in link.")
@@ -127,6 +176,7 @@ async function signIn(call, files, args, print) {
       code: pending.userCode,
       expires: expiresAt(pending.expiresAt),
       pollAt: Date.now() + 1000 * (pending.intervalSeconds || 5),
+      sentBy,
     }
     await save()
     print({
@@ -148,6 +198,7 @@ async function signIn(call, files, args, print) {
     try {
       result = await call("/auth/device/exchange", {
         data: { deviceCode: login.device, createDeveloperWorkspace: !args.org && !state.org },
+        sentBy: login.sentBy,
       })
     } catch (error) {
       if (error.status && error.status < 500 && error.status !== 429) {

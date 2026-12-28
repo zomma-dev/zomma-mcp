@@ -20,6 +20,7 @@ const help = `Zomma · https://docs.zommalabs.com
     --org ID --enable-api      Choose a workspace. Enabling API access affects its entire team
     --wait                     Wait for approval, or rerun after opening the printed link
     --new                      Connect a second account at the same URL
+    --source NAME              Tell Zomma which public project sent you
   zomma demo [PO-417]          Check REST and MCP on a local fictional order
   zomma serve                  Serve the same fixture on 127.0.0.1:8787
   zomma init codex|claude [--workspace]
@@ -31,7 +32,8 @@ const help = `Zomma · https://docs.zommalabs.com
   zomma task TASK_ID           Read a receipt and result
 
 Workspace calls use ZOMMA_API_URL and ZOMMA_API_KEY. Set PORTAL_ID for one connection.
-For run and ask, save a ZOMMA_REQUEST_ID before sending. No keys on the command line.`
+For run and ask, save a ZOMMA_REQUEST_ID before sending. No keys on the command line.
+Sign-in names the coding agent that ran setup. DO_NOT_TRACK=1 leaves out both it and --source.`
 
 async function demo(order) {
   const fixture = await start()

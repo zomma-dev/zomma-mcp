@@ -4,7 +4,7 @@ The public sandbox needs no key and accepts fictional orders only. The checklist
 
 ## Set up through a coding agent
 
-Follow [the setup guide](https://docs.zommalabs.com/setup.md) on a trusted machine. Run `npx --yes --package=https://docs.zommalabs.com/zomma-portals-1.1.1.tgz zomma setup --url URL` with the portal URL. Sign in at the printed link and verify the code. Your agent repeats the command, checks discovery and pins the action with `--action name@version`. Keep the personal key outside the app. The CLI writes the app key to an ignored `.env.zomma`. Never paste these files into chat.
+Follow [the setup guide](https://docs.zommalabs.com/setup.md) on a trusted machine. Run `npx --yes --package=https://docs.zommalabs.com/zomma-portals-1.1.2.tgz zomma setup --url URL` with the portal URL. Sign in at the printed link and verify the code. Your agent repeats the command, checks discovery and pins the action with `--action name@version`. Keep the personal key outside the app. The CLI writes the app key to an ignored `.env.zomma`. Never paste these files into chat.
 
 If your developer uses this method, you can skip manual key creation. A portal login or MFA challenge may still need you.
 

@@ -192,6 +192,11 @@
   ],
   "redirects": [
     {
+      "source": "/zomma-portals-1.1.1.tgz",
+      "destination": "https://github.com/zomma-dev/zomma-mcp/releases/download/v1.1.1/zomma-portals-1.1.1.tgz",
+      "permanent": true
+    },
+    {
       "source": "/zomma-portals-1.1.0.tgz",
       "destination": "https://github.com/zomma-dev/zomma-mcp/releases/download/v1.1.0/zomma-portals-1.1.0.tgz",
       "permanent": true
