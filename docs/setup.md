@@ -12,6 +12,18 @@ Use Zomma to build an equipment checklist assistant for https://docs.zommalabs.c
 
 For your own portal, use its approved HTTPS entry page without query strings, fragments or credentials. Give the agent the account and role to use, the outcome to verify and any limits on its authority. For a backend that only needs a fixed task, ask for a key limited to that action.
 
+## Get started without a portal URL
+
+If you have only the name of a service, your agent can start Zomma sign-in from the project directory with Node.js 22+ and Git. For an offline demo, skip sign-in.
+
+```bash
+npx --yes --package=https://docs.zommalabs.com/zomma-portals-1.1.0.tgz zomma setup
+```
+
+The first call in a new project returns a browser link and public code. Show both to the requester and explain that approval lets the CLI set up their workspace and keys. In the same message, ask only for the missing details, such as the outcome and the approved portal address. Keep passwords and private sign-in links out of chat.
+
+After approval, run setup from the same directory with the confirmed `--url` and `--context` as shown below. This resumes the pending sign-in. To finish with just a workspace key, repeat the command without arguments. A later request for an app key may require another browser approval.
+
 ## Start setup
 
 Run from the project directory on a trusted machine with Node.js 22+ and Git. This command starts real work after approval. It works with Python projects too.

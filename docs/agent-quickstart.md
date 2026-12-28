@@ -4,7 +4,9 @@ Build a portal or desktop integration with Zomma. For an authorized account, sta
 
 ## Set up an account and keys
 
-If the developer asked you to integrate a real system, check for existing server credentials without printing them. With none, follow [setup](https://docs.zommalabs.com/setup.md) from the project directory. Replace the URL and outcome with the authorized values.
+If the developer asked you to integrate a real system, check for existing server credentials without printing them. With none, follow [setup](https://docs.zommalabs.com/setup.md) from the project directory. The CLI creates the keys and saves them privately.
+
+**Only have the service name?** [Start sign-in without a portal URL](https://docs.zommalabs.com/setup#get-started-without-a-portal-url) and ask what to do and where to verify it. Keep examples separate from the customer's actual workflow. Once you know the authorized target and outcome, substitute them below.
 
 ```bash
 npx --yes --package=https://docs.zommalabs.com/zomma-portals-1.1.0.tgz zomma setup \

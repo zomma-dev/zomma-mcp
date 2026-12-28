@@ -1,14 +1,22 @@
-# Check an onboarding step with Rippling and Zomma
+# Integrate Rippling with Zomma agents
 
-Use [Rippling’s API](https://developer.rippling.com/documentation/rest-api) for worker IDs. This example uses Zomma to check a separate, fictional equipment portal and distinguish a pending checklist from missing access.
+If the request is simply “integrate Rippling with Zomma,” ask what the agent should do and where it can verify the result. The onboarding checklist below is a fictional example.
+
+For a real integration without Zomma keys, [start browser sign-in](https://docs.zommalabs.com/setup#get-started-without-a-portal-url) while you clarify the task. Give the requester the link and public code. The CLI handles key creation. Signing in to Zomma grants no access to Rippling.
 
 ## Decide what needs the screen
 
-If the checklist lives inside Rippling, check [API access](https://developer.rippling.com/documentation/rest-api/essentials/how-to-get-api-access), [custom objects](https://developer.rippling.com/documentation/rest-api/guides/customobjects), [Rippling’s own MCP tools](https://developer.rippling.com/documentation/rippling-platform/rippling-mcp/overview) and approved reports first. Verify the exact field and role before relying on any of them. If the field is unavailable, return **unknown** and ask your administrator about a supported integration.
+If the answer lives inside Rippling, check [API access](https://developer.rippling.com/documentation/rest-api/essentials/how-to-get-api-access), [custom objects](https://developer.rippling.com/documentation/rest-api/guides/customobjects), [Rippling’s own MCP tools](https://developer.rippling.com/documentation/rippling-platform/rippling-mcp/overview) and approved reports first. Verify the exact field and role before requesting access.
+
+For example, did a new hire receive a laptop? An assignment shows who should get it. A shipment scan can confirm delivery to an address. If you need proof the employee received it, look for their acknowledgment. Without that evidence, return **unknown**.
 
 > Rippling’s [customer terms](https://app.rippling.com/tos) and [user terms](https://app.rippling.com/legal/user) restrict automated access and sharing personal logins. Do not give Zomma a person’s Rippling credentials. Keep automated access to the Rippling interface out of the workflow unless your agreement expressly permits it. Check the [current terms](https://www.rippling.com/legal) with your administrator.
 
-The [practice portal](https://docs.zommalabs.com/examples/onboarding.html) is fictional. It has three records and no sign-in. It illustrates the decision your application needs to make. Nothing on that page connects to Rippling.
+If the answer lives in a separate system, [connect that portal](https://docs.zommalabs.com/connect) with the approved role. Use the worker ID you already have or get it from [Rippling’s API](https://developer.rippling.com/documentation/rest-api). Send only what the lookup needs.
+
+## Try a fictional onboarding checklist
+
+The [practice portal](https://docs.zommalabs.com/examples/onboarding.html) has three records and no sign-in. It illustrates how to distinguish a pending checklist from missing access. Nothing on that page connects to Rippling.
 
 ## Give it to your agent
 
@@ -113,7 +121,7 @@ Expect a successful task with `result.worker_id` equal to `W-101`, `result.statu
 
 ## Connect your own account
 
-For a separate equipment system that permits automation, start with a read-only test account. Have an admin [connect the portal](https://docs.zommalabs.com/connect) with the approved entry URL. Give them the returned `login_setup_url`. They can choose **Enter login** for the private 1Password form or **Use a saved login**. See [connecting your own vault](https://docs.zommalabs.com/authentication#use-your-own-1password). Never ask for a password in chat.
+For a separate equipment system that permits automation, start with a read-only test account. Use [setup](https://docs.zommalabs.com/setup) with its approved entry URL. If a login is required, give the owner the returned `login_setup_url`. They can choose **Enter login** for the private 1Password form or **Use a saved login**. See [connecting your own vault](https://docs.zommalabs.com/authentication#use-your-own-1password). Never ask for a password in chat.
 
 Read the equipment portal’s actual schema. If an existing action does not cover the task, use [add_action](https://docs.zommalabs.com/actions) with an instruction like this.
 

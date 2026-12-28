@@ -196,6 +196,34 @@ test("one approval creates isolated keys, verifies the scoped key and resumes th
   await assert.rejects(server.run(["--action", "read@1"]), /existing key permissions/)
 })
 
+test("start with just sign-in and add the confirmed target before issuing a scoped key", async (t) => {
+  const server = await fixture(t)
+  const start = await server.run([])
+  assert.equal(start.status, "sign_in")
+  assert.equal(server.keys.length, 0)
+  assert.equal(server.calls.length, 1)
+
+  const connected = await server.run(["--url", target[1], "--context", "Check an equipment record."])
+  assert.equal(connected.portal_id, portal)
+  assert.equal(connected.app_env, undefined)
+  assert.equal(server.keys.length, 1)
+  const connections = server.calls.filter((c) => c.path.endsWith("/portals") && c.json)
+  assert.equal(connections.length, 1)
+  assert.equal(connections[0].json.url, target[1])
+  assert.equal(connections[0].json.context, "Check an equipment record.")
+
+  server.state = "ready"
+  server.actions = [{ name: "read_record", version: 2, effect: "read", available: true }]
+  const ready = await server.run(["--action", "read_record@2"])
+  assert.equal(ready.status, "ready")
+  assert.deepEqual(ready.grant, {
+    portal_id: portal,
+    actions: [{ name: "read_record", version: 2 }],
+    allow_ask: false,
+  })
+  assert.equal(server.calls.filter((c) => c.path === "/auth/device/start").length, 1)
+})
+
 test("choose a company and a connection before granting just the selected action", async (t) => {
   const server = await fixture(t)
   server.orgs.push({ id: "org_2", name: "Two" })
