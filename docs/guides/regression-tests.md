@@ -24,7 +24,7 @@ Expect three passes. Deliberately change the expected balance for PO-419 to 1 to
 
 ## Compare real runs
 
-Use only approved records. Keep expected answers out of the worker's input. Inspect the generated cases, record the dataset revision, case IDs and procedure version and run a baseline. Repeat after the model or procedure changes. If the portal copy or labels also changed, record the difference before attributing a score change to the model.
+Keep expected answers out of the worker's input. Inspect the generated cases, record the dataset revision, case IDs and procedure version and run a baseline. Repeat after the model or procedure changes. If the portal copy or labels also changed, record the difference before attributing a score change to the model.
 
 A completed run can contain a wrong answer or no answer. Check evidence and scoring errors before trusting the aggregate. Keep ungraded examples separate from failures.
 

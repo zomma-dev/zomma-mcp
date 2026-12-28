@@ -10,17 +10,17 @@ Here is a complete request for a real Zomma job on a fictional website. Use the 
 Use Zomma to build an equipment checklist assistant for https://docs.zommalabs.com/examples/onboarding.html. Follow https://docs.zommalabs.com/setup.md. Give me the sign-in link, configure a free-form app key privately, and verify worker W-101. Read only. Don't print secrets.
 ```
 
-For your own portal, use its approved HTTPS entry page without query strings, fragments or credentials. Give the agent the account and role to use, the outcome to verify and any limits on its authority. For a backend that only needs a fixed task, ask for a key limited to that action.
+For your own portal, use its HTTPS entry page without query strings, fragments or credentials. Give the agent the account and role to use, the outcome to verify and any limits on its authority. For a backend that only needs a fixed task, ask for a key limited to that action.
 
 ## Get started without a portal URL
 
 If you have only the name of a service, your agent can start Zomma sign-in from the project directory with Node.js 22+ and Git. For an offline demo, skip sign-in.
 
 ```bash
-npx --yes --package=https://docs.zommalabs.com/zomma-portals-1.1.0.tgz zomma setup
+npx --yes --package=https://docs.zommalabs.com/zomma-portals-1.1.1.tgz zomma setup
 ```
 
-The first call in a new project returns a browser link and public code. Show both to the requester and explain that approval lets the CLI set up their workspace and keys. In the same message, ask only for the missing details, such as the outcome and the approved portal address. Keep passwords and private sign-in links out of chat.
+The first call in a new project returns a browser link and public code. Show both to the requester and explain that approval lets the CLI set up their workspace and keys. In the same message, ask only for the missing details, such as the outcome and the portal address. Keep passwords and private sign-in links out of chat.
 
 After approval, run setup from the same directory with the confirmed `--url` and `--context` as shown below. This resumes the pending sign-in. To finish with just a workspace key, repeat the command without arguments. A later request for an app key may require another browser approval.
 
@@ -29,7 +29,7 @@ After approval, run setup from the same directory with the confirmed `--url` and
 Run from the project directory on a trusted machine with Node.js 22+ and Git. This command starts real work after approval. It works with Python projects too.
 
 ```bash
-npx --yes --package=https://docs.zommalabs.com/zomma-portals-1.1.0.tgz zomma setup \
+npx --yes --package=https://docs.zommalabs.com/zomma-portals-1.1.1.tgz zomma setup \
   --url https://docs.zommalabs.com/examples/onboarding.html \
   --context "Read the fictional equipment checklist by worker ID. Make no changes." \
   --allow-ask
@@ -53,7 +53,7 @@ The examples below use `zomma` from the [installed package](https://docs.zommala
 | Give an app free-form access | `zomma setup --portal PORTAL_ID --allow-ask` | App key that can submit instructions on that connection |
 | Connect an installed app | `zomma setup --app "Orders" --device DEVICE_ID` | Same setup on an authorized [linked computer](https://docs.zommalabs.com/connect#connect-an-installed-application) |
 
-**For a fixed integration**, omit `--allow-ask`. Once mapping finishes, run `zomma setup --action get_order@1` in the same directory, using the actual name and version from `actions`. Repeat `--action` for other approved versions. If a workflow is missing, [define one outcome](https://docs.zommalabs.com/actions#add-a-repeatable-workflow) with the personal key and wait for its version before granting access.
+**For a fixed integration**, omit `--allow-ask`. Once mapping finishes, run `zomma setup --action get_order@1` in the same directory, using the actual name and version from `actions`. Repeat `--action` for other versions your app needs. If a workflow is missing, [define one outcome](https://docs.zommalabs.com/actions#add-a-repeatable-workflow) with the personal key and wait for its version before granting access.
 
 **For a conversational agent**, choose `--allow-ask` only with permission. It can request writes within the connected account's authority. A read-only instruction alone does not restrict a credential. Use a read-only account when required. You can combine this option with explicit action versions.
 
@@ -68,7 +68,7 @@ Repeat setup from the original directory and use the same `--output` filename wh
 | `api_disabled` | An authorized admin can append `--enable-api`. This changes access for the whole workspace. |
 | `choose_connection` | Confirm the account. Replace URL and context with `--portal ID`, or use `--new` with the URL for another account. |
 | `needs_login` | Give the account owner `login_setup_url` for [private sign-in or 1Password](https://docs.zommalabs.com/authentication#sign-in-to-a-portal). The portal may also require MFA or admin approval. |
-| `waiting_for_actions` | Check `map`, inspect the available versions and repeat with the approved action. |
+| `waiting_for_actions` | Check `map`, inspect the available versions and repeat with the selected action. |
 | `queued`, `starting`, `running` | Check again later. The test copy can finish independently of mapping. |
 | `ready` | Check the granted schema or MCP tools. Test an authorized record, [verify the task](https://docs.zommalabs.com/tasks) and compare the result with the source. |
 | Other state or error | Inspect `next`, the task and its evidence. Resolve any question or missing permission before repeating a write. |

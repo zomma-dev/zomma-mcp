@@ -1,6 +1,6 @@
 # Choose an API, browser tool or desktop workflow
 
-Choose the simplest supported interface that can complete and verify the entire task. First check whether the vendor exposes the needed fields and actions for your account.
+Compare the options by the outcome you need, the evidence your app should receive and who will maintain the integration.
 
 ## Compare the options
 
@@ -20,4 +20,4 @@ Run `node cli.mjs demo PO-417` in the [public repository](https://github.com/zom
 
 ## Test a hard case first
 
-For a supplier, check an order with partial receipts, one with zero due, and a missing record. For an HR system, use a fictional employee and an approved read-only tenant. Include a permission error. If the first test can succeed without the source evidence, it is too weak to choose a tool.
+For a supplier, check an order with partial receipts, one with zero due, and a missing record. For an HR system, try an onboarding lookup for a test employee. Include a permission error. If the first test can succeed without the source evidence, it is too weak to choose a tool.

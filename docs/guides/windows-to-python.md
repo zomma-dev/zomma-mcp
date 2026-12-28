@@ -1,6 +1,6 @@
 # Turn a Windows desktop app into a Python API
 
-Use a linked computer when the required operation exists only in a locally installed program. A Zomma specialist works in the installed application. Your Python service sends the business request and reads the task.
+Use a linked computer to run a workflow in a locally installed program. A Zomma specialist works in the installed application. Your Python service sends the business request and reads the task.
 
 ## Check the integration shape first
 
@@ -8,7 +8,7 @@ In the [public repository](https://github.com/zomma-dev/zomma-mcp), run `python3
 
 ## Link Windows
 
-1. Install Zomma Desktop on a machine your organization authorizes for this work. Sign in and link it to the correct workspace.
+1. Install Zomma Desktop on the machine that runs the application. Sign in and link it to the correct workspace.
 2. Start the target application, check the intended account and confirm the report is accessible. Keep the machine online. Use synthetic records during setup.
 3. With a personal admin key and [the Python client](https://docs.zommalabs.com/clients#python), inspect the available computers.
 
@@ -49,4 +49,4 @@ A desktop app may require the authorized person to sign in on that machine. Do n
 
 ## Call the result from your backend
 
-After discovery, check the schema. For an application with the same `get_order` v1 definition, grant only that version and run `python3 examples/order.py PO-418 --workspace` with an approved record and new request ID. Adapt the example if your action has a different contract. Verify the ledger on screen before deploying.
+After discovery, check the schema. For an application with the same `get_order` v1 definition, grant only that version and run `python3 examples/order.py PO-418 --workspace` with a test record and a new request ID. Adapt the example if your action has a different contract. Verify the ledger on screen before deploying.
