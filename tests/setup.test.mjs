@@ -4,7 +4,7 @@ import { mkdtemp, mkdir, writeFile, readFile, rm, stat, symlink, unlink } from "
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import test from "node:test"
-import { setup } from "../setup.mjs"
+import { codingAgent, setup } from "../setup.mjs"
 
 const target = ["--url", "https://records.example.test/", "--allow-ask"]
 const origin = "https://api.zomma.computer"
@@ -27,6 +27,9 @@ function git(...args) {
 async function fixture(t) {
   const original = process.cwd(),
     home = process.env.HOME
+  // The machine running these tests may set either one.
+  const settings = { AI_AGENT: process.env.AI_AGENT, DO_NOT_TRACK: process.env.DO_NOT_TRACK }
+  for (const name in settings) delete process.env[name]
   const folder = await mkdtemp(join(tmpdir(), "zomma-signup-"))
   const project = join(folder, "project")
   await mkdir(project)
@@ -38,6 +41,9 @@ async function fixture(t) {
     process.chdir(original)
     if (home) process.env.HOME = home
     else delete process.env.HOME
+    for (const [name, value] of Object.entries(settings))
+      if (value === undefined) delete process.env[name]
+      else process.env[name] = value
     await rm(folder, { recursive: true, force: true })
   })
   const calls = [],
@@ -194,6 +200,71 @@ test("one approval creates isolated keys, verifies the scoped key and resumes th
   assert.equal(server.calls.filter((c) => c.path.endsWith("/portals") && c.json).length, 1)
   await assert.rejects(server.run(["--url", "https://other.example.test/"]), /different account/)
   await assert.rejects(server.run(["--action", "read@1"]), /existing key permissions/)
+})
+
+test("--source names the project on sign-in only, and survives a rerun", async (t) => {
+  const server = await fixture(t)
+  const source = (path) =>
+    server.calls.filter((c) => c.path === path).map((c) => c.init.headers["X-Zomma-Source"])
+  await server.run([...target, "--source", "example-project"])
+  await server.run()
+  assert.deepEqual(source("/auth/device/start"), ["example-project"])
+  assert.deepEqual(source("/auth/device/exchange"), ["example-project"])
+  const signIn = (c) => c.path.startsWith("/auth/device/")
+  assert.ok(server.calls.some((c) => !signIn(c)))
+  for (const call of server.calls.filter((c) => !signIn(c)))
+    assert.equal(call.init.headers["X-Zomma-Source"], undefined)
+})
+
+test("sign-in names the agent that started it, never its raw value", async (t) => {
+  const server = await fixture(t)
+  process.env.AI_AGENT = "claude-code_2-1-346_agent"
+  await server.run([])
+  // The person may finish the same sign-in from another terminal.
+  process.env.AI_AGENT = "codex"
+  await server.run([])
+  const sent = server.calls.map((c) => [c.path.startsWith("/auth/device/"), c.init.headers["X-Zomma-Agent"]])
+  assert.ok(sent.some(([signIn]) => signIn) && sent.some(([signIn]) => !signIn))
+  for (const [signIn, agent] of sent) assert.equal(agent, signIn ? "claude-code" : undefined)
+})
+
+test("DO_NOT_TRACK sends neither name, even when set after the first run", async (t) => {
+  const names = (call) => ["X-Zomma-Source", "X-Zomma-Agent"].filter((name) => name in call.init.headers)
+  const run = [...target, "--source", "example-project"]
+  const server = await fixture(t)
+  process.env.DO_NOT_TRACK = "0" // the convention's way to say tracking is fine
+  await server.run(run)
+  assert.deepEqual(names(server.calls[0]), ["X-Zomma-Source", "X-Zomma-Agent"])
+  process.env.DO_NOT_TRACK = "1"
+  const first = server.calls.length
+  await server.run(run)
+  assert.ok(server.calls.length > first)
+  for (const call of server.calls.slice(first)) assert.deepEqual(names(call), [])
+})
+
+test("an agent is recognized only by what it sets on the commands it runs", () => {
+  const cases = [
+    [{}, "none"],
+    [{ CODEX_HOME: "/home/me/.codex", CURSOR_TRACE_ID: "a person's Cursor terminal" }, "none"],
+    [{ AI_AGENT: "claude-code_2-1-346_agent", CODEX_THREAD_ID: "1" }, "claude-code"],
+    [{ AI_AGENT: "devin@1" }, "devin"],
+    [{ AI_AGENT: "github-copilot-cli" }, "copilot"],
+    [{ AI_AGENT: "jane-doe-private-tool" }, "other"],
+    [{ AGENT: "amp", CLAUDECODE: "1" }, "amp"],
+    [{ CLAUDECODE: "1" }, "claude-code"],
+    [{ CODEX_THREAD_ID: "1" }, "codex"],
+    [{ CURSOR_AGENT: "1" }, "cursor"],
+    [{ GEMINI_CLI: "1" }, "gemini-cli"],
+  ]
+  for (const [env, name] of cases) assert.equal(codingAgent(env), name, JSON.stringify(env))
+})
+
+test("sign-in without --source sends no source, and free text is refused", async (t) => {
+  const server = await fixture(t)
+  await assert.rejects(server.run(["--source", "Jane Doe <jane@example.com>"]), /--source/)
+  assert.equal(server.calls.length, 0)
+  await server.run([])
+  assert.equal("X-Zomma-Source" in server.calls[0].init.headers, false)
 })
 
 test("start with just sign-in and add the confirmed target before issuing a scoped key", async (t) => {

@@ -17,7 +17,7 @@ For your own portal, use its HTTPS entry page without query strings, fragments o
 If you have only the name of a service, your agent can start Zomma sign-in from the project directory with Node.js 22+ and Git. For an offline demo, skip sign-in.
 
 ```bash
-npx --yes --package=https://docs.zommalabs.com/zomma-portals-1.1.1.tgz zomma setup
+npx --yes --package=https://docs.zommalabs.com/zomma-portals-1.1.2.tgz zomma setup
 ```
 
 The first call in a new project returns a browser link and public code. Show both to the requester and explain that approval lets the CLI set up their workspace and keys. In the same message, ask only for the missing details, such as the outcome and the portal address. Keep passwords and private sign-in links out of chat.
@@ -29,14 +29,14 @@ After approval, run setup from the same directory with the confirmed `--url` and
 Run from the project directory on a trusted machine with Node.js 22+ and Git. This command starts real work after approval. It works with Python projects too.
 
 ```bash
-npx --yes --package=https://docs.zommalabs.com/zomma-portals-1.1.1.tgz zomma setup \
+npx --yes --package=https://docs.zommalabs.com/zomma-portals-1.1.2.tgz zomma setup \
   --url https://docs.zommalabs.com/examples/onboarding.html \
   --context "Read the fictional equipment checklist by worker ID. Make no changes." \
   --allow-ask
 ```
 
 1. When the CLI prints `sign_in`, give the person who requested setup the returned `url` and public `code`. Sign in or sign up in the browser. Check the device and code before approving. This authorizes the CLI to manage keys with your workspace permissions. Never approve a request you did not start.
-2. **Run the same command again** in the same directory after approval. An interactive terminal can add `--wait` on the first run to wait for approval automatically. The device secret stays local. Nobody needs to paste a password, token or MFA code into the terminal or chat.
+2. **Run the same command again** in the same directory after approval. An interactive terminal can add `--wait` on the first run to wait for approval automatically. The device secret stays local. Nobody needs to paste a password, token or MFA code into the terminal or chat. Sign-in tells Zomma which coding agent ran it, such as Claude Code or Codex, and the project named with `--source`, if any. Set `DO_NOT_TRACK=1` to send neither.
 3. A new verified user gets a workspace with admin and API access. Existing users keep their memberships. The CLI creates a personal key, connects the portal, starts discovery and a separate private evaluation build, then verifies the requested app key. A queued task is a receipt. Check the result before saying it worked.
 
 The CLI emits one JSON object per update. Read `status`, `next`, `portal_id`, `map`, `eval`, `actions`, `app_env`, `workspace_env`, `openapi_url` and `mcp_url` when present. These paths and task IDs are safe to use locally. Keep account details private.

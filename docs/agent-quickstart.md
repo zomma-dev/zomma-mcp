@@ -9,7 +9,7 @@ If the developer asked you to integrate a real system, check for existing server
 **Only have the service name?** [Start sign-in without a portal URL](https://docs.zommalabs.com/setup#get-started-without-a-portal-url) and ask what to do and where to verify it. Keep examples separate from the customer's actual workflow. Once you know the portal URL and outcome, substitute them below.
 
 ```bash
-npx --yes --package=https://docs.zommalabs.com/zomma-portals-1.1.1.tgz zomma setup \
+npx --yes --package=https://docs.zommalabs.com/zomma-portals-1.1.2.tgz zomma setup \
   --url https://orders.example.com --context "Look up the remaining quantity by purchase order."
 ```
 

@@ -75,7 +75,7 @@ const schema = {
   openapi: "3.1.0",
   info: {
     title: "Zomma · Orchard Supply sandbox",
-    version: "1.1.1",
+    version: "1.1.2",
     description: "Fictional orders only. Send no credentials. Use the workspace API for real accounts.",
   },
   servers: [{ url: docs }],
@@ -146,7 +146,7 @@ function task(id) {
 }
 
 const versions = ["2026-07-28", "2025-11-25", "2025-06-18", "2025-03-26"]
-const serverInfo = { name: "zomma-sandbox", version: "1.1.1" }
+const serverInfo = { name: "zomma-sandbox", version: "1.1.2" }
 const instructions =
   "Fictional orders only. Never send keys or private records. Try PO-417. Read get_task after each lookup. " +
   docs +
