@@ -133,9 +133,7 @@ async function profileFiles(origin, envFile, dir, cwd, root) {
   }
   async function prepareProject() {
     if (await existing(project))
-      throw new Error(
-        "Kept the existing " + envFile + ". Use --env-file .env.zomma-local for a separate key.",
-      )
+      throw new Error("Kept the existing " + envFile + ". Use --output .env.zomma-local for a separate key.")
     if (root) {
       const tracked = git(cwd, "ls-files", "--error-unmatch", "--", envFile)
       if (tracked.status !== 1) throw new Error("Choose an untracked dotenv file. No key was written.")

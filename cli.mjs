@@ -15,7 +15,7 @@ const help = `Zomma · https://docs.zommalabs.com
                                Sign in and create or reuse a workspace, key and connection
     --allow-ask                Allow one portal to take free-form requests
     --action NAME@VERSION      Pin an available action (repeatable)
-    --env-file .env.zomma      Write a new ignored app file. The personal key stays outside the project
+    --output .env.zomma        Write a new ignored app file. The personal key stays outside the project
     --name NAME --context TEXT Describe the account and outcome. Never include credentials
     --org ID --enable-api      Choose a workspace. Enabling API access affects its entire team
     --wait                     Wait for approval, or rerun after opening the printed link

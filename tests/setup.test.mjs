@@ -243,6 +243,38 @@ test("an interrupted setup reuses the connection request ID and retires only its
   assert.equal(server.keys[0].id, "pak_other")
 })
 
+test("the Node executable accepts a new .env as output before the file exists", async (t) => {
+  const server = await fixture(t)
+  const args = [...target, "--output", ".env"]
+  // Node can consume its own flags even after the script name. Exercise the
+  // real argument parser, with only the initial device response supplied.
+  const start = {
+    deviceCode: "private-device",
+    userCode: "PUBLIC",
+    verificationUri: "https://login.example.test/",
+    expiresAt: expiry(),
+    intervalSeconds: 0.001,
+  }
+  const preload = "globalThis.fetch = async () => Response.json(" + JSON.stringify(start) + ")"
+  const output = execFileSync(
+    process.execPath,
+    [
+      "--import",
+      "data:text/javascript," + encodeURIComponent(preload),
+      join(import.meta.dirname, "../cli.mjs"),
+      "setup",
+      ...args,
+    ],
+    { encoding: "utf8" },
+  )
+  assert.equal(JSON.parse(output).status, "sign_in")
+  assert.ok(!output.includes(start.deviceCode))
+  const ready = await server.run(args)
+  assert.equal(ready.app_env, ".env")
+  assert.equal(git("check-ignore", ".env").trim(), ".env")
+  assert.ok((await readFile(".env", "utf8")).includes(app))
+})
+
 test("unsafe paths and URLs fail before login, preserving project files", async (t) => {
   const server = await fixture(t)
   await writeFile(".env.zomma", "keep me")
@@ -252,9 +284,9 @@ test("unsafe paths and URLs fail before login, preserving project files", async 
   await unlink(".env.zomma")
   await assert.rejects(server.run(), /untracked/)
   await symlink("not-a-key", ".env.other")
-  await assert.rejects(server.run([...target, "--env-file", ".env.other"]), /unlinked/)
+  await assert.rejects(server.run([...target, "--output", ".env.other"]), /unlinked/)
   for (const name of ["../.env", ".env.example", ".env.template", "credentials"])
-    await assert.rejects(server.run([...target, "--env-file", name]), /private dotenv/)
+    await assert.rejects(server.run([...target, "--output", name]), /private dotenv/)
   for (const url of [
     "http://plain.test",
     "https://someone:password@example.test",
@@ -279,7 +311,7 @@ test("a denied approval grants nothing and a later sign-in can finish in one inv
   assert.equal(server.keys.length, 0)
   server.denied = false
   server.pending = true
-  const done = await server.run([...target, "--wait", "--env-file", ".env.zomma"])
+  const done = await server.run([...target, "--wait", "--output", ".env.zomma"])
   assert.equal(server.calls.filter((c) => c.path === "/auth/device/start").length, 2)
   assert.equal(done.app_env, ".env.zomma")
   assert.equal(server.keys.length, 2)

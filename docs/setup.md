@@ -47,7 +47,7 @@ The examples below use `zomma` from the [installed package](https://docs.zommala
 
 ## Finish the connection
 
-Repeat setup from the original directory and use the same `--env-file` when specified. Repeating the command checks the connection and reuses the keys.
+Repeat setup from the original directory and use the same `--output` filename when specified. Repeating the command checks the connection and reuses the keys.
 
 | Response | Next step |
 | --- | --- |
@@ -66,7 +66,7 @@ Use [evaluations](https://docs.zommalabs.com/evaluations) with the personal key 
 ## Use the keys without printing them
 
 - `workspace_env` points to a private file under `~/.config/zomma/projects/` with the **personal key**. Use it for managing connections, actions and evaluations. It carries your permissions. Keep it out of the application and source control.
-- `app_env` points to **.env.zomma** by default. This file contains `ZOMMA_API_URL`, `PORTAL_ID` and the **app key** as `ZOMMA_API_KEY`. Choose another new file with `--env-file .env.local` or `--env-file .env`. The CLI checks Git, updates the local ignore file if necessary and refuses to overwrite existing files. On Unix it creates owner-only key files.
+- `app_env` points to **.env.zomma** by default. This file contains `ZOMMA_API_URL`, `PORTAL_ID` and the **app key** as `ZOMMA_API_KEY`. To create a new `.env` file, use `zomma setup --portal PORTAL_ID --action get_order@1 --output .env` with your own action and version. You can also choose `--output .env.local`. The CLI checks Git, updates the local ignore file if necessary and refuses to overwrite existing files. On Unix it creates owner-only key files.
 - Use a private backend secret store for deployment. Exclude local credentials from images, build output, client bundles and logs. API keys cannot create more keys. Both expire by default after 90 days. Use a new env file to rotate, verify it and revoke superseded keys in **Settings → API access**.
 
 After [installing the client](https://docs.zommalabs.com/clients), load the app file in a clean process. These examples only confirm that the key can read its schema.

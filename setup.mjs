@@ -21,7 +21,7 @@ const options = {
   "enable-api": flag,
   "allow-ask": flag,
   action: { ...string, multiple: true },
-  "env-file": string,
+  output: string,
 }
 const opaque = /^[A-Za-z0-9_][A-Za-z0-9_.@-]*$/
 
@@ -74,7 +74,7 @@ function plan(args) {
     target,
     actions,
     allowAsk: !!values["allow-ask"],
-    envFile: values["env-file"] || ".env.zomma",
+    envFile: values.output || ".env.zomma",
   }
 }
 
@@ -279,7 +279,7 @@ export async function setup(argv, print = (value) => console.log(JSON.stringify(
       }
       if (error instanceof ZommaError && error.status === 401)
         throw new Error(
-          "An API key expired or was revoked. Use a new --env-file to authorize replacement keys.",
+          "An API key expired or was revoked. Choose a new file with --output to authorize replacement keys.",
         )
       if (error instanceof ZommaError && error.status === 402)
         throw new Error(
@@ -306,7 +306,9 @@ async function configure(origin, args, files, print) {
     (args.portal && state.portal && args.portal !== state.portal) ||
     (goal && (state.target || state.portal) && goal !== state.target)
   )
-    throw new Error("A different account or connection is configured here. Choose a separate --env-file.")
+    throw new Error(
+      "A different account or connection is configured here. Choose a separate file with --output.",
+    )
   if (wantsKey && !(args.target || args.portal || state.portal))
     throw new Error("Choose a connection with --url, --app or --portal.")
   if (wantsKey && !state.appKey) await files.prepareProject()
@@ -392,7 +394,9 @@ async function configure(origin, args, files, print) {
   if (wantsKey) {
     const grant = { portal_id: portal, actions: args.actions, allow_ask: args.allowAsk }
     if (state.appKey && JSON.stringify(grant) !== JSON.stringify(state.appKey.grant))
-      throw new Error("Kept the existing key permissions. Use a separate --env-file for a different grant.")
+      throw new Error(
+        "Kept the existing key permissions. Choose a different file with --output for new permissions.",
+      )
     if (!state.appKey) {
       if (!args.actions.every((ref) => actions.some((a) => a.name === ref.name && a.version === ref.version)))
         return print({
