@@ -13,7 +13,7 @@ A clinic's purchasing team needs a supplier balance before it can reorder. Suppl
 | How is it verified? | Sum posted receipts, then subtract from units ordered |
 | When should it stop? | Duplicate matches, no access or an incomplete ledger |
 
-Start with the vendor's supported API or export if it covers the complete check. When only a portal or desktop report has the evidence, [connect the account](https://docs.zommalabs.com/connect) and inspect `list_actions`. Use `add_action` to describe the missing outcome once.
+[Connect the account](https://docs.zommalabs.com/connect) and inspect `list_actions` for a receipt lookup. Use `add_action` to describe the missing outcome once.
 
 ## Check it in Python
 
@@ -44,4 +44,4 @@ Expect **3**. An invalid order such as `PO-000` raises `ZommaError`. Never turn 
 
 ## Deploy a narrow integration
 
-After an authorized real lookup, check the returned name, version and fields against the function. Pin an app key to that version. Bind the connection ID to the customer in server configuration. Persist the business operation and its ID before the first request, then store the returned task ID. [Recover lost responses](https://docs.zommalabs.com/guides/prevent-duplicate-submissions) and keep past errors as [regression cases](https://docs.zommalabs.com/guides/regression-tests).
+After the first live lookup, check the returned name, version and fields against the function. Pin an app key to that version. Bind the connection ID to the customer in server configuration. Persist the business operation and its ID before the first request, then store the returned task ID. [Recover lost responses](https://docs.zommalabs.com/guides/prevent-duplicate-submissions) and keep past errors as [regression cases](https://docs.zommalabs.com/guides/regression-tests).

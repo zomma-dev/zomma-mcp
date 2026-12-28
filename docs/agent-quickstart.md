@@ -1,15 +1,15 @@
 # Agent quickstart
 
-Build a portal or desktop integration with Zomma. For an authorized account, start below. For a keyless demo, skip to the [order lookup](https://docs.zommalabs.com/agent-quickstart#run-a-check-without-a-key) or [checklist](https://docs.zommalabs.com/agent-quickstart#build-a-custom-checklist). Never guess a URL or request secrets in chat.
+Build a portal or desktop integration with Zomma. For a real account, start below. For a keyless demo, skip to the [order lookup](https://docs.zommalabs.com/agent-quickstart#run-a-check-without-a-key) or [checklist](https://docs.zommalabs.com/agent-quickstart#build-a-custom-checklist). Never guess a URL or request secrets in chat.
 
 ## Set up an account and keys
 
 If the developer asked you to integrate a real system, check for existing server credentials without printing them. With none, follow [setup](https://docs.zommalabs.com/setup.md) from the project directory. The CLI creates the keys and saves them privately.
 
-**Only have the service name?** [Start sign-in without a portal URL](https://docs.zommalabs.com/setup#get-started-without-a-portal-url) and ask what to do and where to verify it. Keep examples separate from the customer's actual workflow. Once you know the authorized target and outcome, substitute them below.
+**Only have the service name?** [Start sign-in without a portal URL](https://docs.zommalabs.com/setup#get-started-without-a-portal-url) and ask what to do and where to verify it. Keep examples separate from the customer's actual workflow. Once you know the portal URL and outcome, substitute them below.
 
 ```bash
-npx --yes --package=https://docs.zommalabs.com/zomma-portals-1.1.0.tgz zomma setup \
+npx --yes --package=https://docs.zommalabs.com/zomma-portals-1.1.1.tgz zomma setup \
   --url https://orders.example.com --context "Look up the remaining quantity by purchase order."
 ```
 
@@ -60,7 +60,7 @@ The public sandbox takes **only fictional IDs**, with no authorization header. K
 
 ## Build a custom checklist
 
-Read the [equipment guide](https://docs.zommalabs.com/guides/rippling.md). The practice portal is fictional and separate from Rippling. For a checklist inside Rippling, check supported APIs, its own MCP tools or approved reports first. Never request a person's Rippling login or automate its UI without express permission.
+To [connect Rippling](https://docs.zommalabs.com/guides/rippling.md), use the team’s sign-in URL and describe the onboarding step to check. For an offline example, the starter below uses a fictional equipment checklist.
 
 ```bash
 curl --retry 3 -fsSLO https://docs.zommalabs.com/checklist-starter.zip
@@ -73,7 +73,7 @@ Reuse `lookup` from [checklist.py](https://docs.zommalabs.com/examples/checklist
 
 ## Integrate a real account
 
-Check permission to automate the target system. Keep demo and workspace modes explicit, even when credentials exist. If a workspace request fails, never fall back to demo data.
+Keep demo and workspace modes explicit, even when credentials exist. If a workspace request fails, never fall back to demo data.
 
 1. With an app key, inspect the connection's `GET /portals/{portal_id}/openapi.json` or MCP `tools/list`. Use an allowed action version. With a personal admin key, `list_portals` first, match account and role, then [connect a site or device](https://docs.zommalabs.com/connect.md) if needed.
 2. Give the owner the returned `login_setup_url` for [private sign-in](https://docs.zommalabs.com/authentication.md). If only `web_url` is present, use **Connect login**. Check the existing task after sign-in.

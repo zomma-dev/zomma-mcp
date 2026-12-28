@@ -10,7 +10,7 @@ The web app shows the same environment, datasets, runs and scores under **Evalua
 
 ## Upload examples to a private evaluation
 
-Start with a few approved examples. Keep answers separate from the records the worker can see. For a text file, upload it with `POST /uploads` as multipart field `file`, then send the returned `upload_id` in `file_ids`. Each build accepts up to eight files of up to 10 MiB each.
+Start with a few representative examples. Keep answers separate from the records the worker can see. For a text file, upload it with `POST /uploads` as multipart field `file`, then send the returned `upload_id` in `file_ids`. Each build accepts up to eight files of up to 10 MiB each.
 
 ```js
 import { zomma } from "./zomma.mjs"
@@ -80,7 +80,7 @@ Continue with `next_offset` until it is null. If `dataset_revision` changes whil
 
 ## Run a small selection
 
-Review the cases first. Set `CASE_ID` to an approved ID and submit a single test. Omitting both `case_ids` and `sample` runs the whole dataset. One specialist runs one evaluation at a time.
+Review the cases first. Set `CASE_ID` to a case from the dataset and submit a single test. Omitting both `case_ids` and `sample` runs the whole dataset. One specialist runs one evaluation at a time.
 
 ```python
 import os

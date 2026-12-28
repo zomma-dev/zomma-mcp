@@ -86,13 +86,13 @@ execFileSync("python3", ["scripts/starter.py"])
 
 const header = `# Zomma
 
-> Zomma gives developers and agents a REST API and MCP tools for work in web portals and installed desktop apps. Use a vendor API when it covers the task. The public read-only sandbox needs no key. Real jobs require an enabled workspace.
+> Zomma gives developers and agents a REST API and MCP tools for work in web portals and installed desktop apps. The public read-only sandbox needs no key. Real jobs require an enabled workspace.
 
 ## Start here
 
 - [Sign up and create API keys](${origin}/setup.md): give the user a browser sign-in link, connect the portal and save keys privately with the CLI. New workspaces start with $50 in API credit.
-- [Agent quickstart](${origin}/agent-quickstart.md): build and verify an order lookup, then connect an authorized account.
-- [Integrate Rippling with Zomma agents](${origin}/guides/rippling.md): identify the task and source first. The optional [checklist starter](${origin}/checklist-starter.zip) tests REST and MCP offline with fictional data.
+- [Agent quickstart](${origin}/agent-quickstart.md): build and verify an order lookup, then connect your account.
+- [Integrate Rippling with Zomma agents](${origin}/guides/rippling.md): connect the account, set up a login and check an onboarding step. The optional [checklist starter](${origin}/checklist-starter.zip) tests REST and MCP offline with fictional data.
 - [Order starter](${origin}/order-starter.zip): five runnable clients with a [README](${repo}/tree/main/examples). No secrets or account required.
 - [Python REST example](${origin}/order.py) with [client](${origin}/zomma.py) and [TypeScript MCP example](${origin}/order-mcp.mts) with [setup](${origin}/mcp.md#run-a-client).
 - [Search the docs](${origin}/.well-known/search?q=1Password): GET \`/.well-known/search?q={query}\` for Markdown results. Never submit private data or credentials.

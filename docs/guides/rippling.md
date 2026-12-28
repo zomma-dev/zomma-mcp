@@ -1,16 +1,20 @@
 # Integrate Rippling with Zomma agents
 
-If the request is simply “integrate Rippling with Zomma,” ask what the agent should do and where it can verify the result. The onboarding checklist below is a fictional example.
+Connect Rippling to Zomma with the sign-in URL your team uses. Describe the outcome you want, such as checking an onboarding step by worker ID. Your app can request the result over REST or MCP.
 
-For a real integration without Zomma keys, [start browser sign-in](https://docs.zommalabs.com/setup#get-started-without-a-portal-url) while you clarify the task. Share the link and public code as soon as the CLI prints them, before writing code. The link expires in minutes. The CLI handles key creation. Signing in to Zomma grants no access to Rippling.
+## Connect Rippling
 
-## Decide what needs the screen
+1. [Start Zomma setup](https://docs.zommalabs.com/setup) with the Rippling URL and the task. If you only have the application name, [start sign-in](https://docs.zommalabs.com/setup#get-started-without-a-portal-url) while you get the URL. Share the CLI’s browser link and public code immediately. The link expires in minutes.
+2. If the connection needs a Rippling login, give the workspace admin the returned `login_setup_url`. They can [enter a login or select a saved 1Password item](https://docs.zommalabs.com/authentication#sign-in-to-a-portal). Your app only needs its Zomma key.
+3. Check `list_actions` for the workflow. Use `ask` for a one-off request or [define an action](https://docs.zommalabs.com/actions#add-a-repeatable-workflow) for a task your app will repeat. Verify the result against the record.
 
-If the answer lives inside Rippling, check [API access](https://developer.rippling.com/documentation/rest-api/essentials/how-to-get-api-access), [custom objects](https://developer.rippling.com/documentation/rest-api/guides/customobjects), [Rippling’s own MCP tools](https://developer.rippling.com/documentation/rippling-platform/rippling-mcp/overview) and approved reports first. Verify the exact field and role before requesting access.
+If your team tracks equipment in another system, [connect that portal](https://docs.zommalabs.com/connect) and use the Rippling worker ID to find the matching record.
 
-> Rippling’s [customer terms](https://app.rippling.com/tos) and [user terms](https://app.rippling.com/legal/user) restrict automated access and sharing personal logins. Do not give Zomma a person’s Rippling credentials. Keep automated access to the Rippling interface out of the workflow unless your agreement expressly permits it. Check the [current terms](https://www.rippling.com/legal) with your administrator.
+## Give it to your agent
 
-If the answer lives in a separate system, [connect that portal](https://docs.zommalabs.com/connect) with the approved role. Use the worker ID you already have or get it from [Rippling’s API](https://developer.rippling.com/documentation/rest-api). Send only what the lookup needs.
+```text
+Use Zomma to add a Rippling MCP integration to my app. Follow https://docs.zommalabs.com/guides/rippling.md for setup. Given a worker ID, check whether the new hire’s equipment checklist is complete. Return the worker ID, status and source record. Send me the sign-in link if needed.
+```
 
 ## Did the new hire receive their laptop?
 
@@ -28,10 +32,10 @@ Test the pending acknowledgment explicitly. Even a completed equipment checklist
 
 The [practice portal](https://docs.zommalabs.com/examples/onboarding.html) has three records and no sign-in. It answers a different question, “Is the equipment checklist complete?” It contains no laptop receipt records and has no connection to Rippling.
 
-## Give it to your agent
+### Try the offline example with an agent
 
 ```text
-Read https://docs.zommalabs.com/guides/rippling.md. Build a Python tool for a separate equipment portal using Zomma. Test complete, pending, restricted and wrong-worker cases with fictional data. Only report false for a verified pending record. Reuse the starter’s lookup function and link to WORKSPACE.md unchanged. Leave Rippling and real accounts untouched.
+Read https://docs.zommalabs.com/guides/rippling.md. Build a Python tool using Zomma’s offline checklist starter. Test complete, pending, restricted and wrong-worker cases with fictional data. Only report false for a verified pending record. Reuse the starter’s lookup function and link to WORKSPACE.md unchanged.
 ```
 
 ## Test without a key
@@ -131,9 +135,7 @@ Expect a successful task with `result.worker_id` equal to `W-101`, `result.statu
 
 ## Connect your own account
 
-For a separate equipment system that permits automation, start with a read-only test account. Use [setup](https://docs.zommalabs.com/setup) with its approved entry URL. If a login is required, give the owner the returned `login_setup_url`. They can choose **Enter login** for the private 1Password form or **Use a saved login**. See [connecting your own vault](https://docs.zommalabs.com/authentication#use-your-own-1password). Never ask for a password in chat.
-
-Read the equipment portal’s actual schema. If an existing action does not cover the task, use [add_action](https://docs.zommalabs.com/actions) with an instruction like this.
+For your own Rippling or equipment account, follow the [connection steps](https://docs.zommalabs.com/guides/rippling#connect-rippling) above. The example tool name and fields come from the practice portal. Read your connection’s actual schema and use [add_action](https://docs.zommalabs.com/actions) if you need a new lookup. For example, describe the result in one request.
 
 ```text
 Look up one worker by exact worker_id. Return the worker_id shown on the matched record, the equipment checklist status and source_ref. Never echo the input as proof. Use complete or pending only when the record explicitly supports it. If hidden, missing or ambiguous, return unknown. Never edit the profile or send a notification.

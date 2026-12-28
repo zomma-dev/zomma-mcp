@@ -4,7 +4,7 @@ Start by writing down which business outcome the existing automation guarantees.
 
 ## Inventory the old workflow
 
-If [UiPath Orchestrator's API](https://docs.uipath.com/orchestrator/automation-cloud/latest/api-guide/introduction) already exposes the operation you need, calling that job can be the simplest integration. For a workflow you are replacing, collect its input fields, exception queue, evidence and retry policy. Do not copy passwords, session state or private customer examples into the definition.
+Collect the input fields, exception queue, evidence and retry policy for the UiPath job you’re replacing. Do not copy passwords, session state or private customer examples into the definition.
 
 For receiving, preserve the purchase order number, quantities and receipt references. A missing order is an exception. A genuine zero is a successful result.
 
@@ -17,7 +17,7 @@ node cli.mjs demo PO-417
 node cli.mjs demo PO-419
 ```
 
-Expect 3 and 0 outstanding, respectively. Run `node cli.mjs demo PO-000` and confirm invalid input fails. Replace the samples with approved, labeled examples on a [private test copy](https://docs.zommalabs.com/evaluations).
+Expect 3 and 0 outstanding, respectively. Run `node cli.mjs demo PO-000` and confirm invalid input fails. Replace the samples with labeled examples on a [private test copy](https://docs.zommalabs.com/evaluations).
 
 ## Cut over one outcome
 
