@@ -4,12 +4,22 @@ import { lstat, mkdir, readFile, writeFile } from "node:fs/promises"
 import { dirname, join } from "node:path"
 import { pathToFileURL } from "node:url"
 import { realpathSync } from "node:fs"
+import { setup } from "./setup.mjs"
 import { mcp } from "./mcp.mjs"
 import { sandbox, SANDBOX_URL, verifyBase, zomma } from "./zomma.mjs"
 import { start } from "./sandbox/http.mjs"
 import { portalId } from "./sandbox/index.mjs"
 
 const help = `Zomma · https://docs.zommalabs.com
+  zomma setup [--url URL | --portal ID | --app NAME --device ID]
+                               Sign in and create or reuse a workspace, key and connection
+    --allow-ask                Allow one portal to take free-form requests
+    --action NAME@VERSION      Pin an available action (repeatable)
+    --output .env.zomma        Write a new ignored app file. The personal key stays outside the project
+    --name NAME --context TEXT Describe the account and outcome. Never include credentials
+    --org ID --enable-api      Choose a workspace. Enabling API access affects its entire team
+    --wait                     Wait for approval, or rerun after opening the printed link
+    --new                      Connect a second account at the same URL
   zomma demo [PO-417]          Check REST and MCP on a local fictional order
   zomma serve                  Serve the same fixture on 127.0.0.1:8787
   zomma init codex|claude [--workspace]
@@ -123,6 +133,7 @@ async function stdin() {
 }
 async function main([command, ...args]) {
   if (!command || command === "--help" || command === "help") return console.log(help)
+  if (command === "setup") return args.includes("--help") ? console.log(help) : setup(args)
   if (command === "demo" && args.length <= 1) return demo(args[0] ?? "PO-417")
   if (command === "serve" && !args.length) {
     const server = await start(8787)

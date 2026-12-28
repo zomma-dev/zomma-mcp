@@ -2,6 +2,8 @@
 
 To connect a new portal, give Zomma its sign-in URL. A connection ties one authorized account to a Zomma specialist, the agent that learns how to work in that application. Discovery checks what the account can do and proposes actions. A separate job builds a private test copy.
 
+The [setup CLI](https://docs.zommalabs.com/setup) can create your workspace, make the connection and save your keys in one flow. For an existing workspace key, use the REST or MCP steps below.
+
 ## Check existing connections
 
 Check that the vendor and your organization permit the planned automation, including any data transfer. Choose an account with only the necessary access.

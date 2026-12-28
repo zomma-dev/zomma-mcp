@@ -89,6 +89,8 @@ Read https://docs.zommalabs.com/agent-quickstart.md. Reuse the starter’s REST 
 
 ## Move to a real workspace
 
+Ready to connect your own account? [Have your coding agent handle sign-in and key setup](https://docs.zommalabs.com/setup).
+
 On a connection, **Copy setup for agent** gives you the exact endpoints without a key. If you are setting up the connection yourself, [get the workspace address](https://docs.zommalabs.com/authentication#give-your-agent-the-right-settings) first. Leave it blank until you have it.
 
 1. [Set up access](https://docs.zommalabs.com/authentication). Only use the API base and key from the same workspace.

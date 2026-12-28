@@ -2,6 +2,8 @@
 
 Your backend uses a Zomma key. The portal login stays in 1Password. A workspace admin connects the login privately, so your coding agent never needs your portal password.
 
+[Sign up and create both keys with the CLI](https://docs.zommalabs.com/setup). Your coding agent can give you a browser link, start the connection and configure your backend without handling a password in chat. Use the manual steps below for an existing account or to share setup instructions with another developer.
+
 ## Give your agent the right settings
 
 For a ready-to-share checklist with blank settings, use [WORKSPACE.md](https://docs.zommalabs.com/WORKSPACE.md). Both starter downloads include a copy.
@@ -22,18 +24,18 @@ ZOMMA_API_KEY=
 | Goal | Credential | Where to get it |
 | --- | --- | --- |
 | Try a fictional order | None | [Sandbox](https://docs.zommalabs.com/sandbox) |
-| Connect accounts, map actions or run evaluations | Personal key with the relevant permissions | **Settings → API access** |
-| Call one customer's tools from a backend | App key pinned to one connection and selected action versions | **Manage connections → select a connection → Create app key** |
+| Connect accounts, map actions or run evaluations | Personal key with the relevant permissions | `zomma setup` or **Settings → API access** |
+| Call one customer's tools from a backend | App key pinned to one connection and selected action versions | `zomma setup --action name@version` or **Manage connections → select a connection → Create app key** |
 
-No workspace yet? [Request early access](mailto:hello@zommalabs.com?subject=Zomma%20API%20access) or use the [no-key demo](https://docs.zommalabs.com/quickstart). Give the team a brief description of the application and the outcome. Leave out account details, credentials and private records.
+New to Zomma? [Create a developer workspace](https://docs.zommalabs.com/setup) with API access and $50 in API credit, or use the [no-key demo](https://docs.zommalabs.com/quickstart).
 
-A workspace admin must enable API access. For portal setup, use a workspace admin's personal key. Open **Settings → API access**, choose a name and expiration, then **Create key**. Save the secret once in your backend secret store. A key cannot issue another key or switch workspaces. If **Manage connections** is unavailable, [try the sandbox](https://docs.zommalabs.com/sandbox) while your workspace gets access.
+For existing workspaces with API access disabled, an admin must enable it. For portal setup, use a workspace admin's personal key. Open **Settings → API access**, choose a name and expiration, then **Create key**. Save the secret once in your backend secret store. A key cannot issue another key or switch workspaces. If **Manage connections** is unavailable, [try the sandbox](https://docs.zommalabs.com/sandbox) while your workspace gets access.
 
 Configure these variables outside source control.
 
 | Variable | Value |
 | --- | --- |
-| `ZOMMA_API_URL` | The **API base URL** copied from Settings, ending in `/api/v1` |
+| `ZOMMA_API_URL` | The **API base URL** from setup or Settings, ending in `/api/v1` |
 | `ZOMMA_API_KEY` | The personal or app key for this workspace |
 | `PORTAL_ID` | The connection ID, needed when addressing one portal |
 

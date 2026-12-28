@@ -80,6 +80,10 @@ class Zomma:
         except (OSError, ValueError) as exc:
             raise ZommaError(None, None, request_id) from exc
 
+    def workspace(self):
+        """Read the current personal key's workspace, permissions and API credit."""
+        return self._request("/me")
+
     def portals(self):
         return self._request("/portals")["portals"]
 

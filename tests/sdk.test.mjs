@@ -166,3 +166,14 @@ test("seed an evaluation and run only the failed case from its saved revision", 
   const run = await client.evaluations("sp_store").run("ds_1", { caseIds: ["PO-42"], regressionRevision: 2 })
   assert.equal(run.run_id, "brun_1")
 })
+
+test("read a workspace balance through the personal credential without creating work", async (t) => {
+  const billing = { grantedUsd: 50, remainingUsd: 23.25, exhausted: false }
+  t.mock.method(globalThis, "fetch", async (url, options) => {
+    assert.equal(url, config.baseURL + "me")
+    assert.equal(options.method, "GET")
+    assert.equal(options.headers.Authorization, "Bearer " + config.apiKey)
+    return Response.json({ apiCredits: billing })
+  })
+  assert.deepEqual((await zomma(config).workspace()).apiCredits, billing)
+})

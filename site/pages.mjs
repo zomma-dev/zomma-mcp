@@ -19,6 +19,7 @@ export const groups = [
       ["index", "Overview", "book-open"],
       ["quickstart", "Quickstart", "zap"],
       ["agent-quickstart", "For coding agents", "bot"],
+      ["setup", "Sign up and get keys", "terminal"],
       ["sandbox", "Sandbox", "box"],
     ],
   ],
@@ -131,7 +132,7 @@ export function details(section) {
               : key.includes("specialist") ||
                   key.includes("job") ||
                   key.includes("case") ||
-                  ["get_teach", "get_procedure"].includes(key)
+                  ["get_teach", "get_procedure", "get_workspace"].includes(key)
                 ? "Workspace"
                 : "Actions and tasks"
       add(group, {

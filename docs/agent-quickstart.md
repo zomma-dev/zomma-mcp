@@ -1,6 +1,22 @@
 # Agent quickstart
 
-Build a portal or desktop integration with Zomma. For a first order lookup, run the starter below. For onboarding, skip to the [checklist](https://docs.zommalabs.com/agent-quickstart#build-a-custom-checklist). For an existing connection, ask for **Copy setup for agent**. Keep workspace configuration blank. Link to the included [WORKSPACE.md](https://docs.zommalabs.com/WORKSPACE.md) for real sign-in. Never guess a URL or request secrets in chat.
+Build a portal or desktop integration with Zomma. For an authorized account, start below. For a keyless demo, skip to the [order lookup](https://docs.zommalabs.com/agent-quickstart#run-a-check-without-a-key) or [checklist](https://docs.zommalabs.com/agent-quickstart#build-a-custom-checklist). Never guess a URL or request secrets in chat.
+
+## Set up an account and keys
+
+If the developer asked you to integrate a real system, check for existing server credentials without printing them. With none, follow [setup](https://docs.zommalabs.com/setup.md) from the project directory. The CLI creates the keys and saves them privately.
+
+**Only have the service name?** [Start sign-in without a portal URL](https://docs.zommalabs.com/setup#get-started-without-a-portal-url) and ask what to do and where to verify it. Keep examples separate from the customer's actual workflow. Once you know the authorized target and outcome, substitute them below.
+
+```bash
+npx --yes --package=https://docs.zommalabs.com/zomma-portals-1.1.0.tgz zomma setup \
+  --url https://orders.example.com --context "Look up the remaining quantity by purchase order."
+```
+
+1. For a conversational agent with permission to submit arbitrary instructions, append `--allow-ask`. For one fixed task, omit it and pin the discovered version later with `--action name@version`.
+2. Show the returned browser URL and public verification code to the requester. Tell them that approving authorizes workspace and key setup. Repeat the same command after approval. Use `--wait` if you can show the link while the process runs.
+3. Follow `next`. Confirm ambiguous accounts. Give the owner `login_setup_url` only when needed. Monitor `map` and `eval` separately. Keep the personal key in `workspace_env` for administration. Load `app_env` privately in the backend. Never print either file.
+4. Verify the connection schema or MCP tools, test an authorized record and check the result against the original. Report the workspace, task, outstanding steps and remaining credit. Never report a queued job as complete.
 
 ## Run a check without a key
 
@@ -78,4 +94,4 @@ curl -fsSG https://docs.zommalabs.com/.well-known/search --data-urlencode 'q=con
 
 ## Hand off to the developer
 
-Include [WORKSPACE.md](https://docs.zommalabs.com/WORKSPACE.md) unchanged. Report which tests ran, their evidence and what remains unverified. Use the exact `ZOMMA_API_URL` and `PORTAL_ID` from **Copy setup for agent**. Keep `ZOMMA_API_KEY` in backend secret storage. Set a fresh `ZOMMA_REQUEST_ID` per operation. Leave missing values blank. Only claim a workspace result after a successful `--workspace` test.
+Include [WORKSPACE.md](https://docs.zommalabs.com/WORKSPACE.md) unchanged. Report which tests ran, their evidence and what remains unverified. Use the exact `ZOMMA_API_URL` and `PORTAL_ID` from the CLI or **Copy setup for agent**. Keep `ZOMMA_API_KEY` in backend secret storage. Set a fresh `ZOMMA_REQUEST_ID` per operation. Leave missing values blank. Only claim a workspace result after a successful `--workspace` test.

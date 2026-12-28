@@ -66,7 +66,7 @@ write(
         apiLinks("/api/v1", "Fictional orders. No credentials.", "/api/v1/openapi.json", "/sandbox"),
         apiLinks(
           "/reference/api",
-          "Enabled workspace. Use the host from Settings.",
+          "Enabled workspace. Use the host from setup or Settings.",
           "/openapi.json",
           "/reference/api",
           "/tools.json",
@@ -90,8 +90,9 @@ const header = `# Zomma
 
 ## Start here
 
+- [Sign up and create API keys](${origin}/setup.md): give the user a browser sign-in link, connect the portal and save keys privately with the CLI. New workspaces start with $50 in API credit.
 - [Agent quickstart](${origin}/agent-quickstart.md): build and verify an order lookup, then connect an authorized account.
-- [Read-only checklist](${origin}/guides/rippling.md): [download the starter](${origin}/checklist-starter.zip) for a fictional onboarding portal. Test REST and MCP offline.
+- [Integrate Rippling with Zomma agents](${origin}/guides/rippling.md): identify the task and source first. The optional [checklist starter](${origin}/checklist-starter.zip) tests REST and MCP offline with fictional data.
 - [Order starter](${origin}/order-starter.zip): five runnable clients with a [README](${repo}/tree/main/examples). No secrets or account required.
 - [Python REST example](${origin}/order.py) with [client](${origin}/zomma.py) and [TypeScript MCP example](${origin}/order-mcp.mts) with [setup](${origin}/mcp.md#run-a-client).
 - [Search the docs](${origin}/.well-known/search?q=1Password): GET \`/.well-known/search?q={query}\` for Markdown results. Never submit private data or credentials.
@@ -101,7 +102,7 @@ const header = `# Zomma
 - [Public repository](${repo}): clients, examples, CLI, docs and local sandbox.
 - [API catalog](${origin}/.well-known/api-catalog): discover the sandbox and workspace descriptions.
 - [APIs.json](${origin}/.well-known/apis.json): provider metadata and service links.
-- [Workspace OpenAPI](${origin}/openapi.json): reference snapshot. Use the workspace host from Settings, never send keys here.
+- [Workspace OpenAPI](${origin}/openapi.json): reference snapshot. Use the workspace host from setup or Settings, never send keys here.
 - [MCP schemas](${origin}/tools.json): platform tools and their input fields.
 - [Sandbox OpenAPI](${origin}/api/v1/openapi.json): executable fictional purchase orders.
 - [Full documentation](${origin}/llms-full.txt): all guides as Markdown.

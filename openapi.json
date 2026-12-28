@@ -3,7 +3,7 @@
   "info": {
     "title": "Zomma workspace API",
     "version": "1.0.0",
-    "description": "Reference for enabled workspaces. Set workspaceHost to the HTTPS host from Settings → API access. Never send keys to the documentation host. For a credential-free example, use https://docs.zommalabs.com/api/v1/openapi.json instead. Discover permitted actions from the authenticated connection schema."
+    "description": "Reference for enabled workspaces. Set workspaceHost to the HTTPS host from the setup CLI or Settings → API access. Never send keys to the documentation host. For a credential-free example, use https://docs.zommalabs.com/api/v1/openapi.json instead. Discover permitted actions from the authenticated connection schema."
   },
   "paths": {
     "/api/v1/portals": {
@@ -1052,7 +1052,35 @@
             "description": "Successful Response",
             "content": {
               "application/json": {
-                "schema": {}
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "apiCredits": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "required": [
+                        "grantedUsd",
+                        "remainingUsd",
+                        "exhausted"
+                      ],
+                      "properties": {
+                        "grantedUsd": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "remainingUsd": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "exhausted": {
+                          "type": "boolean"
+                        }
+                      }
+                    }
+                  }
+                }
               }
             }
           },
@@ -1066,7 +1094,8 @@
               }
             }
           }
-        }
+        },
+        "description": "Read workspace identity and API credit with a personal key. A null balance indicates separate billing terms."
       }
     },
     "/api/v1/runtime-devices": {

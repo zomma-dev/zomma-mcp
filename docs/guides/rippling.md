@@ -1,14 +1,32 @@
-# Check an onboarding step with Rippling and Zomma
+# Integrate Rippling with Zomma agents
 
-Use [Rippling’s API](https://developer.rippling.com/documentation/rest-api) for worker IDs. This example uses Zomma to check a separate, fictional equipment portal and distinguish a pending checklist from missing access.
+If the request is simply “integrate Rippling with Zomma,” ask what the agent should do and where it can verify the result. The onboarding checklist below is a fictional example.
+
+For a real integration without Zomma keys, [start browser sign-in](https://docs.zommalabs.com/setup#get-started-without-a-portal-url) while you clarify the task. Share the link and public code as soon as the CLI prints them, before writing code. The link expires in minutes. The CLI handles key creation. Signing in to Zomma grants no access to Rippling.
 
 ## Decide what needs the screen
 
-If the checklist lives inside Rippling, check [API access](https://developer.rippling.com/documentation/rest-api/essentials/how-to-get-api-access), [custom objects](https://developer.rippling.com/documentation/rest-api/guides/customobjects), [Rippling’s own MCP tools](https://developer.rippling.com/documentation/rippling-platform/rippling-mcp/overview) and approved reports first. Verify the exact field and role before relying on any of them. If the field is unavailable, return **unknown** and ask your administrator about a supported integration.
+If the answer lives inside Rippling, check [API access](https://developer.rippling.com/documentation/rest-api/essentials/how-to-get-api-access), [custom objects](https://developer.rippling.com/documentation/rest-api/guides/customobjects), [Rippling’s own MCP tools](https://developer.rippling.com/documentation/rippling-platform/rippling-mcp/overview) and approved reports first. Verify the exact field and role before requesting access.
 
 > Rippling’s [customer terms](https://app.rippling.com/tos) and [user terms](https://app.rippling.com/legal/user) restrict automated access and sharing personal logins. Do not give Zomma a person’s Rippling credentials. Keep automated access to the Rippling interface out of the workflow unless your agreement expressly permits it. Check the [current terms](https://www.rippling.com/legal) with your administrator.
 
-The [practice portal](https://docs.zommalabs.com/examples/onboarding.html) is fictional. It has three records and no sign-in. It illustrates the decision your application needs to make. Nothing on that page connects to Rippling.
+If the answer lives in a separate system, [connect that portal](https://docs.zommalabs.com/connect) with the approved role. Use the worker ID you already have or get it from [Rippling’s API](https://developer.rippling.com/documentation/rest-api). Send only what the lookup needs.
+
+## Did the new hire receive their laptop?
+
+For a receipt check, use a [dedicated action](https://docs.zommalabs.com/actions#add-a-repeatable-workflow) that matches the worker and device. A checklist can stay open after the laptop arrives. Keep its `completed` field separate from `laptop_received`.
+
+| Evidence for this worker and laptop | `laptop_received` |
+| --- | --- |
+| The worker confirmed receipt | `true` |
+| The worker explicitly reported it missing and no later evidence contradicts that report | `false` |
+| Acknowledgment pending, device assigned, carrier marked delivered, or no access | `null` (unknown) |
+
+Test the pending acknowledgment explicitly. Even a completed equipment checklist alone leaves receipt unknown.
+
+## Try a fictional onboarding checklist
+
+The [practice portal](https://docs.zommalabs.com/examples/onboarding.html) has three records and no sign-in. It answers a different question, “Is the equipment checklist complete?” It contains no laptop receipt records and has no connection to Rippling.
 
 ## Give it to your agent
 
@@ -38,7 +56,7 @@ Without `--workspace`, these scripts always use fictional records. With `--works
 
 ## Map the practice portal
 
-For account setup, follow [WORKSPACE.md](https://docs.zommalabs.com/WORKSPACE.md) in the starter. Keep any real secrets outside the project.
+For account setup, use [the CLI](https://docs.zommalabs.com/setup) or follow [WORKSPACE.md](https://docs.zommalabs.com/WORKSPACE.md) in the starter. If you plan to run the code below, start with `zomma setup` alone so the example can supply the action template when it connects. Keep credentials out of source control.
 
 Use this step to verify a real Zomma desktop job in an enabled workspace. Connecting the practice page starts discovery and a private test copy and uses workspace resources. Skip this step for a local demo.
 
@@ -113,7 +131,7 @@ Expect a successful task with `result.worker_id` equal to `W-101`, `result.statu
 
 ## Connect your own account
 
-For a separate equipment system that permits automation, start with a read-only test account. Have an admin [connect the portal](https://docs.zommalabs.com/connect) with the approved entry URL. Give them the returned `login_setup_url`. They can choose **Enter login** for the private 1Password form or **Use a saved login**. See [connecting your own vault](https://docs.zommalabs.com/authentication#use-your-own-1password). Never ask for a password in chat.
+For a separate equipment system that permits automation, start with a read-only test account. Use [setup](https://docs.zommalabs.com/setup) with its approved entry URL. If a login is required, give the owner the returned `login_setup_url`. They can choose **Enter login** for the private 1Password form or **Use a saved login**. See [connecting your own vault](https://docs.zommalabs.com/authentication#use-your-own-1password). Never ask for a password in chat.
 
 Read the equipment portal’s actual schema. If an existing action does not cover the task, use [add_action](https://docs.zommalabs.com/actions) with an instruction like this.
 

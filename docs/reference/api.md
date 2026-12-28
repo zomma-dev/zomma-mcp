@@ -13,4 +13,6 @@ Find an operation, its request body and required parameters. Paths here already 
 
 Use a bearer key. Mutations marked `Idempotency-Key` require a unique request ID. Send JSON unless a route specifies multipart data. View [credential setup](https://docs.zommalabs.com/authentication), [HTTP errors](https://docs.zommalabs.com/tasks#retry-safely) or [a working first request](https://docs.zommalabs.com/quickstart).
 
+Read `GET /api/v1/me` with a personal key to check [API credit](https://docs.zommalabs.com/setup#check-api-credit). If a submission returns HTTP 402 with `api_credit_exhausted`, pause new work. You can still retrieve the original task and its results.
+
 <!-- operations -->

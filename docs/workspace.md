@@ -4,7 +4,7 @@ Use the platform API or MCP server for ongoing conversations, procedures, eviden
 
 ## Find the right specialist
 
-Use `GET /me` to confirm your identity and workspace. Use `GET /specialists` or `list_specialists` to find the specialist. For a connected portal, prefer its returned `specialist_id`. Treat every ID as an opaque string.
+Use `GET /me` or `get_workspace` to confirm your identity, workspace and [remaining credit](https://docs.zommalabs.com/setup#check-api-credit). Use `GET /specialists` or `list_specialists` to find the specialist. For a connected portal, prefer its returned `specialist_id`. Treat every ID as an opaque string.
 
 | Goal | Platform MCP | REST relative to the API base |
 | --- | --- | --- |
