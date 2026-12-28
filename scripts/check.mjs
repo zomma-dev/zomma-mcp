@@ -69,6 +69,8 @@ function findDocs(method, q) {
 }
 for (const [query, path] of [
   ["get_task", "/reference/tools#get_task"],
+  ["sign up and create API keys", "/setup"],
+  ["get_workspace", "/reference/tools#get_workspace"],
   ["how do I connect my own 1Password vault", "/authentication#use-your-own-1password"],
   ["Rippling onboarding checklist", "/guides/rippling"],
   ["how do I make a new action", "/actions#add-a-repeatable-workflow"],

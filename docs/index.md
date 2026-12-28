@@ -2,6 +2,8 @@
 
 Run a task in a web portal or desktop app and get a verified result. Call Zomma from your backend over HTTP or from a coding agent over MCP.
 
+[Set up a real workspace](https://docs.zommalabs.com/setup) with one browser sign-in. Your coding agent can create the keys, connect an account and start testing. A new workspace includes $50 in API credit.
+
 ## Try an order lookup
 
 How many cartons are still due? Check a fictional order without an account or API key.
@@ -33,4 +35,4 @@ Use a vendor API when it supports the operation and access you need. Zomma cover
 
 A single action can open the app, find the record, check exceptions and return evidence. Your code asks for the outcome once. [See how an action works](https://docs.zommalabs.com/actions).
 
-> The public sandbox is available to everyone. Real connections, desktop jobs and evaluations require a Zomma workspace with **API access** and **Manage connections** enabled. Get the API address from that workspace. [Set up access](https://docs.zommalabs.com/authentication#choose-a-key).
+> The sandbox uses fictional orders and needs no account. Connecting a real portal requires permission and a workspace. [Set up access](https://docs.zommalabs.com/setup).

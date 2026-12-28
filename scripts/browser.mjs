@@ -126,13 +126,17 @@ try {
   await desktop.locator("#connect_portal summary").click()
   await snapshot(desktop, "reference")
   if (!process.env.SHORT) await audit(desktop, "api dark")
-  for (const url of ["/mcp", "/quickstart", "/guides/rippling"]) {
+  for (const url of ["/mcp", "/quickstart", "/setup", "/guides/rippling"]) {
     await goto(desktop, url)
     const shown = await desktop.locator("#give-it-to-your-agent ~ .code-block .plain code").first().textContent()
     await desktop.evaluate(() => navigator.clipboard.writeText(""))
     await desktop.locator("#agent-prompt").click()
     await desktop.waitForFunction(async (expected) => (await navigator.clipboard.readText()) === expected, shown)
     assert.ok(shown.includes("https://docs.zommalabs.com/"))
+    if (url === "/setup") {
+      await snapshot(desktop, "developer-setup")
+      if (!process.env.SHORT) await audit(desktop, "developer setup")
+    }
   }
   await snapshot(desktop, "checklist-guide")
   await goto(desktop, "/examples/onboarding.html")
@@ -175,6 +179,7 @@ try {
       await goto(page, item.url)
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
       if (overflow > 1) problems.push([item.key, width, "overflow", overflow])
+      if (width === 390 && item.key === "setup") await snapshot(page, "developer-setup-mobile")
       if (width === 390 && item.key === "guides/rippling") await snapshot(page, "checklist-guide-mobile")
       if (width === 390 && ["authentication", "quickstart", "sandbox", "reference/tools"].includes(item.key))
         await audit(page, item.key)

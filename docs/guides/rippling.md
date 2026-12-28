@@ -38,7 +38,7 @@ Without `--workspace`, these scripts always use fictional records. With `--works
 
 ## Map the practice portal
 
-For account setup, follow [WORKSPACE.md](https://docs.zommalabs.com/WORKSPACE.md) in the starter. Keep any real secrets outside the project.
+For account setup, use [the CLI](https://docs.zommalabs.com/setup) or follow [WORKSPACE.md](https://docs.zommalabs.com/WORKSPACE.md) in the starter. If you plan to run the code below, start with `zomma setup` alone so the example can supply the action template when it connects. Keep credentials out of source control.
 
 Use this step to verify a real Zomma desktop job in an enabled workspace. Connecting the practice page starts discovery and a private test copy and uses workspace resources. Skip this step for a local demo.
 

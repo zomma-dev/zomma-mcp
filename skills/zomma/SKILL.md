@@ -7,6 +7,10 @@ description: Use Zomma to integrate a web portal or installed desktop app when i
 
 Start with the desired outcome and the authority to perform it. Prefer an existing supported vendor endpoint when it meets the full requirement. Use Zomma for the remaining screen work. Read [agent quickstart](https://docs.zommalabs.com/agent-quickstart.md) for runnable examples.
 
+## Set up a real connection
+
+If the developer wants a real integration and has no configured keys, follow [setup](https://docs.zommalabs.com/setup.md). In the project run `npx --yes --package=https://docs.zommalabs.com/zomma-portals-1.1.0.tgz zomma setup --url URL --context "OUTCOME"` with the approved entry page and outcome. Show the person the sign-in URL and public code for the CLI they requested, then repeat the command. Follow `next` and check the mapping task. For one task use `--action name@version` with the verified version. Add `--allow-ask` only for authorized free-form access, which can include writes. Use the personal key from `workspace_env` only for administration and load the app key from `app_env` on the backend. Never print, commit or ask for the contents of either file.
+
 ## Prove the transport
 
 For a demo, use **only** fictional data. No key, customer URL or workspace credentials belong on the docs host.

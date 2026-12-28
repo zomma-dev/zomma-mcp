@@ -130,6 +130,8 @@ Try the platform version at `https://docs.zommalabs.com/api/v1/mcp`. Call `list_
 
 ## Authenticate a workspace
 
+[Start with the setup CLI](https://docs.zommalabs.com/setup) to create keys and get the exact `mcp_url`. The platform server accepts a personal key and offers `get_workspace` for identity and credit. The portal server accepts a scoped app key. MCP tools cannot issue credentials.
+
 Copy **Platform MCP server** from **Settings → API access** or **MCP server** on the connection. Supply a bearer key through your client's secret configuration. Only send it to the workspace API. Here is a Codex example. Replace the URL with the exact value from Zomma.
 
 ```toml

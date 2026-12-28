@@ -193,6 +193,19 @@
       }
     },
     {
+      "name": "get_workspace",
+      "description": "Read your workspace, role and remaining API credit.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
       "name": "list_portals",
       "description": "List connected accounts in this workspace.",
       "inputSchema": {

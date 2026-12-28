@@ -164,6 +164,7 @@ function client(baseURL, apiKey, demo) {
   return {
     portal,
     schema: () => send("/openapi.json"),
+    workspace: () => send("/me"),
     portals: async () => (await send("/portals")).portals,
     computers: async () => (await send("/runtime-devices")).devices,
     connect: (target, { requestId } = {}) => send("/portals", { data: target, requestId }),

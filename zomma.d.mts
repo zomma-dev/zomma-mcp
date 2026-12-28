@@ -113,7 +113,14 @@ export interface Evaluations {
   ): Promise<{ run_id: string }>
   results(runId: string): Promise<Values>
 }
+export type Workspace = Values & {
+  org: { id: string; name: string }
+  user: { id: string; roles: string[] }
+  apiKeyId: string
+  apiCredits: { grantedUsd: number; remainingUsd: number; exhausted: boolean } | null
+}
 export interface Client {
+  workspace(): Promise<Workspace>
   portal(id: string): Portal
   schema(): Promise<Values>
   portals(): Promise<Connection[]>

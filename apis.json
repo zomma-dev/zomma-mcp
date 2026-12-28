@@ -1,6 +1,6 @@
 {
   "name": "Zomma",
-  "description": "Zomma provides a REST API, remote MCP tools, SDKs and a CLI for workflows in web portals and installed desktop apps. Try a fictional order without a key. Real work requires an enabled workspace.",
+  "description": "Zomma provides a REST API, remote MCP tools, SDKs and a CLI for workflows in web portals and installed desktop apps. Try a fictional order without a key. Use the CLI to sign up and create API keys for real work.",
   "url": "https://docs.zommalabs.com/.well-known/apis.json",
   "created": "2026-12-27",
   "modified": "2026-12-27",
@@ -35,7 +35,7 @@
     },
     {
       "name": "Zomma workspace",
-      "description": "Connect a portal, discover actions, run tasks and evaluate workflows. Use the API base from Settings in your authorized workspace.",
+      "description": "Connect a portal, discover actions, run tasks and evaluate workflows. Use the API base from the CLI or Settings in your authorized workspace.",
       "humanURL": "https://docs.zommalabs.com/reference/api",
       "properties": [
         {
@@ -45,6 +45,10 @@
         {
           "type": "Documentation",
           "url": "https://docs.zommalabs.com/mcp"
+        },
+        {
+          "type": "GettingStarted",
+          "url": "https://docs.zommalabs.com/setup"
         },
         {
           "type": "Authentication",

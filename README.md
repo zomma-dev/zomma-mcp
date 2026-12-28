@@ -10,12 +10,26 @@ This repository contains the clients, CLI, agent skill, synthetic sandbox and so
 
 **[Download the Python, Node.js and TypeScript starter](https://docs.zommalabs.com/order-starter.zip)** or try a [custom onboarding checklist](https://docs.zommalabs.com/guides/rippling) with complete, pending and access-restricted records.
 
+## Set up a real integration
+
+From a trusted project, run this with Node.js 22+ and Git. Replace the practice URL with your authorized portal and describe the result you need. The example starts real Zomma jobs against a fictional site.
+
+```sh
+npx --yes --package=https://docs.zommalabs.com/zomma-portals-1.1.0.tgz zomma setup \
+  --url https://docs.zommalabs.com/examples/onboarding.html \
+  --context "Read the equipment checklist by worker ID. No changes." --allow-ask
+```
+
+Open the printed link, confirm the code and run the same command again. A new verified user gets a workspace with $50 of API credit. The CLI creates a personal key outside the project and a verified app key in an ignored `.env.zomma`. It starts the portal agent, discovery and a private test copy.
+
+`--allow-ask` permits free-form instructions, including writes. For a fixed workflow, omit it, then run setup with `--action name@version` once discovery finishes. [Setup guide](https://docs.zommalabs.com/setup) · [Private portal sign-in](https://docs.zommalabs.com/authentication)
+
 ## See it work
 
 With Node.js 22 or later, run one command.
 
 ```sh
-npx --yes --package=https://docs.zommalabs.com/zomma-portals-1.0.2.tgz zomma demo
+npx --yes --package=https://docs.zommalabs.com/zomma-portals-1.1.0.tgz zomma demo
 ```
 
 Or run it from a checkout. No npm install, key or cloud desktop required.
@@ -58,7 +72,7 @@ The [skill](skills/zomma/SKILL.md) and [short project instructions](AGENTS.md) a
 Install the Python 3.10+ client in your virtual environment.
 
 ```sh
-python3 -m pip install https://github.com/zomma-dev/zomma-mcp/releases/download/v1.0.2/zomma_portals-1.0.2-py3-none-any.whl
+python3 -m pip install https://github.com/zomma-dev/zomma-mcp/releases/download/v1.1.0/zomma_portals-1.1.0-py3-none-any.whl
 ```
 
 Run `python3 examples/order.py PO-417` in the checkout, or place [zomma.py](python/zomma.py) beside your script. Requires Python 3.10 or later.
@@ -105,7 +119,7 @@ For a local client, `node cli.mjs serve` keeps the practice server available on 
 
 ## Move to a workspace
 
-[Request early access](mailto:hello@zommalabs.com?subject=Zomma%20API%20access) if your team needs a workspace. Real work requires a Zomma workspace with **Settings → API access → Manage connections** enabled. A workspace admin can create a personal key, connect an authorized URL or linked computer and verify the account. If a login is needed, give the workspace admin the returned `login_setup_url`. [See the private sign-in steps](https://docs.zommalabs.com/authentication). Never send a password, cookie or 1Password token in a request or prompt.
+Run [setup](https://docs.zommalabs.com/setup) or use **Settings → API access → Manage connections**. If the portal requires a login, give its owner the returned `login_setup_url`. [See the private sign-in steps](https://docs.zommalabs.com/authentication). Never send a password, cookie or 1Password token in a request or prompt.
 
 1. Inspect `list_actions` or `GET /portals/{portal_id}/actions`. A missing workflow can be described in natural language with `add_action`. Check the design task and refresh the catalog.
 2. Create an app key for just the connection and versions you need. Configure `ZOMMA_API_URL` (including `/api/v1`), `ZOMMA_API_KEY` and `PORTAL_ID` on the backend. Never send a workspace key to the docs domain.

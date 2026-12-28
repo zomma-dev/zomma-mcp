@@ -2,22 +2,24 @@
 
 The public repository includes a Python module, a Node.js client with TypeScript declarations, an MCP client, a command-line tool and the sandbox. The runtime clients use the standard library. The public package is distributed directly by Zomma.
 
+For a real portal, start with [sign-in and key setup](https://docs.zommalabs.com/setup). Run `zomma setup` from the intended project. The command handles both Python and Node.js projects.
+
 ## Run one command
 
 With Node.js 22 or later, use the versioned package from this site. The demo creates a temporary local HTTP server, checks both protocols against the same receipt and closes it.
 
 ```bash
-npx --yes --package=https://docs.zommalabs.com/zomma-portals-1.0.2.tgz zomma demo
+npx --yes --package=https://docs.zommalabs.com/zomma-portals-1.1.0.tgz zomma demo
 ```
 
-Prefer to inspect the code first? [Read the source](https://github.com/zomma-dev/zomma-mcp) or download the [package](https://docs.zommalabs.com/zomma-portals-1.0.2.tgz) and [checksums](https://docs.zommalabs.com/SHA256SUMS).
+Prefer to inspect the code first? [Read the source](https://github.com/zomma-dev/zomma-mcp) or download the [package](https://docs.zommalabs.com/zomma-portals-1.1.0.tgz) and [checksums](https://docs.zommalabs.com/SHA256SUMS).
 
 ## Python
 
 Use Python 3.10 or later. Install the pinned wheel in your virtual environment. It has no runtime dependencies. The import is `from zomma import Zomma`.
 
 ```bash
-python3 -m pip install https://github.com/zomma-dev/zomma-mcp/releases/download/v1.0.2/zomma_portals-1.0.2-py3-none-any.whl
+python3 -m pip install https://github.com/zomma-dev/zomma-mcp/releases/download/v1.1.0/zomma_portals-1.1.0-py3-none-any.whl
 ```
 
 Or save [zomma.py](https://docs.zommalabs.com/zomma.py) beside your script and run this example without installing anything. No API key is needed.
@@ -48,7 +50,7 @@ For a typed MCP integration, [run the TypeScript example](https://docs.zommalabs
 Download [zomma.mjs](https://docs.zommalabs.com/zomma.mjs) and [zomma.d.mts](https://docs.zommalabs.com/zomma.d.mts) side by side, or install the package in your project.
 
 ```bash
-npm install https://docs.zommalabs.com/zomma-portals-1.0.2.tgz
+npm install https://docs.zommalabs.com/zomma-portals-1.1.0.tgz
 ```
 
 ```js
@@ -66,17 +68,17 @@ For a workspace, import `zomma` and use `zomma().portal(process.env.PORTAL_ID)`.
 
 ## Configure a project
 
-Run setup from the intended project directory. Choose one client. The command adds a skill, a short repository instruction and a sandbox MCP configuration. It prints a snippet when a different file already exists and never writes a secret.
+Run `zomma init` from the intended project directory. Choose one client. The command adds a skill, a short repository instruction and a sandbox MCP configuration. It prints a snippet when a different file already exists and never writes a secret.
 
 ```bash [Codex]
-npx --yes --package=https://docs.zommalabs.com/zomma-portals-1.0.2.tgz zomma init codex
+npx --yes --package=https://docs.zommalabs.com/zomma-portals-1.1.0.tgz zomma init codex
 ```
 
 ```bash [Claude Code]
-npx --yes --package=https://docs.zommalabs.com/zomma-portals-1.0.2.tgz zomma init claude
+npx --yes --package=https://docs.zommalabs.com/zomma-portals-1.1.0.tgz zomma init claude
 ```
 
-Review the generated files, then restart the client. To configure workspace access instead, set `ZOMMA_API_URL` from Settings, optionally `PORTAL_ID` for an app key, and append `--workspace` to the command. Supply `ZOMMA_API_KEY` to the host client through its environment. If both servers are installed, specify which one a task may use.
+Review the generated files, then restart the client. To configure workspace access instead, load your [setup file](https://docs.zommalabs.com/setup#use-the-keys-without-printing-them) or set `ZOMMA_API_URL` from Settings, optionally `PORTAL_ID` for an app key, and append `--workspace` to the command. Supply `ZOMMA_API_KEY` to the host client through its environment. If both servers are installed, specify which one a task may use.
 
 ## Work from a terminal
 

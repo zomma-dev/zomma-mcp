@@ -1,6 +1,6 @@
 {
   "name": "zomma-portals",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "description": "Run and verify workflows on web portals and installed applications through Zomma. REST and MCP clients, a CLI and a synthetic order sandbox.",
   "type": "module",
   "engines": {
@@ -27,6 +27,8 @@
   },
   "files": [
     "cli.mjs",
+    "setup.mjs",
+    "setup-files.mjs",
     "mcp.mjs",
     "mcp.d.mts",
     "zomma.mjs",
