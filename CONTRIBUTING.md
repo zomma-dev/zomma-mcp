@@ -14,7 +14,7 @@ Changes should help someone complete a task. Start with the result a developer n
 
 The source is Markdown under [docs](docs). The first heading is the title and the first paragraph is the page description. Add new pages to [the navigation](site/pages.mjs). Contiguous fenced examples with labels like `python [Python]` and `js [Node.js]` become a tab group. Each page has a Markdown URL, and the build generates the search index, sitemap, agent indexes and HTML. Do not edit generated files.
 
-Test copy buttons, mobile layout, keyboard navigation and both themes. The [social card](site/static/social.png) is rendered with `node scripts/cover.mjs` after the fonts and Chromium are installed.
+Test copy buttons, mobile layout, keyboard navigation and both themes. Use the [shared wordmark](site/static/wordmark.svg) and [theme](site/static/brand.css) from the public site. Both fonts are served locally with their [licenses](site/licenses). After changing the branding, run `node scripts/cover.mjs` with Chromium installed to refresh the [README and link preview](site/static/social.png).
 
 ## Update a contract
 

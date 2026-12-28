@@ -1,58 +1,7 @@
-@font-face {
-  font-family: Geist;
-  src: url(/sans.woff2) format("woff2");
-  font-weight: 100 900;
-  font-display: swap;
-}
-@font-face {
-  font-family: Geist Mono;
-  src: url(/mono.woff2) format("woff2");
-  font-weight: 100 900;
-  font-display: swap;
-}
 :root {
-  color-scheme: light;
-  --bg: #fff;
-  --ink: #191d17;
-  --body: #394037;
-  --muted: #62695f;
-  --line: #e4e7e0;
-  --line2: #d4d9cf;
-  --tint: #f6f8f4;
-  --panel: #fbfcfa;
-  --selected: #eff5dd;
-  --accent: #45621b;
-  --active: #344c11;
-  --lime: #bed05f;
-  --primary: #22281c;
-  --primary-text: #f8fdf0;
-  --hover: #313b29;
-  --glow: #f6f9eb;
-  --focus: #638b28;
-  --mono: "Geist Mono", ui-monospace, monospace;
   --bar: 68px;
   --page: 1380px;
   --spacing: clamp(24px, 3.8vw, 64px);
-}
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #131612;
-  --ink: #f1f4ec;
-  --body: #c9cec5;
-  --muted: #a3ab9c;
-  --line: #2f342d;
-  --line2: #41483d;
-  --tint: #1d211b;
-  --panel: #191c17;
-  --selected: #2c361b;
-  --accent: #c9e48e;
-  --active: #daefa4;
-  --lime: #cfe676;
-  --primary: #dbeda2;
-  --primary-text: #1c2612;
-  --hover: #cfeb89;
-  --glow: #1f2719;
-  --focus: #c9df87;
 }
 * {
   box-sizing: border-box;
@@ -63,10 +12,8 @@ html {
 }
 body {
   margin: 0;
-  font:
-    400 16px/1.72 Geist,
-    system-ui,
-    sans-serif;
+  font: 400 16px/1.68 var(--sans);
+  word-spacing: 0.09em;
   color: var(--body);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
@@ -89,12 +36,15 @@ strong,
 b {
   color: var(--ink);
 }
+:is(h1, h2, h3) {
+  word-spacing: 0.055em;
+}
 strong,
 b,
 h1,
 h2,
 h3 {
-  font-weight: 600;
+  font-weight: 550;
 }
 svg {
   width: 17px;
@@ -202,7 +152,6 @@ header {
 .actions,
 .github,
 .visit,
-.wordmark,
 .page-tools,
 .meta,
 .meta > span,
@@ -227,23 +176,8 @@ footer a {
   gap: 15px;
   color: var(--muted);
   font-size: 16px;
-  letter-spacing: -0.03em;
-  font-weight: 510;
-}
-.wordmark {
-  color: var(--ink);
-  font-family: var(--mono);
-  font-size: 25px;
-  font-weight: 600;
-  letter-spacing: -0.085em;
-  line-height: 1;
-}
-.wordmark i {
-  margin-left: 4px;
-  width: 9px;
-  height: 20px;
-  background: var(--lime);
-  display: inline-block;
+  letter-spacing: -0.01em;
+  font-weight: 450;
 }
 .divider {
   height: 20px;
@@ -290,7 +224,7 @@ footer a {
   background: var(--panel);
   border: 1px solid var(--line2);
   border-radius: 9px;
-  box-shadow: 0 1px 2px #1b1f1305;
+  box-shadow: 0 1px 2px #101a3308;
 }
 .search:hover {
   border-color: var(--muted);
@@ -345,7 +279,7 @@ nav h2,
   font-size: 13px;
   line-height: 1.45;
   letter-spacing: -0.01em;
-  font-weight: 630;
+  font-weight: 550;
   margin: 0 0 8px;
 }
 nav section h2 {
@@ -371,7 +305,7 @@ nav section a:hover {
 nav section a[aria-current="page"] {
   background: var(--selected);
   color: var(--active);
-  font-weight: 580;
+  font-weight: 500;
 }
 nav section a[aria-current="page"] svg {
   stroke-width: 2;
@@ -452,6 +386,7 @@ main {
   border: 1px solid var(--line);
   border-radius: 7px;
   color: var(--body);
+  background: var(--panel);
 }
 .page-tools > * {
   gap: 6px;
@@ -473,19 +408,19 @@ main {
 }
 article {
   overflow-wrap: anywhere;
-  letter-spacing: -0.008em;
+  letter-spacing: 0;
 }
 article > h1 {
   font-size: clamp(34px, 3vw, 44px);
   line-height: 1.14;
-  font-weight: 640;
-  letter-spacing: -0.049em;
+  font-weight: 430;
+  letter-spacing: -0.024em;
   text-wrap: balance;
 }
 article > h1 + p {
   font-size: 18px;
   line-height: 1.6;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.006em;
   color: var(--muted);
   margin: 14px 0 10px;
 }
@@ -493,15 +428,15 @@ article > h2,
 .operation-group h2 {
   font-size: 25px;
   line-height: 1.28;
-  font-weight: 610;
-  letter-spacing: -0.035em;
+  font-weight: 470;
+  letter-spacing: -0.019em;
   margin: 44px 0 12px;
 }
 article h3 {
   font-size: 19px;
   line-height: 1.4;
-  font-weight: 610;
-  letter-spacing: -0.026em;
+  font-weight: 500;
+  letter-spacing: -0.012em;
   margin: 28px 0 9px;
 }
 article h2 a:hover:after,
@@ -543,12 +478,12 @@ article li {
 }
 article li::marker {
   color: var(--accent);
-  font-weight: 580;
+  font-weight: 500;
 }
 blockquote {
   padding: 14px 18px;
   margin: 24px 0;
-  border-left: 3px solid var(--lime);
+  border-left: 3px solid var(--wire);
   border-radius: 0 8px 8px 0;
   background: var(--glow);
   font-size: 15px;
@@ -559,11 +494,11 @@ blockquote p {
 code,
 pre {
   font-family: var(--mono);
-  letter-spacing: -0.025em;
+  font-weight: 350;
+  letter-spacing: normal;
 }
 code {
-  font-size: 0.87em;
-  font-weight: 450;
+  font-size: 0.8em;
   color: var(--ink);
   background: var(--tint);
   padding: 0.1em 0.33em;
@@ -573,7 +508,7 @@ pre {
   overflow: auto;
   tab-size: 2;
   line-height: 1.72;
-  font-size: 13.5px;
+  font-size: 12.5px;
   padding: 17px 19px;
   background: none !important;
   scrollbar-width: thin;
@@ -585,7 +520,6 @@ pre code {
   color: inherit;
   background: none;
   padding: 0;
-  font-weight: 420;
   font-size: inherit;
 }
 .shiki,
@@ -621,9 +555,7 @@ pre.plain {
 }
 .language {
   gap: 8px;
-  font:
-    500 13px/1.5 Geist,
-    sans-serif;
+  font: 500 13px/1.5 var(--sans);
 }
 .language svg {
   width: 16px;
@@ -658,7 +590,7 @@ pre.plain {
 [role="tab"][aria-selected="true"] {
   border-color: var(--accent);
   color: var(--ink);
-  font-weight: 620;
+  font-weight: 550;
 }
 .caption {
   font-size: 13px;
@@ -667,9 +599,11 @@ pre.plain {
 }
 .demo {
   border-color: var(--line2);
-  background: var(--bg);
-  box-shadow: 0 5px 18px -12px #27361533;
-  border-radius: 15px;
+  background: var(--panel);
+  box-shadow:
+    0 1px 2px #101a330a,
+    0 12px 26px -20px #101a3340;
+  border-radius: 18px;
 }
 .demo-head,
 .demo-actions {
@@ -687,7 +621,7 @@ pre.plain {
 }
 .warehouse strong {
   font-size: 15px;
-  font-weight: 605;
+  font-weight: 550;
   letter-spacing: -0.02em;
 }
 .warehouse > div > span {
@@ -712,7 +646,7 @@ pre.plain {
 }
 .select-wrap select {
   appearance: none;
-  background: var(--bg);
+  background: var(--panel);
   color: var(--ink);
   font: 500 13px var(--mono);
   height: 34px;
@@ -733,10 +667,7 @@ pre.plain {
   margin: 0;
 }
 .playground-code .code-head {
-  background: none;
-}
-.playground-code pre {
-  font-size: 13px;
+  background: var(--bg);
 }
 .demo-actions {
   padding: 13px 16px 13px 19px;
@@ -751,7 +682,7 @@ pre.plain {
 }
 .method b,
 .verb {
-  font: 600 11px/1.6 var(--mono);
+  font: 500 10px/1.6 var(--mono);
   letter-spacing: 0.01em;
   background: var(--selected);
   color: var(--active);
@@ -762,9 +693,13 @@ pre.plain {
   background: none;
   padding: 0;
 }
+:is(code, pre, kbd, .verb, .method small, .method b, .select-wrap select) {
+  font-stretch: 75%;
+  word-spacing: normal;
+}
 .primary {
   padding: 0 17px;
-  border-radius: 8px;
+  border-radius: 10px;
   height: 38px;
   font-size: 14px;
   font-weight: 550;
@@ -805,7 +740,7 @@ pre.plain {
 }
 .table-wrap {
   overflow-x: auto;
-  background: var(--bg);
+  background: var(--panel);
 }
 table {
   border-collapse: collapse;
@@ -827,7 +762,7 @@ tr:last-child td {
   border-bottom: none;
 }
 th {
-  font-weight: 580;
+  font-weight: 500;
   color: var(--ink);
   background: var(--tint);
 }
@@ -927,7 +862,7 @@ footer a:first-child {
   transform: rotate(180deg);
 }
 .op[open] summary code {
-  font-weight: 620;
+  font-weight: 550;
 }
 .op summary code {
   background: none;
@@ -993,10 +928,10 @@ dialog {
   border: 1px solid var(--line);
   background: var(--bg);
   padding: 0;
-  box-shadow: 0 20px 60px #0b180e25;
+  box-shadow: 0 20px 60px #101a3326;
 }
 dialog::backdrop {
-  background: #0f140e65;
+  background: #101a3366;
   backdrop-filter: blur(3px);
 }
 body:has(dialog[open]) {
@@ -1134,13 +1069,6 @@ body:has(dialog[open]) {
   .layout {
     display: block;
     padding-inline: 28px;
-  }
-  .wordmark {
-    font-size: 22px;
-  }
-  .wordmark i {
-    width: 8px;
-    height: 17px;
   }
   .actions {
     gap: 11px;

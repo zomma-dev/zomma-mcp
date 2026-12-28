@@ -34,6 +34,20 @@ const assets = new Map(
       return ["/" + name, hash]
     }),
 )
+// CSS and branding can have the same URLs across deployments. Catch a stale file,
+// even if it still responds with HTTP 200.
+for (const name of [
+  "brand.css",
+  "styles.css",
+  "wordmark.svg",
+  "archivo.woff2",
+  "martian-mono.woff2",
+  "favicon.png",
+  "apple-touch-icon.png",
+  "social.png",
+]) {
+  assets.set("/" + name, createHash("sha256").update(readFileSync("dist/" + name)).digest("hex"))
+}
 for (const path of [
   ...assets.keys(),
   "/SHA256SUMS",
@@ -47,7 +61,6 @@ for (const path of [
   "/.well-known/apis.json",
   "/.well-known/skills/index.json",
   "/.well-known/skills/zomma/SKILL.md",
-  "/social.png",
 ]) {
   checks.push(async () => {
     const res = await fetch(host + path, { redirect: "error" })

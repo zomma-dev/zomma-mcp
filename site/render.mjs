@@ -160,8 +160,8 @@ function nav(current) {
     )
     .join("")
 }
-const brand =
-  '<a class="brand" href="/" aria-label="Zomma docs home"><span class="wordmark">zomma<i></i></span><span class="divider"></span>Docs</a>'
+export const brand =
+  '<a class="brand" href="/" aria-label="Zomma docs home"><img class="wordmark" src="/wordmark.svg" alt="Zomma"><span class="divider"></span>Docs</a>'
 const controls = `<button class="search" type="button" aria-label="Search documentation" aria-keyshortcuts="Meta+k Control+k">${icon("search")}<span>Search docs…</span><kbd>⌘ K</kbd></button>
   <div class="actions">${github}<button class="icon-button" id="theme" type="button" aria-label="Toggle theme">${icon("moon")}${icon("sun")}</button>
   <a class="visit" href="https://zommalabs.com/">Zomma ${icon("arrow-up-right")}</a></div>`
@@ -209,7 +209,7 @@ export function render(page, entries = []) {
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${name}</title><meta name="description" content="${esc(description)}">
-<link rel="canonical" href="${canonical}"><link rel="icon" type="image/png" href="/favicon.png">
+<link rel="canonical" href="${canonical}"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="text/markdown" href="${origin + textURL}">
 ${Object.entries(search).map(([name, value]) => `<meta name="agent:${name}" content="${esc(value)}">`).join("\n")}
 <link rel="api-catalog" type="application/linkset+json" href="${origin}/.well-known/api-catalog">
@@ -217,10 +217,10 @@ ${Object.entries(search).map(([name, value]) => `<meta name="agent:${name}" cont
 <link rel="help" href="${origin}/llms.txt"><link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <meta property="og:type" content="article"><meta property="og:site_name" content="Zomma Docs">
 <meta property="og:title" content="${name}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${canonical}">
-<meta property="og:image" content="${origin}/social.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="${origin}/social.png"><meta property="og:image:alt" content="Zomma verifies three units outstanding on a sample purchase order."><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify(schema).replaceAll("<", "\\u003c")}</script>
-<script src="/theme.js"></script><link rel="preload" href="/sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css"><script type="module" src="/site.js"></script>
+<script src="/theme.js"></script><link rel="preload" href="/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/brand.css"><link rel="stylesheet" href="/styles.css"><script type="module" src="/site.js"></script>
 </head><body data-page="${key}">
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="top"><div class="left">

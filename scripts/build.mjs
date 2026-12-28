@@ -1,9 +1,9 @@
 import { createHash } from "node:crypto"
 import { execFileSync } from "node:child_process"
-import { copyFileSync, cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
+import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { dirname } from "node:path"
 import { pages, groups, repo, origin, details, referenceMarkdown, searchHeader } from "../site/pages.mjs"
-import { render, slug } from "../site/render.mjs"
+import { brand, render, slug } from "../site/render.mjs"
 
 const read = (file) => readFileSync(file, "utf8")
 const write = (path, text) => {
@@ -12,18 +12,13 @@ const write = (path, text) => {
 }
 rmSync("dist", { recursive: true, force: true })
 cpSync("site/static", "dist", { recursive: true })
-for (const [file, dest] of [
-  ["@fontsource-variable/geist/files/geist-latin-wght-normal.woff2", "sans.woff2"],
-  ["@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2", "mono.woff2"],
-])
-  copyFileSync("node_modules/" + file, "dist/" + dest)
 const notices = [
-  "@fontsource-variable/geist/LICENSE",
-  "@fontsource-variable/geist-mono/LICENSE",
-  "lucide-static/LICENSE",
-  "simple-icons/LICENSE.md",
+  "site/licenses/archivo.txt",
+  "site/licenses/martian-mono.txt",
+  "node_modules/lucide-static/LICENSE",
+  "node_modules/simple-icons/LICENSE.md",
 ]
-write("third-party-notices.txt", notices.map((f) => f + "\n\n" + read("node_modules/" + f)).join("\n\n"))
+write("third-party-notices.txt", notices.map((f) => f + "\n\n" + read(f)).join("\n\n"))
 
 const skill = read("skills/zomma/SKILL.md")
 const skillDesc = skill
@@ -190,7 +185,18 @@ write(
 )
 write(
   "404.html",
-  '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Page not found | Zomma Docs</title><link rel="stylesheet" href="/styles.css"><main><article><h1>Page not found</h1><p>Try the <a href="/">docs home</a>, <a href="/agent-quickstart">agent quickstart</a> or <a href="/reference/api">API reference</a>.</p></article></main></html>',
+  `<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex"><title>Page not found | Zomma Docs</title>
+<link rel="icon" href="/favicon.png"><script src="/theme.js"></script>
+<link rel="stylesheet" href="/brand.css"><link rel="stylesheet" href="/styles.css">
+</head><body>
+<header><div class="top">${brand}</div></header>
+<div class="layout"><main style="grid-column: 2"><article>
+<h1>Page not found</h1>
+<p>Try the <a href="/">docs home</a>, <a href="/agent-quickstart">agent quickstart</a> or <a href="/reference/api">API reference</a>.</p>
+</article></main></div></body></html>`,
 )
 
 const tarball = execFileSync("npm", ["pack", "--silent", "--ignore-scripts", "--pack-destination", "dist"], {

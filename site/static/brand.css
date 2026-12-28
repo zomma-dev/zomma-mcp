@@ -1,0 +1,69 @@
+/* The public site's Archivo cut, Martian Mono, and color roles. */
+@font-face {
+  font-family: Archivo;
+  src: url(/archivo.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Martian Mono";
+  src: url(/martian-mono.woff2) format("woff2");
+  font-weight: 100 800;
+  font-stretch: 75% 112.5%;
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --bg: #f6f7fa;
+  --panel: #fff;
+  --ink: #101a33;
+  --body: #2c3650;
+  --muted: #5a647c;
+  --line: #dfe3ec;
+  --line2: #ced5e5;
+  --tint: #e9edf6;
+  --selected: #dfe7ff;
+  --accent: #2f57cc;
+  --active: #2746b5;
+  --wire: #93abef;
+  --primary: var(--ink);
+  --primary-text: #fff;
+  --hover: #2c3650;
+  --glow: #edf2ff;
+  --focus: var(--accent);
+  --sans: Archivo, "Helvetica Neue", Arial, sans-serif;
+  --mono: "Martian Mono", ui-monospace, Menlo, monospace;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b1122;
+  --panel: #111b32;
+  --ink: #f6f7fa;
+  --body: #d6deef;
+  --muted: #a6b2cb;
+  --line: #263451;
+  --line2: #354567;
+  --tint: #192642;
+  --selected: #20376e;
+  --accent: #a9c0ff;
+  --active: #cbd8ff;
+  --wire: #6484e7;
+  --primary-text: #101a33;
+  --hover: #dfe7ff;
+  --glow: #16274b;
+}
+.wordmark {
+  display: block;
+  flex: none;
+  width: 98px;
+  height: auto;
+  aspect-ratio: 3835.89 / 864;
+}
+[data-theme="dark"] .wordmark {
+  filter: brightness(0) invert(1);
+}
+@media (max-width: 860px) {
+  .wordmark {
+    width: 82px;
+  }
+}

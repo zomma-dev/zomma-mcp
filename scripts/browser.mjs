@@ -21,6 +21,7 @@ const formats = {
   ".md": "text/markdown",
   ".html": "text/html",
   ".png": "image/png",
+  ".svg": "image/svg+xml",
 }
 async function open(width, height, colorScheme) {
   const context = await browser.newContext({
@@ -56,6 +57,17 @@ async function open(width, height, colorScheme) {
     })
   return page
 }
+async function checkWordmark(page, container = "header") {
+  const logo = page.locator(container + " .wordmark")
+  await logo.evaluate((img) => img.decode())
+  const bounds = await logo.boundingBox()
+  assert.ok(bounds && bounds.height > 0 && bounds.x >= 0 && bounds.x + bounds.width <= page.viewportSize().width)
+  if (container === "header") {
+    const search = await page.locator("header .search").boundingBox()
+    const brand = await page.locator("header .brand").boundingBox()
+    assert.ok(brand.x + brand.width <= search.x, "Brand overlaps search")
+  }
+}
 async function audit(page, title) {
   const report = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
@@ -72,6 +84,7 @@ async function goto(page, path) {
 try {
   const desktop = await open(1440, 970, "light")
   await goto(desktop, "/")
+  await checkWordmark(desktop)
   await snapshot(desktop, "overview")
   if (!process.env.SHORT) await audit(desktop, "home")
   for (const label of ["Python", "Node.js", "cURL", "MCP"]) {
@@ -123,6 +136,8 @@ try {
   }
   await snapshot(desktop, "checklist-guide")
   await goto(desktop, "/examples/onboarding.html")
+  assert.equal(await desktop.locator("html").getAttribute("data-theme"), "dark")
+  await checkWordmark(desktop, "header strong")
   await desktop.getByText("Worker W-101").click()
   await desktop.getByText("EQ-701").waitFor()
   await desktop.getByText("Worker W-103").click()
@@ -134,9 +149,12 @@ try {
   for (const width of [390, 320, 768, 1024, 1280]) {
     const page = await open(width, width < 600 ? 844 : 960, width === 320 ? "dark" : "light")
     await goto(page, "/")
+    await checkWordmark(page)
     await snapshot(page, "overview-" + width)
     if (width === 390) {
       await page.locator("#menu").click()
+      await checkWordmark(page, "#drawer")
+      await snapshot(page, "menu-mobile")
       await page.locator("#drawer").getByRole("link", { name: "Authentication", exact: true }).click()
       await page.waitForURL("**/authentication")
       await snapshot(page, "auth-mobile")
