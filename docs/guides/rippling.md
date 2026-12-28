@@ -2,21 +2,31 @@
 
 If the request is simply “integrate Rippling with Zomma,” ask what the agent should do and where it can verify the result. The onboarding checklist below is a fictional example.
 
-For a real integration without Zomma keys, [start browser sign-in](https://docs.zommalabs.com/setup#get-started-without-a-portal-url) while you clarify the task. Give the requester the link and public code. The CLI handles key creation. Signing in to Zomma grants no access to Rippling.
+For a real integration without Zomma keys, [start browser sign-in](https://docs.zommalabs.com/setup#get-started-without-a-portal-url) while you clarify the task. Share the link and public code as soon as the CLI prints them, before writing code. The link expires in minutes. The CLI handles key creation. Signing in to Zomma grants no access to Rippling.
 
 ## Decide what needs the screen
 
 If the answer lives inside Rippling, check [API access](https://developer.rippling.com/documentation/rest-api/essentials/how-to-get-api-access), [custom objects](https://developer.rippling.com/documentation/rest-api/guides/customobjects), [Rippling’s own MCP tools](https://developer.rippling.com/documentation/rippling-platform/rippling-mcp/overview) and approved reports first. Verify the exact field and role before requesting access.
 
-For example, did a new hire receive a laptop? An assignment shows who should get it. A shipment scan can confirm delivery to an address. If you need proof the employee received it, look for their acknowledgment. Without that evidence, return **unknown**.
-
 > Rippling’s [customer terms](https://app.rippling.com/tos) and [user terms](https://app.rippling.com/legal/user) restrict automated access and sharing personal logins. Do not give Zomma a person’s Rippling credentials. Keep automated access to the Rippling interface out of the workflow unless your agreement expressly permits it. Check the [current terms](https://www.rippling.com/legal) with your administrator.
 
 If the answer lives in a separate system, [connect that portal](https://docs.zommalabs.com/connect) with the approved role. Use the worker ID you already have or get it from [Rippling’s API](https://developer.rippling.com/documentation/rest-api). Send only what the lookup needs.
 
+## Did the new hire receive their laptop?
+
+For a receipt check, use a [dedicated action](https://docs.zommalabs.com/actions#add-a-repeatable-workflow) that matches the worker and device. A checklist can stay open after the laptop arrives. Keep its `completed` field separate from `laptop_received`.
+
+| Evidence for this worker and laptop | `laptop_received` |
+| --- | --- |
+| The worker confirmed receipt | `true` |
+| The worker explicitly reported it missing and no later evidence contradicts that report | `false` |
+| Acknowledgment pending, device assigned, carrier marked delivered, or no access | `null` (unknown) |
+
+Test the pending acknowledgment explicitly. Even a completed equipment checklist alone leaves receipt unknown.
+
 ## Try a fictional onboarding checklist
 
-The [practice portal](https://docs.zommalabs.com/examples/onboarding.html) has three records and no sign-in. It illustrates how to distinguish a pending checklist from missing access. Nothing on that page connects to Rippling.
+The [practice portal](https://docs.zommalabs.com/examples/onboarding.html) has three records and no sign-in. It answers a different question, “Is the equipment checklist complete?” It contains no laptop receipt records and has no connection to Rippling.
 
 ## Give it to your agent
 
