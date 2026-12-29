@@ -171,9 +171,10 @@ const dialog = `<dialog id="search-dialog" aria-label="Search documentation"><fo
   <div class="hits" aria-label="Search results"></div><p class="search-hint">↑ ↓ Navigate &nbsp; ↵ Open</p></form></dialog>`
 
 function pager(index) {
+  const listed = pages[index].source === "ready-portals.json"
   return `<nav class="pager" aria-label="Next and previous pages">${[pages[index - 1], pages[index + 1]]
     .map((p, n) =>
-      p
+      p && listed === (p.source === "ready-portals.json")
         ? `<a href="${p.url}"><small>${n ? "Next" : "Previous"}</small><span>${n ? "" : icon("arrow-left")}${esc(p.label)}${n ? icon("arrow-right") : ""}</span></a>`
         : "<span></span>",
     )
@@ -204,14 +205,16 @@ export function render(page, entries = []) {
     publisher: { "@type": "Organization", name: "Zomma", url: "https://zommalabs.com" },
   }
   const name = esc(title) + (key === "index" ? " | Zomma API & MCP documentation" : " | Zomma Docs")
-  const side = nav(key)
+  const side = nav(key.split("/")[0] === "portals" ? "portals" : key)
   return `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${name}</title><meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${canonical}"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="text/markdown" href="${origin + textURL}">
-${Object.entries(search).map(([name, value]) => `<meta name="agent:${name}" content="${esc(value)}">`).join("\n")}
+${Object.entries(search)
+  .map(([name, value]) => `<meta name="agent:${name}" content="${esc(value)}">`)
+  .join("\n")}
 <link rel="api-catalog" type="application/linkset+json" href="${origin}/.well-known/api-catalog">
 <link rel="service-desc" type="application/vnd.oai.openapi+json" href="${origin}/openapi.json">
 <link rel="help" href="${origin}/llms.txt"><link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -239,7 +242,7 @@ ${brand}</div>${controls}</div></header>
     </div>
     <article>${html}</article>
     ${pager(pages.indexOf(page))}
-    <footer>${link(repo + "/blob/main/docs/" + key + ".md", "View source", "code-xml")}${link("/llms.txt", "llms.txt")}${link("/SKILL.md", "SKILL.md")}${link("/openapi.json", "OpenAPI")}</footer>
+    <footer>${link(repo + "/blob/main/" + page.source, "View source", "code-xml")}${link("/llms.txt", "llms.txt")}${link("/SKILL.md", "SKILL.md")}${link("/openapi.json", "OpenAPI")}</footer>
   </main>
   <aside>
     <nav class="toc" aria-label="On this page"><h2>${icon("list")}On this page</h2>${toc}</nav>

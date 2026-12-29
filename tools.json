@@ -445,8 +445,41 @@
       }
     },
     {
+      "name": "list_ready_portals",
+      "description": "List portals Zomma already works with and what each can do. Pass an entry's url to connect_portal. If sign_in is false its actions run at once, with nothing to map.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_ready_portal",
+      "description": "Read a listed portal's input and output fields, with example inputs.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "ready_portal_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.@-]*$"
+          }
+        },
+        "required": [
+          "ready_portal_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
       "name": "connect_portal",
-      "description": "Connect a URL or app and map actions alongside a private test copy.",
+      "description": "Connect a URL or app and map actions alongside a private test copy. A url from list_ready_portals comes with its actions.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -632,7 +665,7 @@
               }
             ],
             "default": null,
-            "description": "Use a dedicated existing specialist. Omit to create one.",
+            "description": "An existing specialist, which can hold several apps. Omit to use the workspace's default specialist.",
             "title": "Specialist Id"
           },
           "request_id": {

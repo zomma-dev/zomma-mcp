@@ -4,6 +4,7 @@ import { test } from "node:test"
 import { Client } from "@modelcontextprotocol/sdk/client/index.js"
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js"
 import { start } from "../sandbox/http.mjs"
+import { handle } from "../sandbox/index.mjs"
 import { mcp } from "../mcp.mjs"
 import { sandbox, zomma } from "../zomma.mjs"
 import { lookup } from "../examples/order-mcp.mts"
@@ -159,4 +160,39 @@ test("keyless clients ignore ambient credentials and reject cross-origin calls a
     }),
   })
   assert.ok((await res.json()).result.supportedVersions.includes("2026-07-28"))
+})
+
+test("the ready portals are public, the same over REST and MCP, and separate from the practice account", async () => {
+  const get = async (path) => {
+    const res = await handle(new Request("https://docs.zommalabs.com/api/v1" + path))
+    return { status: res.status, body: await res.json() }
+  }
+  const call = async (name, args = {}) => {
+    const res = await handle(
+      new Request("https://docs.zommalabs.com/api/v1/mcp", {
+        method: "POST",
+        body: JSON.stringify({
+          jsonrpc: "2.0",
+          id: 1,
+          method: "tools/call",
+          params: { name, arguments: args },
+        }),
+      }),
+    )
+    return (await res.json()).result
+  }
+  const listed = (await get("/ready-portals")).body
+  assert.ok(listed.portals.length)
+  assert.deepEqual((await call("list_ready_portals")).structuredContent, listed)
+  for (const { id, url, actions } of listed.portals) {
+    assert.equal(new URL(url).protocol, "https:")
+    const full = await call("get_ready_portal", { ready_portal_id: id })
+    assert.deepEqual(full.structuredContent, (await get("/ready-portals/" + id)).body)
+    assert.deepEqual(
+      full.structuredContent.actions.map((a) => a.name),
+      actions.map((a) => a.name),
+    )
+  }
+  assert.ok((await call("get_ready_portal", { ready_portal_id: "unknown" })).isError)
+  assert.equal((await get("/ready-portals/unknown")).status, 404)
 })

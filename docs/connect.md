@@ -4,6 +4,10 @@ To connect a new portal, give Zomma its sign-in URL. A connection ties one accou
 
 The [setup CLI](https://docs.zommalabs.com/setup) can create your workspace, make the connection and save your keys in one flow. For an existing workspace key, use the REST or MCP steps below.
 
+## Start with a ready portal
+
+Check the [ready portals](https://docs.zommalabs.com/portals) first, or call `list_ready_portals`. A listed `url` brings its actions with it. If the site needs no sign-in, the response has them under `actions` and there is nothing to map. No `map` or `eval` task starts.
+
 ## Check existing connections
 
 Use a personal admin key. With REST, call `GET /portals` relative to `ZOMMA_API_URL`. With platform MCP, call `list_portals`. Open the matching connection and confirm the account and role. Two customers can use the same URL.

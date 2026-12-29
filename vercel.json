@@ -6,7 +6,9 @@
   "outputDirectory": "dist",
   "trailingSlash": false,
   "functions": {
-    "api/search.js": { "includeFiles": "dist/search.json" }
+    "api/search.js": {
+      "includeFiles": "dist/search.json"
+    }
   },
   "headers": [
     {
@@ -174,6 +176,17 @@
       "destination": "/reference/:page.md"
     },
     {
+      "source": "/portals/:page([a-z0-9-]+)",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": "text/markdown(?:[;,].*)?"
+        }
+      ],
+      "destination": "/portals/:page.md"
+    },
+    {
       "source": "/",
       "destination": "/pages/index.html"
     },
@@ -188,9 +201,18 @@
     {
       "source": "/reference/:page([a-z0-9-]+)",
       "destination": "/pages/reference/:page.html"
+    },
+    {
+      "source": "/portals/:page([a-z0-9-]+)",
+      "destination": "/pages/portals/:page.html"
     }
   ],
   "redirects": [
+    {
+      "source": "/zomma-portals-1.1.2.tgz",
+      "destination": "https://github.com/zomma-dev/zomma-mcp/releases/download/v1.1.2/zomma-portals-1.1.2.tgz",
+      "permanent": true
+    },
     {
       "source": "/zomma-portals-1.1.1.tgz",
       "destination": "https://github.com/zomma-dev/zomma-mcp/releases/download/v1.1.1/zomma-portals-1.1.1.tgz",

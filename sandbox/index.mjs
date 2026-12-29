@@ -1,5 +1,6 @@
 // The public demo has no outbound requests, database, secrets or access to desktops.
 import { createHash } from "node:crypto"
+import ready from "../ready-portals.json" with { type: "json" }
 
 const orders = new Map([
   ["PO-417", { ordered: 72, receipts: [{ reference: "D-801", number: "R-101", quantity: 69 }] }],
@@ -75,12 +76,26 @@ const schema = {
   openapi: "3.1.0",
   info: {
     title: "Zomma · Orchard Supply sandbox",
-    version: "1.1.2",
-    description: "Fictional orders only. Send no credentials. Use the workspace API for real accounts.",
+    version: "1.1.3",
+    description:
+      "Fictional orders and the public list of ready portals. Send no credentials. Use the workspace API for real accounts.",
   },
   servers: [{ url: docs }],
   externalDocs: { url: docs + "/sandbox" },
   paths: {
+    "/api/v1/ready-portals": {
+      get: {
+        operationId: "list_ready_portals",
+        responses: response({ type: "object" }, "Real websites Zomma works with"),
+      },
+    },
+    "/api/v1/ready-portals/{ready_portal_id}": {
+      get: {
+        operationId: "get_ready_portal",
+        parameters: [{ name: "ready_portal_id", in: "path", required: true, schema: str }],
+        responses: response({ type: "object" }, "One portal's actions, fields and example inputs"),
+      },
+    },
     "/api/v1/portals": {
       get: { operationId: "list_portals", responses: response({ type: "object" }, "Practice accounts") },
     },
@@ -109,6 +124,20 @@ const schema = {
       },
     },
   },
+}
+// Public facts about real websites. Nothing here opens one.
+const list = () =>
+  Response.json({
+    portals: ready.portals.map(({ notes, examples, actions, ...entry }) => ({
+      ...entry,
+      actions: actions.map(({ name, description, effect }) => ({ name, description, effect })),
+    })),
+  })
+const entry = (id) => {
+  const found = ready.portals.find((item) => item.id === id)
+  return found
+    ? Response.json(found)
+    : error("That portal isn't listed. Any HTTPS site can still be connected by its URL.", 404)
 }
 const isObject = (x) => x !== null && typeof x === "object" && !Array.isArray(x)
 const keys = (value, ...names) =>
@@ -146,9 +175,10 @@ function task(id) {
 }
 
 const versions = ["2026-07-28", "2025-11-25", "2025-06-18", "2025-03-26"]
-const serverInfo = { name: "zomma-sandbox", version: "1.1.2" }
+const serverInfo = { name: "zomma-sandbox", version: "1.1.3" }
 const instructions =
-  "Fictional orders only. Never send keys or private records. Try PO-417. Read get_task after each lookup. " +
+  "Orders here are fictional. list_ready_portals is the real list of websites Zomma already works with. " +
+  "Never send keys or private records. Try PO-417. Read get_task after each lookup. " +
   docs +
   "/agent-quickstart.md"
 const portal = { portal_id: { type: "string", const: portalId } }
@@ -169,6 +199,18 @@ function catalog(scoped) {
     ...(scoped
       ? []
       : [
+          tool(
+            "list_ready_portals",
+            "List real websites Zomma already works with and what each can do. Connect one from a workspace.",
+            {},
+            list,
+          ),
+          tool(
+            "get_ready_portal",
+            "Read a listed portal's input and output fields, with example inputs.",
+            { ready_portal_id: str },
+            (args) => entry(args.ready_portal_id),
+          ),
           tool("list_portals", "Find the practice account.", {}, () => Response.json({ portals: [info] })),
           tool("get_portal", "Read the practice connection.", scope, () =>
             Response.json({ ...info, actions: [action] }),
@@ -272,6 +314,8 @@ export async function handle(request) {
   if (method === "GET") {
     if (path === "/api/v1/openapi.json" || path === info.openapi_url) return Response.json(schema)
     if (path === "/api/v1/portals") return Response.json({ portals: [info] })
+    if (path === "/api/v1/ready-portals") return list()
+    if (path.startsWith("/api/v1/ready-portals/")) return entry(path.slice("/api/v1/ready-portals/".length))
     if (path === base) return Response.json({ ...info, actions: [action] })
     if (path === base + "/actions") return Response.json({ actions: [action] })
     if (path.startsWith(base + "/tasks/")) return task(path.slice((base + "/tasks/").length))
