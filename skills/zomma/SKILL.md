@@ -9,7 +9,9 @@ Start with the application and the outcome the developer wants. If you only know
 
 ## Set up a real connection
 
-If the developer wants a real integration and has no configured keys, follow [setup](https://docs.zommalabs.com/setup.md). In the project run `npx --yes --package=https://docs.zommalabs.com/zomma-portals-1.1.2.tgz zomma setup --url URL --context "OUTCOME"` with the portal’s entry page and outcome. Show the person the sign-in URL and public code for the CLI they requested, then repeat the command. Follow `next` and check the mapping task. For one task use `--action name@version` with the verified version. Add `--allow-ask` only for authorized free-form access, which can include writes. Use the personal key from `workspace_env` only for administration and load the app key from `app_env` on the backend. Never print, commit or ask for the contents of either file.
+First check whether Zomma already works with the website: GET `https://docs.zommalabs.com/api/v1/ready-portals`, or `list_ready_portals` over MCP. A listed `url` brings verified actions. If `sign_in` is false they run as soon as it is connected.
+
+If the developer wants a real integration and has no configured keys, follow [setup](https://docs.zommalabs.com/setup.md). In the project run `npx --yes --package=https://docs.zommalabs.com/zomma-portals-1.1.3.tgz zomma setup --url URL --context "OUTCOME"` with the portal’s entry page and outcome. Show the person the sign-in URL and public code for the CLI they requested, then repeat the command. Follow `next` and check the mapping task. For one task use `--action name@version` with the verified version. Add `--allow-ask` only for authorized free-form access, which can include writes. Use the personal key from `workspace_env` only for administration and load the app key from `app_env` on the backend. Never print, commit or ask for the contents of either file.
 
 ## Prove the transport
 

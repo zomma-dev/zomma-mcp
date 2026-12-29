@@ -131,8 +131,10 @@ async function fixture(t) {
           id: portal,
           specialist_id: "spec",
           actions: server.actions,
-          map: { state: server.state, id: "map" },
-          eval: { state: "running", id: "eval" },
+          ...(server.state && {
+            map: { state: server.state, id: "map" },
+            eval: { state: "running", id: "eval" },
+          }),
           login_setup_url: "https://account.example.test/login",
           context: "customer note",
         })
@@ -431,4 +433,16 @@ test("a workspace-only setup never installs a personal key into the project", as
   assert.equal(server.keys.length, 1)
   assert.equal((await server.run([])).workspace_env, result.workspace_env)
   assert.equal(server.keys.length, 1)
+})
+
+test("a ready portal can be used at once, without a map to wait for", async (t) => {
+  const server = await fixture(t)
+  server.state = undefined
+  server.actions = [{ name: "get_carrier_snapshot", version: 1, effect: "read", available: true }]
+  const args = ["--url", "https://safer.example.test/", "--action", "get_carrier_snapshot@1"]
+  await server.run(args)
+  const connected = await server.run(args)
+  assert.equal(connected.status, "ready")
+  assert.equal(connected.map, undefined)
+  assert.deepEqual(connected.grant.actions, [{ name: "get_carrier_snapshot", version: 1 }])
 })

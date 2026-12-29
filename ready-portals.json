@@ -1,0 +1,903 @@
+{
+  "portals": [
+    {
+      "id": "fmcsa-safer",
+      "name": "FMCSA SAFER Company Snapshot",
+      "url": "https://safer.fmcsa.dot.gov/CompanySnapshot.aspx",
+      "category": "Transportation",
+      "summary": "Check a US motor carrier or broker's operating status, fleet size and safety rating.",
+      "sign_in": false,
+      "notes": "Pick USDOT Number, MC/MX Number or Name before searching. A name search lists matches; open the one whose legal name and state fit. The snapshot page holds every field, including the crash and inspection tables.",
+      "actions": [
+        {
+          "name": "get_carrier_snapshot",
+          "description": "Look up a motor carrier by USDOT number and read its company snapshot.",
+          "effect": "read",
+          "inputs": [
+            {
+              "name": "usdot_number",
+              "type": "string",
+              "description": "USDOT number, digits only",
+              "required": true
+            }
+          ],
+          "outputs": [
+            {
+              "name": "found",
+              "type": "boolean",
+              "description": "Whether the registry has a record for this number",
+              "required": true
+            },
+            {
+              "name": "legal_name",
+              "type": "string",
+              "description": "Legal name on the record",
+              "required": false
+            },
+            {
+              "name": "entity_type",
+              "type": "string",
+              "description": "Entity type, such as CARRIER or BROKER",
+              "required": false
+            },
+            {
+              "name": "usdot_status",
+              "type": "string",
+              "description": "USDOT status as shown",
+              "required": false
+            },
+            {
+              "name": "operating_authority_status",
+              "type": "string",
+              "description": "Operating authority status as shown",
+              "required": false
+            },
+            {
+              "name": "power_units",
+              "type": "integer",
+              "description": "Number of power units",
+              "required": false
+            },
+            {
+              "name": "drivers",
+              "type": "integer",
+              "description": "Number of drivers",
+              "required": false
+            },
+            {
+              "name": "safety_rating",
+              "type": "string",
+              "description": "Carrier safety rating, or None when unrated",
+              "required": false
+            },
+            {
+              "name": "physical_address",
+              "type": "string",
+              "description": "Physical address",
+              "required": false
+            }
+          ],
+          "version": 1
+        }
+      ],
+      "examples": {
+        "get_carrier_snapshot": {
+          "usdot_number": "80806"
+        }
+      }
+    },
+    {
+      "id": "texas-franchise-tax",
+      "name": "Texas Franchise Tax Account Status",
+      "url": "https://comptroller.texas.gov/taxes/franchise/account-status/search",
+      "category": "Business registries",
+      "summary": "Check whether a company's right to transact business in Texas is active.",
+      "sign_in": false,
+      "notes": "Search by entity name, 11-digit taxpayer number, 9-digit FEI number or Secretary of State file number. A name search lists matches; open the details of the right one for its status, registered agent and file number.",
+      "actions": [
+        {
+          "name": "search_entities",
+          "description": "List Texas franchise tax accounts whose name matches.",
+          "effect": "read",
+          "inputs": [
+            {
+              "name": "entity_name",
+              "type": "string",
+              "description": "Full or partial company name",
+              "required": true
+            }
+          ],
+          "outputs": [
+            {
+              "name": "matches",
+              "type": "array",
+              "description": "First page of matches, each with name, taxpayer_number and zip_code",
+              "required": true
+            }
+          ],
+          "version": 1
+        },
+        {
+          "name": "get_entity_status",
+          "description": "Read one company's franchise tax account status by its Texas taxpayer number.",
+          "effect": "read",
+          "inputs": [
+            {
+              "name": "taxpayer_number",
+              "type": "string",
+              "description": "11-digit Texas taxpayer number",
+              "required": true
+            }
+          ],
+          "outputs": [
+            {
+              "name": "found",
+              "type": "boolean",
+              "description": "Whether an account has this number",
+              "required": true
+            },
+            {
+              "name": "entity_name",
+              "type": "string",
+              "description": "Name on the account",
+              "required": false
+            },
+            {
+              "name": "right_to_transact_business",
+              "type": "string",
+              "description": "Right to transact business in Texas, as shown",
+              "required": false
+            },
+            {
+              "name": "state_of_formation",
+              "type": "string",
+              "description": "State of formation",
+              "required": false
+            },
+            {
+              "name": "sos_registration_status",
+              "type": "string",
+              "description": "Secretary of State registration status, as shown",
+              "required": false
+            },
+            {
+              "name": "registered_agent",
+              "type": "string",
+              "description": "Registered agent's name",
+              "required": false
+            },
+            {
+              "name": "mailing_address",
+              "type": "string",
+              "description": "Mailing address",
+              "required": false
+            }
+          ],
+          "version": 1
+        }
+      ],
+      "examples": {
+        "search_entities": {
+          "entity_name": "WHOLE FOODS MARKET"
+        },
+        "get_entity_status": {
+          "taxpayer_number": "17419893668"
+        }
+      }
+    },
+    {
+      "id": "uk-companies-house",
+      "name": "UK Companies House",
+      "url": "https://find-and-update.company-information.service.gov.uk/",
+      "category": "Business registries",
+      "summary": "Find a UK company, its status, registered office, filing deadlines and officers.",
+      "sign_in": false,
+      "notes": "Search by name or company number, then open the company. Overview has status and filing dates, People has officers and persons with significant control, Filing history has documents. The Sign in link is only for filing.",
+      "actions": [
+        {
+          "name": "search_companies",
+          "description": "List UK companies whose name matches.",
+          "effect": "read",
+          "inputs": [
+            {
+              "name": "company_name",
+              "type": "string",
+              "description": "Full or partial company name",
+              "required": true
+            }
+          ],
+          "outputs": [
+            {
+              "name": "matches",
+              "type": "array",
+              "description": "First page of matches, each with name, company_number, incorporated_on and address",
+              "required": true
+            }
+          ],
+          "version": 1
+        },
+        {
+          "name": "get_company",
+          "description": "Read a UK company's status, address and next filing dates by company number.",
+          "effect": "read",
+          "inputs": [
+            {
+              "name": "company_number",
+              "type": "string",
+              "description": "8-character company number, keeping leading zeros",
+              "required": true
+            }
+          ],
+          "outputs": [
+            {
+              "name": "found",
+              "type": "boolean",
+              "description": "Whether a company has this number",
+              "required": true
+            },
+            {
+              "name": "company_name",
+              "type": "string",
+              "description": "Registered name",
+              "required": false
+            },
+            {
+              "name": "company_status",
+              "type": "string",
+              "description": "Status, such as Active or Dissolved",
+              "required": false
+            },
+            {
+              "name": "company_type",
+              "type": "string",
+              "description": "Company type",
+              "required": false
+            },
+            {
+              "name": "incorporated_on",
+              "type": "string",
+              "description": "Incorporation date, YYYY-MM-DD",
+              "required": false
+            },
+            {
+              "name": "registered_office",
+              "type": "string",
+              "description": "Registered office address",
+              "required": false
+            },
+            {
+              "name": "accounts_due",
+              "type": "string",
+              "description": "Next accounts due date, YYYY-MM-DD",
+              "required": false
+            },
+            {
+              "name": "confirmation_statement_due",
+              "type": "string",
+              "description": "Next confirmation statement due date, YYYY-MM-DD",
+              "required": false
+            }
+          ],
+          "version": 1
+        },
+        {
+          "name": "list_officers",
+          "description": "List a UK company's current officers by company number.",
+          "effect": "read",
+          "inputs": [
+            {
+              "name": "company_number",
+              "type": "string",
+              "description": "8-character company number, keeping leading zeros",
+              "required": true
+            }
+          ],
+          "outputs": [
+            {
+              "name": "officers",
+              "type": "array",
+              "description": "Current officers, each with name, role and appointed_on",
+              "required": true
+            }
+          ],
+          "version": 1
+        }
+      ],
+      "examples": {
+        "search_companies": {
+          "company_name": "Rolls-Royce Holdings"
+        },
+        "get_company": {
+          "company_number": "07524813"
+        },
+        "list_officers": {
+          "company_number": "07524813"
+        }
+      }
+    },
+    {
+      "id": "uk-vat-check",
+      "name": "UK VAT Number Check",
+      "url": "https://www.tax.service.gov.uk/check-vat-number/enter-vat-details",
+      "category": "Tax",
+      "summary": "Confirm a UK VAT number is valid and whose name and address it belongs to.",
+      "sign_in": false,
+      "notes": "Enter the 9 or 12 digits, with or without GB. Leave the box about getting proof of the check empty unless the request asks for a consultation number, which also needs the requester's own VAT number.",
+      "actions": [
+        {
+          "name": "check_vat_number",
+          "description": "Check a UK VAT number and read the registered business name and address.",
+          "effect": "read",
+          "inputs": [
+            {
+              "name": "vat_number",
+              "type": "string",
+              "description": "UK VAT number, 9 or 12 digits",
+              "required": true
+            }
+          ],
+          "outputs": [
+            {
+              "name": "valid",
+              "type": "boolean",
+              "description": "Whether the number belongs to a registered business",
+              "required": true
+            },
+            {
+              "name": "business_name",
+              "type": "string",
+              "description": "Registered business name",
+              "required": false
+            },
+            {
+              "name": "business_address",
+              "type": "string",
+              "description": "Registered business address",
+              "required": false
+            }
+          ],
+          "version": 1
+        }
+      ],
+      "examples": {
+        "check_vat_number": {
+          "vat_number": "220430231"
+        }
+      }
+    },
+    {
+      "id": "eu-vies",
+      "name": "EU VIES VAT Validation",
+      "url": "https://ec.europa.eu/taxation_customs/vies/",
+      "category": "Tax",
+      "summary": "Confirm a VAT number from an EU member state or Northern Ireland.",
+      "sign_in": false,
+      "notes": "Choose the member state and enter the number without its country prefix. Greece is EL and Northern Ireland is XI. Some countries hide the name and address. If the member state's service is unavailable the number is unchecked, not invalid.",
+      "actions": [
+        {
+          "name": "validate_vat_number",
+          "description": "Check an EU VAT number and read the trader's name and address where the country shows them.",
+          "effect": "read",
+          "inputs": [
+            {
+              "name": "country_code",
+              "type": "string",
+              "description": "Two-letter member state code, such as DE, FR or IE",
+              "required": true
+            },
+            {
+              "name": "vat_number",
+              "type": "string",
+              "description": "VAT number without the country prefix",
+              "required": true
+            }
+          ],
+          "outputs": [
+            {
+              "name": "valid",
+              "type": "boolean",
+              "description": "Whether the number is valid for cross-border trade",
+              "required": true
+            },
+            {
+              "name": "trader_name",
+              "type": "string",
+              "description": "Trader's name, when shown",
+              "required": false
+            },
+            {
+              "name": "trader_address",
+              "type": "string",
+              "description": "Trader's address, when shown",
+              "required": false
+            }
+          ],
+          "version": 1
+        }
+      ],
+      "examples": {
+        "validate_vat_number": {
+          "country_code": "IE",
+          "vat_number": "6388047V"
+        }
+      }
+    },
+    {
+      "id": "nppes-npi",
+      "name": "NPPES NPI Registry",
+      "url": "https://npiregistry.cms.hhs.gov/search",
+      "category": "Healthcare",
+      "summary": "Look up a US healthcare provider or organization by National Provider Identifier.",
+      "sign_in": false,
+      "notes": "Fill NPI Number and search, then open the NPI in the results for its full record. Taxonomies are listed at the bottom with the primary one marked.",
+      "actions": [
+        {
+          "name": "get_provider",
+          "description": "Read a provider's registry record by NPI.",
+          "effect": "read",
+          "inputs": [
+            {
+              "name": "npi",
+              "type": "string",
+              "description": "10-digit National Provider Identifier",
+              "required": true
+            }
+          ],
+          "outputs": [
+            {
+              "name": "found",
+              "type": "boolean",
+              "description": "Whether the registry has this NPI",
+              "required": true
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "description": "Provider or organization name",
+              "required": false
+            },
+            {
+              "name": "enumeration_type",
+              "type": "string",
+              "description": "NPI-1 Individual or NPI-2 Organization",
+              "required": false
+            },
+            {
+              "name": "status",
+              "type": "string",
+              "description": "Status, such as Active",
+              "required": false
+            },
+            {
+              "name": "primary_taxonomy",
+              "type": "string",
+              "description": "Primary taxonomy code and name",
+              "required": false
+            },
+            {
+              "name": "practice_address",
+              "type": "string",
+              "description": "Primary practice address",
+              "required": false
+            },
+            {
+              "name": "practice_phone",
+              "type": "string",
+              "description": "Primary practice phone",
+              "required": false
+            }
+          ],
+          "version": 1
+        }
+      ],
+      "examples": {
+        "get_provider": {
+          "npi": "1922074434"
+        }
+      }
+    },
+    {
+      "id": "oig-exclusions",
+      "name": "OIG Exclusions Search",
+      "url": "https://exclusions.oig.hhs.gov/",
+      "category": "Healthcare",
+      "summary": "Check whether an organization is excluded from US federal healthcare programs.",
+      "sign_in": false,
+      "notes": "The page opens on an individual search. Choose Search For an Entity for an organization. Results are possible matches by name; Verify on a row needs the entity's EIN and is a separate step.",
+      "actions": [
+        {
+          "name": "search_excluded_entity",
+          "description": "Search the federal healthcare exclusions list for an organization by name.",
+          "effect": "read",
+          "inputs": [
+            {
+              "name": "entity_name",
+              "type": "string",
+              "description": "Full or partial organization name",
+              "required": true
+            }
+          ],
+          "outputs": [
+            {
+              "name": "match_found",
+              "type": "boolean",
+              "description": "Whether the list returned any possible match",
+              "required": true
+            },
+            {
+              "name": "matches",
+              "type": "array",
+              "description": "Possible matches, each with name, address, exclusion_type and state as shown",
+              "required": true
+            }
+          ],
+          "version": 1
+        }
+      ],
+      "examples": {
+        "search_excluded_entity": {
+          "entity_name": "HOME HEALTH"
+        }
+      }
+    },
+    {
+      "id": "ofac-sanctions",
+      "name": "OFAC Sanctions List Search",
+      "url": "https://sanctionssearch.ofac.treas.gov/",
+      "category": "Compliance",
+      "summary": "Screen a company, vessel or person's name against US Treasury sanctions lists.",
+      "sign_in": false,
+      "notes": "Set Name and the Minimum Name Score slider, then Search. Scores are fuzzy, so results are candidates for a person to review. Open a name for its programs, addresses and identifiers.",
+      "actions": [
+        {
+          "name": "screen_name",
+          "description": "Search the SDN and consolidated sanctions lists for a name and return the possible matches.",
+          "effect": "read",
+          "inputs": [
+            {
+              "name": "name",
+              "type": "string",
+              "description": "Name to screen",
+              "required": true
+            },
+            {
+              "name": "minimum_score",
+              "type": "integer",
+              "description": "Lowest name score to return, 50 to 100. Omit for 100.",
+              "required": false
+            }
+          ],
+          "outputs": [
+            {
+              "name": "match_found",
+              "type": "boolean",
+              "description": "Whether the search returned any possible match",
+              "required": true
+            },
+            {
+              "name": "matches",
+              "type": "array",
+              "description": "Possible matches, each with name, address, type, programs, list and score",
+              "required": true
+            }
+          ],
+          "version": 1
+        }
+      ],
+      "examples": {
+        "screen_name": {
+          "name": "BANK MELLI IRAN"
+        }
+      }
+    },
+    {
+      "id": "gleif-lei",
+      "name": "GLEIF LEI Search",
+      "url": "https://search.gleif.org/",
+      "category": "Compliance",
+      "summary": "Look up a legal entity by its Legal Entity Identifier and see whether the LEI is current.",
+      "sign_in": false,
+      "notes": "Paste the LEI or name in the search box and open the record. The entity's status and the LEI registration's status are separate fields: an active company can have a lapsed LEI.",
+      "actions": [
+        {
+          "name": "get_lei_record",
+          "description": "Read a legal entity's record by LEI.",
+          "effect": "read",
+          "inputs": [
+            {
+              "name": "lei",
+              "type": "string",
+              "description": "20-character Legal Entity Identifier",
+              "required": true
+            }
+          ],
+          "outputs": [
+            {
+              "name": "found",
+              "type": "boolean",
+              "description": "Whether the LEI exists",
+              "required": true
+            },
+            {
+              "name": "legal_name",
+              "type": "string",
+              "description": "Legal name",
+              "required": false
+            },
+            {
+              "name": "entity_status",
+              "type": "string",
+              "description": "Entity status as shown",
+              "required": false
+            },
+            {
+              "name": "registration_status",
+              "type": "string",
+              "description": "LEI registration status, such as Issued or Lapsed",
+              "required": false
+            },
+            {
+              "name": "next_renewal",
+              "type": "string",
+              "description": "Next renewal date, YYYY-MM-DD",
+              "required": false
+            },
+            {
+              "name": "legal_address",
+              "type": "string",
+              "description": "Legal address",
+              "required": false
+            }
+          ],
+          "version": 1
+        }
+      ],
+      "examples": {
+        "get_lei_record": {
+          "lei": "HWUPKR0MPOU8FGXBT394"
+        }
+      }
+    },
+    {
+      "id": "fdic-bankfind",
+      "name": "FDIC BankFind",
+      "url": "https://banks.data.fdic.gov/bankfind-suite/bankfind",
+      "category": "Banking",
+      "summary": "Confirm a US bank is FDIC-insured and read its certificate, regulator and headquarters.",
+      "sign_in": false,
+      "notes": "Search by FDIC certificate number or bank name, then open the institution. Inactive banks appear only when the search includes them.",
+      "actions": [
+        {
+          "name": "get_bank",
+          "description": "Read an insured institution's record by FDIC certificate number.",
+          "effect": "read",
+          "inputs": [
+            {
+              "name": "certificate_number",
+              "type": "string",
+              "description": "FDIC certificate number, digits only",
+              "required": true
+            }
+          ],
+          "outputs": [
+            {
+              "name": "found",
+              "type": "boolean",
+              "description": "Whether an institution has this certificate",
+              "required": true
+            },
+            {
+              "name": "bank_name",
+              "type": "string",
+              "description": "Institution name",
+              "required": false
+            },
+            {
+              "name": "insured",
+              "type": "boolean",
+              "description": "Whether it is FDIC-insured today",
+              "required": false
+            },
+            {
+              "name": "status",
+              "type": "string",
+              "description": "Active or inactive, as shown",
+              "required": false
+            },
+            {
+              "name": "primary_regulator",
+              "type": "string",
+              "description": "Primary federal regulator",
+              "required": false
+            },
+            {
+              "name": "headquarters",
+              "type": "string",
+              "description": "Main office address",
+              "required": false
+            },
+            {
+              "name": "established_on",
+              "type": "string",
+              "description": "Established date, YYYY-MM-DD",
+              "required": false
+            }
+          ],
+          "version": 1
+        }
+      ],
+      "examples": {
+        "get_bank": {
+          "certificate_number": "628"
+        }
+      }
+    },
+    {
+      "id": "faa-registry",
+      "name": "FAA Aircraft Registry",
+      "url": "https://registry.faa.gov/aircraftinquiry/Search/NNumberInquiry",
+      "category": "Transportation",
+      "summary": "Look up a US-registered aircraft by N-number.",
+      "sign_in": false,
+      "notes": "Enter the N-number and submit. A deregistered or reserved number shows its own section instead of the aircraft description.",
+      "actions": [
+        {
+          "name": "get_aircraft",
+          "description": "Read an aircraft's registration by N-number.",
+          "effect": "read",
+          "inputs": [
+            {
+              "name": "n_number",
+              "type": "string",
+              "description": "Registration number, with or without the leading N",
+              "required": true
+            }
+          ],
+          "outputs": [
+            {
+              "name": "found",
+              "type": "boolean",
+              "description": "Whether the number is assigned to an aircraft",
+              "required": true
+            },
+            {
+              "name": "status",
+              "type": "string",
+              "description": "Registration status as shown",
+              "required": false
+            },
+            {
+              "name": "manufacturer",
+              "type": "string",
+              "description": "Manufacturer name",
+              "required": false
+            },
+            {
+              "name": "model",
+              "type": "string",
+              "description": "Model",
+              "required": false
+            },
+            {
+              "name": "serial_number",
+              "type": "string",
+              "description": "Serial number",
+              "required": false
+            },
+            {
+              "name": "registered_owner",
+              "type": "string",
+              "description": "Registered owner's name",
+              "required": false
+            },
+            {
+              "name": "expires_on",
+              "type": "string",
+              "description": "Registration expiration date, YYYY-MM-DD",
+              "required": false
+            }
+          ],
+          "version": 1
+        }
+      ],
+      "examples": {
+        "get_aircraft": {
+          "n_number": "N801NN"
+        }
+      }
+    },
+    {
+      "id": "washington-contractors",
+      "name": "Washington L&I Contractor Verification",
+      "url": "https://secure.lni.wa.gov/verify/",
+      "category": "Licensing",
+      "summary": "Check a Washington contractor or tradesperson's license, bond and insurance.",
+      "sign_in": false,
+      "notes": "Search by name, license number, UBI or workers' comp account. Open a result for its license, bond, insurance and workers' comp sections.",
+      "actions": [
+        {
+          "name": "search_contractors",
+          "description": "List Washington contractors whose business name matches.",
+          "effect": "read",
+          "inputs": [
+            {
+              "name": "business_name",
+              "type": "string",
+              "description": "Full or partial business name",
+              "required": true
+            }
+          ],
+          "outputs": [
+            {
+              "name": "matches",
+              "type": "array",
+              "description": "First page of matches, each with name, license_number and city",
+              "required": true
+            }
+          ],
+          "version": 1
+        },
+        {
+          "name": "get_contractor",
+          "description": "Read a Washington contractor's license, bond and insurance by license number.",
+          "effect": "read",
+          "inputs": [
+            {
+              "name": "license_number",
+              "type": "string",
+              "description": "Washington license number",
+              "required": true
+            }
+          ],
+          "outputs": [
+            {
+              "name": "found",
+              "type": "boolean",
+              "description": "Whether a license has this number",
+              "required": true
+            },
+            {
+              "name": "business_name",
+              "type": "string",
+              "description": "Business name",
+              "required": false
+            },
+            {
+              "name": "license_status",
+              "type": "string",
+              "description": "License status as shown",
+              "required": false
+            },
+            {
+              "name": "license_expires_on",
+              "type": "string",
+              "description": "License expiration date, YYYY-MM-DD",
+              "required": false
+            },
+            {
+              "name": "bond_amount",
+              "type": "string",
+              "description": "Current bond amount as shown",
+              "required": false
+            },
+            {
+              "name": "insurance_amount",
+              "type": "string",
+              "description": "Current insurance amount as shown",
+              "required": false
+            }
+          ],
+          "version": 1
+        }
+      ],
+      "examples": {
+        "search_contractors": {
+          "business_name": "SELLEN CONSTRUCTION"
+        },
+        "get_contractor": {
+          "license_number": "SELLEC*372N0"
+        }
+      }
+    }
+  ]
+}

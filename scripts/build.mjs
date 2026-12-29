@@ -96,6 +96,7 @@ const header = `# Zomma
 - [Order starter](${origin}/order-starter.zip): five runnable clients with a [README](${repo}/tree/main/examples). No secrets or account required.
 - [Python REST example](${origin}/order.py) with [client](${origin}/zomma.py) and [TypeScript MCP example](${origin}/order-mcp.mts) with [setup](${origin}/mcp.md#run-a-client).
 - [Search the docs](${origin}/.well-known/search?q=1Password): GET \`/.well-known/search?q={query}\` for Markdown results. Never submit private data or credentials.
+- [Ready portals](${origin}/portals.md): websites Zomma already works with, with each action's fields. Agents can search them without a key: \`list_ready_portals\` at \`${origin}/api/v1/mcp\`, or GET \`/api/v1/ready-portals\`.
 - [Skill](${origin}/SKILL.md): reusable instructions for coding agents.
 - [Project instructions](${origin}/AGENTS.md): short repository snippet.
 - [Workspace setup](${origin}/WORKSPACE.md): sign-in steps and blank configuration for both starters.
@@ -157,9 +158,9 @@ write("search.json", JSON.stringify(search))
 write(
   "llms.txt",
   header +
-    groups
+    [...groups.map(([name]) => name), "Ready portals"]
       .map(
-        ([name]) =>
+        (name) =>
           "\n## " +
           name +
           "\n\n" +
@@ -205,7 +206,19 @@ const tarball = execFileSync("npm", ["pack", "--silent", "--ignore-scripts", "--
 }).trim()
 write(
   "SHA256SUMS",
-  [tarball, ...downloads, "zomma.py", "order.py", "order.mjs", "order-mcp.mjs", "order-mcp.mts", "order_mcp.py", "order-starter.zip", "checklist-starter.zip", "SKILL.md"]
+  [
+    tarball,
+    ...downloads,
+    "zomma.py",
+    "order.py",
+    "order.mjs",
+    "order-mcp.mjs",
+    "order-mcp.mts",
+    "order_mcp.py",
+    "order-starter.zip",
+    "checklist-starter.zip",
+    "SKILL.md",
+  ]
     .map(
       (file) =>
         createHash("sha256")

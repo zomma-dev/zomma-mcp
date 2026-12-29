@@ -118,7 +118,7 @@ try {
   await desktop.keyboard.press("Enter")
   await desktop.waitForURL("**/reference/tools#get_task")
   assert.ok((await desktop.locator("details#get_task").getAttribute("open")) !== null)
-  await desktop.locator("#filter").fill("connect_portal")
+  await desktop.locator("#filter").fill("list_computers")
   assert.equal(await desktop.locator("details:visible").count(), 1)
   await desktop.locator("#theme").click()
   await goto(desktop, "/reference/api")
@@ -139,6 +139,11 @@ try {
     }
   }
   await snapshot(desktop, "checklist-guide")
+  for (const { key, url } of pages.filter((page) => page.key.startsWith("portals")).slice(0, 2)) {
+    await goto(desktop, url)
+    await snapshot(desktop, key.replace("/", "-"))
+    if (!process.env.SHORT) await audit(desktop, key)
+  }
   await goto(desktop, "/examples/onboarding.html")
   assert.equal(await desktop.locator("html").getAttribute("data-theme"), "dark")
   await checkWordmark(desktop, "header strong")

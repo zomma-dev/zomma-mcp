@@ -479,7 +479,7 @@ async function configure(origin, args, files, print) {
     delete state.session
     await save()
   }
-  const status = result.login_setup_url ? "needs_login" : info.map?.state || "connected"
+  const status = result.login_setup_url ? "needs_login" : info.map?.state || (actions.length ? "ready" : "connected")
   const next = result.login_setup_url
     ? "Ask the account owner to connect the login privately at login_setup_url, then check setup again."
     : status === "ready"

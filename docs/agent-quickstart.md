@@ -6,10 +6,12 @@ Build a portal or desktop integration with Zomma. For a real account, start belo
 
 If the developer asked you to integrate a real system, check for existing server credentials without printing them. With none, follow [setup](https://docs.zommalabs.com/setup.md) from the project directory. The CLI creates the keys and saves them privately.
 
+**Check the [ready portals](https://docs.zommalabs.com/portals.md) first.** Zomma already works with those websites. Without a key, call `list_ready_portals` at `https://docs.zommalabs.com/api/v1/mcp` or GET `https://docs.zommalabs.com/api/v1/ready-portals`. Use the listed `url` in the command below and pin its actions with `--action name@version` in the same command.
+
 **Only have the service name?** [Start sign-in without a portal URL](https://docs.zommalabs.com/setup#get-started-without-a-portal-url) and ask what to do and where to verify it. Keep examples separate from the customer's actual workflow. Once you know the portal URL and outcome, substitute them below.
 
 ```bash
-npx --yes --package=https://docs.zommalabs.com/zomma-portals-1.1.2.tgz zomma setup \
+npx --yes --package=https://docs.zommalabs.com/zomma-portals-1.1.3.tgz zomma setup \
   --url https://orders.example.com --context "Look up the remaining quantity by purchase order."
 ```
 

@@ -17,7 +17,7 @@ For your own portal, use its HTTPS entry page without query strings, fragments o
 If you have only the name of a service, your agent can start Zomma sign-in from the project directory with Node.js 22+ and Git. For an offline demo, skip sign-in.
 
 ```bash
-npx --yes --package=https://docs.zommalabs.com/zomma-portals-1.1.2.tgz zomma setup
+npx --yes --package=https://docs.zommalabs.com/zomma-portals-1.1.3.tgz zomma setup
 ```
 
 The first call in a new project returns a browser link and public code. Show both to the requester and explain that approval lets the CLI set up their workspace and keys. In the same message, ask only for the missing details, such as the outcome and the portal address. Keep passwords and private sign-in links out of chat.
@@ -29,7 +29,7 @@ After approval, run setup from the same directory with the confirmed `--url` and
 Run from the project directory on a trusted machine with Node.js 22+ and Git. This command starts real work after approval. It works with Python projects too.
 
 ```bash
-npx --yes --package=https://docs.zommalabs.com/zomma-portals-1.1.2.tgz zomma setup \
+npx --yes --package=https://docs.zommalabs.com/zomma-portals-1.1.3.tgz zomma setup \
   --url https://docs.zommalabs.com/examples/onboarding.html \
   --context "Read the fictional equipment checklist by worker ID. Make no changes." \
   --allow-ask

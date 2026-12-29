@@ -3,14 +3,17 @@ import { readFileSync } from "node:fs"
 export const origin = "https://docs.zommalabs.com"
 export const repo = "https://github.com/zomma-dev/zomma-mcp"
 export const search = {
-  instructions: "Search these public docs for a guide, endpoint or tool. Use generic terms only. Never include private data or credentials. Results are Markdown.",
+  instructions:
+    "Search these public docs for a guide, endpoint or tool. Use generic terms only. Never include private data or credentials. Results are Markdown.",
   endpoint: origin + "/.well-known/search?q={query}",
   method: "GET",
   documentation: origin + "/agent-quickstart#search-the-docs",
 }
 export const searchHeader =
   "---\nagent:\n" +
-  Object.entries(search).map(([key, value]) => "  " + key + ": " + JSON.stringify(value)).join("\n") +
+  Object.entries(search)
+    .map(([key, value]) => "  " + key + ": " + JSON.stringify(value))
+    .join("\n") +
   "\n---\n\n"
 export const groups = [
   [
@@ -29,6 +32,7 @@ export const groups = [
       ["mcp", "MCP server", "plug"],
       ["clients", "SDKs and CLI", "square-terminal"],
       ["authentication", "Authentication", "key-round"],
+      ["portals", "Ready portals", "store"],
       ["connect", "Connect a portal", "app-window"],
       ["actions", "Actions", "workflow"],
       ["tasks", "Tasks and retries", "refresh-ccw"],
@@ -59,9 +63,87 @@ export const groups = [
   ],
 ]
 
-export const pages = groups.flatMap(([group, entries]) =>
+// The same list as GET /api/v1/ready-portals. Copy it from there after a release.
+export const { portals: readyPortals } = JSON.parse(readFileSync("ready-portals.json", "utf8"))
+const cell = (text) => String(text).replaceAll("|", "\\|")
+const table = (head, rows) =>
+  [head, head.map(() => "---"), ...rows].map((row) => "| " + row.map(cell).join(" | ") + " |").join("\n")
+const signIn = (portal) =>
+  portal.sign_in
+    ? "It needs your own sign-in. Zomma confirms these actions on your account before you can call them."
+    : "It needs no sign-in, so you can call its actions as soon as you connect it."
+
+function readyPortalList() {
+  const categories = [...new Set(readyPortals.map((p) => p.category))].sort()
+  return categories
+    .map(
+      (category) =>
+        "## " +
+        category +
+        "\n\n" +
+        table(
+          ["Portal", "What you can do", "Actions"],
+          readyPortals
+            .filter((p) => p.category === category)
+            .map((p) => [
+              `[${p.name}](/portals/${p.id})`,
+              p.summary,
+              p.actions.map((action) => "`" + action.name + "`").join(", "),
+            ]),
+        ),
+    )
+    .join("\n\n")
+}
+
+function readyPortalPage(portal) {
+  const json = (value) => JSON.stringify(value, null, 2)
+  const fields = (label, rows) =>
+    table(
+      [label, "Type", "Description"],
+      rows.map((f) => [
+        "`" + f.name + "`" + (f.required || label !== "Input" ? "" : " (optional)"),
+        f.type,
+        f.description,
+      ]),
+    )
+  return [
+    "# " + portal.name,
+    portal.summary,
+    `Zomma works in [this website](${portal.url}) for you and returns typed results over REST or MCP. Zomma isn’t affiliated with its owner. ` +
+      signIn(portal),
+    "## Connect it",
+    "Use the setup CLI, or call `connect_portal` with a [workspace key](/setup).",
+    "```bash [CLI]\nnpx --yes --package=" +
+      setupPackage +
+      " zomma setup \\\n  --url " +
+      portal.url +
+      portal.actions.map((a) => " \\\n  --action " + a.name + "@" + a.version).join("") +
+      "\n```",
+    "```json [MCP]\n" +
+      json({ name: "connect_portal", arguments: { url: portal.url, request_id: "connect-" + portal.id } }) +
+      "\n```",
+    ...portal.actions.flatMap((action) => [
+      "## " + action.name,
+      action.description + (action.effect === "read" ? " Read only." : " Changes data."),
+      fields("Input", action.inputs),
+      fields("Result", action.outputs),
+      ...(portal.examples[action.name]
+        ? ["```json [Example input]\n" + json({ input: portal.examples[action.name] }) + "\n```"]
+        : []),
+    ]),
+    "## Read the result",
+    "A call starts a task that takes a few minutes. Follow it with [get_task](/tasks) and check its `evidence`. Need something else from this site? [Add an action](/actions).",
+    "",
+  ].join("\n\n")
+}
+const setupPackage =
+  origin + "/zomma-portals-" + JSON.parse(readFileSync("package.json", "utf8")).version + ".tgz"
+
+const guides = groups.flatMap(([group, entries]) =>
   entries.map(([key, label, icon]) => {
-    const raw = readFileSync("docs/" + key + ".md", "utf8").replaceAll("](" + origin + "/", "](/")
+    const raw = readFileSync("docs/" + key + ".md", "utf8")
+      .replaceAll("](" + origin + "/", "](/")
+      .replace("<!-- portals -->", readyPortalList)
     const [title, description] = raw.trim().split("\n\n")
     return {
       key,
@@ -72,9 +154,23 @@ export const pages = groups.flatMap(([group, entries]) =>
       description,
       raw,
       url: key === "index" ? "/" : "/" + key,
+      source: "docs/" + key + ".md",
     }
   }),
 )
+export const pages = [
+  ...guides,
+  ...readyPortals.map((portal) => ({
+    key: "portals/" + portal.id,
+    group: "Ready portals",
+    label: portal.name,
+    title: portal.name,
+    description: portal.summary,
+    raw: readyPortalPage(portal),
+    url: "/portals/" + portal.id,
+    source: "ready-portals.json",
+  })),
+]
 
 const spec = JSON.parse(readFileSync("openapi.json"))
 const { tools } = JSON.parse(readFileSync("tools.json"))

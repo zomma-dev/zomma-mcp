@@ -6,6 +6,72 @@
     "description": "Reference for enabled workspaces. Set workspaceHost to the HTTPS host from the setup CLI or Settings → API access. Never send keys to the documentation host. For a credential-free example, use https://docs.zommalabs.com/api/v1/openapi.json instead. Discover permitted actions from the authenticated connection schema."
   },
   "paths": {
+    "/api/v1/ready-portals": {
+      "get": {
+        "tags": [
+          "product-api",
+          "ready-portals"
+        ],
+        "summary": "List Ready Portals",
+        "description": "Portals Zomma already works with. No key needed. Pass an entry's url to connect_portal.",
+        "operationId": "list_ready_portals",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [],
+        "parameters": []
+      }
+    },
+    "/api/v1/ready-portals/{ready_portal_id}": {
+      "get": {
+        "tags": [
+          "product-api",
+          "ready-portals"
+        ],
+        "summary": "Get Ready Portal",
+        "description": "One listed portal with each action's input and output fields and an example input.",
+        "operationId": "get_ready_portal",
+        "parameters": [
+          {
+            "name": "ready_portal_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Ready Portal Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
     "/api/v1/portals": {
       "get": {
         "tags": [
