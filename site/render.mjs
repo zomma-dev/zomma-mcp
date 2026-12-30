@@ -170,10 +170,14 @@ const dialog = `<dialog id="search-dialog" aria-label="Search documentation"><fo
   <button type="submit" aria-label="Close search">Esc</button></div>
   <div class="hits" aria-label="Search results"></div><p class="search-hint">↑ ↓ Navigate &nbsp; ↵ Open</p></form></dialog>`
 
+const replay = ({ replay, title }) =>
+  `<video class="replay" controls muted playsinline preload="none" width="1280" height="668" poster="${replay}.webp" src="${replay}.mp4" aria-label="Replay of ${esc(title)}"></video>`
+
 function pager(index) {
+  const listed = Boolean(pages[index].replay)
   return `<nav class="pager" aria-label="Next and previous pages">${[pages[index - 1], pages[index + 1]]
     .map((p, n) =>
-      p
+      p && Boolean(p.replay) === listed
         ? `<a href="${p.url}"><small>${n ? "Next" : "Previous"}</small><span>${n ? "" : icon("arrow-left")}${esc(p.label)}${n ? icon("arrow-right") : ""}</span></a>`
         : "<span></span>",
     )
@@ -185,10 +189,11 @@ export function render(page, entries = []) {
   const html =
     md
       .render(
-        page.raw.replace("<!-- interactive -->", "DEMO_SLOT").replace(/<!-- (tools|operations) -->/, ""),
+        page.raw.replace("<!-- interactive -->", "DEMO_SLOT").replace("<!-- replay -->", "REPLAY_SLOT").replace(/<!-- (tools|operations) -->/, ""),
         state,
       )
-      .replace("<p>DEMO_SLOT</p>", demoCard()) + (entries.length ? reference(entries) : "")
+      .replace("<p>DEMO_SLOT</p>", demoCard())
+      .replace("<p>REPLAY_SLOT</p>", () => replay(page)) + (entries.length ? reference(entries) : "")
   const headings = [...state.headings, ...entries.map(([name]) => ({ id: slug(name), title: name }))]
   const toc = headings.map((h) => `<a href="#${h.id}">${esc(h.title)}</a>`).join("")
   const canonical = origin + url
@@ -204,7 +209,7 @@ export function render(page, entries = []) {
     publisher: { "@type": "Organization", name: "Zomma", url: "https://zommalabs.com" },
   }
   const name = esc(title) + (key === "index" ? " | Zomma API & MCP documentation" : " | Zomma Docs")
-  const side = nav(key)
+  const side = nav(page.replay ? "adapters" : key)
   return `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -230,7 +235,7 @@ ${brand}</div>${controls}</div></header>
   <nav class="sidebar" aria-label="Documentation">${side}</nav>
   <main id="main">
     <div class="meta">
-      <span>${group} ${icon("chevron-right")} <strong>${esc(label)}</strong></span>
+      <span>${page.replay ? link("/adapters", group) : group} ${icon("chevron-right")} <strong>${esc(label)}</strong></span>
       <div class="page-tools">
         ${headings.some((h) => h.id === "give-it-to-your-agent") ? '<button type="button" id="agent-prompt">' + icon("bot") + "Copy agent prompt</button>" : ""}
         <button type="button" id="copy-page" aria-label="Copy page" title="Copy Markdown to the clipboard">${icon("copy")}<span>Copy page</span></button>
@@ -239,7 +244,7 @@ ${brand}</div>${controls}</div></header>
     </div>
     <article>${html}</article>
     ${pager(pages.indexOf(page))}
-    <footer>${link(repo + "/blob/main/docs/" + key + ".md", "View source", "code-xml")}${link("/llms.txt", "llms.txt")}${link("/SKILL.md", "SKILL.md")}${link("/openapi.json", "OpenAPI")}</footer>
+    <footer>${link(repo + "/blob/main/" + page.source, "View source", "code-xml")}${link("/llms.txt", "llms.txt")}${link("/SKILL.md", "SKILL.md")}${link("/openapi.json", "OpenAPI")}</footer>
   </main>
   <aside>
     <nav class="toc" aria-label="On this page"><h2>${icon("list")}On this page</h2>${toc}</nav>

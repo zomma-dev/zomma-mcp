@@ -6,7 +6,9 @@
   "outputDirectory": "dist",
   "trailingSlash": false,
   "functions": {
-    "api/search.js": { "includeFiles": "dist/search.json" }
+    "api/search.js": {
+      "includeFiles": "dist/search.json"
+    }
   },
   "headers": [
     {
@@ -26,7 +28,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'"
+          "value": "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src 'self'; form-action 'self'"
         },
         {
           "key": "Vary",
@@ -174,6 +176,17 @@
       "destination": "/reference/:page.md"
     },
     {
+      "source": "/adapters/:page([a-z0-9-]+)",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": "text/markdown(?:[;,].*)?"
+        }
+      ],
+      "destination": "/adapters/:page.md"
+    },
+    {
       "source": "/",
       "destination": "/pages/index.html"
     },
@@ -188,6 +201,10 @@
     {
       "source": "/reference/:page([a-z0-9-]+)",
       "destination": "/pages/reference/:page.html"
+    },
+    {
+      "source": "/adapters/:page([a-z0-9-]+)",
+      "destination": "/pages/adapters/:page.html"
     }
   ],
   "redirects": [

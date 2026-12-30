@@ -34,6 +34,7 @@ const downloads = [
   "WORKSPACE.md",
   "openapi.json",
   "tools.json",
+  "adapters.json",
   "examples/receiving.json",
   "examples/court.json",
   "examples/equipment.json",
@@ -118,6 +119,7 @@ for (const page of pages) {
       "<!-- interactive -->",
       "Run [the working HTTP example](/quickstart) or [connect a sandbox MCP client](/mcp). Verify the result for PO-417 is 3 units outstanding.",
     )
+    .replace("<!-- replay -->", `[Watch a replay](${page.replay}.mp4)`)
     .replace(/<!-- (operations|tools) -->/, () => referenceMarkdown(entries))
     .replace(/\]\((\/[^)]*)\)/g, (_, relative) => {
       const [path, fragment] = relative.split("#")
@@ -157,9 +159,9 @@ write("search.json", JSON.stringify(search))
 write(
   "llms.txt",
   header +
-    groups
+    [...groups.map(([name]) => name), "Adapters"]
       .map(
-        ([name]) =>
+        (name) =>
           "\n## " +
           name +
           "\n\n" +

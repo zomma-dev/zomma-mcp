@@ -29,6 +29,7 @@ export const groups = [
       ["mcp", "MCP server", "plug"],
       ["clients", "SDKs and CLI", "square-terminal"],
       ["authentication", "Authentication", "key-round"],
+      ["adapters", "Adapters", "library"],
       ["connect", "Create an adapter", "app-window"],
       ["actions", "Actions", "workflow"],
       ["tasks", "Tasks and retries", "refresh-ccw"],
@@ -59,9 +60,76 @@ export const groups = [
   ],
 ]
 
-export const pages = groups.flatMap(([group, entries]) =>
+// What GET /ready-portals answers. Refresh it with scripts/adapters.mjs.
+export const adapters = JSON.parse(readFileSync("adapters.json", "utf8"))
+const table = (head, rows) =>
+  [head, head.map(() => "---"), ...rows]
+    .map((row) => "| " + row.map((cell) => String(cell).replaceAll("|", "\\|")).join(" | ") + " |")
+    .join("\n")
+const siteOf = (url) => new URL(url).host.replace(/^www\./, "")
+
+function adapterList() {
+  return [...new Set(adapters.map((item) => item.category))]
+    .sort()
+    .map(
+      (category) =>
+        "## " +
+        category +
+        "\n\n" +
+        table(
+          ["Adapter", "What it does", "Website"],
+          adapters
+            .filter((item) => item.category === category)
+            .map((item) => [`[${item.name}](/adapters/${item.id})`, item.summary, siteOf(item.url)]),
+        ),
+    )
+    .join("\n\n")
+}
+
+function adapterPage({ id, name, url, summary, sign_in, actions, examples, results }) {
+  const json = (label, value) => "```json [" + label + "]\n" + JSON.stringify(value, null, 2) + "\n```"
+  const fields = (label, rows) =>
+    table(
+      [label, "Type", "Description"],
+      rows.map((row) => ["`" + row.name + "`" + (row.required ? "" : " (optional)"), row.type, row.description]),
+    )
+  const [first] = actions
+  const given = Object.entries(examples[first.name]).map(([key, value]) => key + " " + JSON.stringify(value))
+  return [
+    "# " + name,
+    summary,
+    `Works in [${siteOf(url)}](${url}). ${sign_in ? "Needs your login." : "No login needed."} The website didn’t make or approve this adapter.`,
+    "<!-- replay -->",
+    ...actions.flatMap((action) => [
+      "## " + action.name,
+      action.description + (action.effect === "read" ? " Read only." : " Writes data."),
+      fields("Input", action.inputs),
+      json("Example input", examples[action.name]),
+      fields("Output", action.outputs),
+      ...(results[action.name] ? [json("Sample result", results[action.name])] : []),
+    ]),
+    "## How to use this API",
+    "First, [sign up and get an API key](/setup). Then add the adapter by its URL. You can also add it in the app, under Adapters.",
+    json("MCP", { name: "connect_portal", arguments: { url, request_id: "add-" + id } }) +
+      "\n\n```bash [cURL]\n" +
+      [
+        'curl -fsS "$ZOMMA_API_URL/portals"',
+        '-H "Authorization: Bearer $ZOMMA_API_KEY"',
+        `-H "Idempotency-Key: add-${id}"`,
+        '-H "Content-Type: application/json"',
+        `-d '${JSON.stringify({ url })}'`,
+      ].join(" \\\n  ") +
+      "\n```",
+    "Give your agent this prompt. Replace the example input with your own.",
+    `\`\`\`text [Agent prompt]\nCall ${first.name} on the zomma MCP server with ${given.join(" and ")}. Then call get_task until it finishes and show me the result.\n\`\`\``,
+    "A call takes a few minutes. [Read its result](/tasks) from code with `get_task`.",
+    "",
+  ].join("\n\n")
+}
+
+const guides = groups.flatMap(([group, entries]) =>
   entries.map(([key, label, icon]) => {
-    const raw = readFileSync("docs/" + key + ".md", "utf8").replaceAll("](" + origin + "/", "](/")
+    const raw = readFileSync("docs/" + key + ".md", "utf8").replaceAll("](" + origin + "/", "](/").replace("<!-- adapters -->", adapterList)
     const [title, description] = raw.trim().split("\n\n")
     return {
       key,
@@ -72,9 +140,24 @@ export const pages = groups.flatMap(([group, entries]) =>
       description,
       raw,
       url: key === "index" ? "/" : "/" + key,
+      source: "docs/" + key + ".md",
     }
   }),
 )
+export const pages = [
+  ...guides,
+  ...adapters.map((item) => ({
+    key: "adapters/" + item.id,
+    group: "Adapters",
+    label: item.name,
+    title: item.name,
+    description: item.summary,
+    raw: adapterPage(item),
+    url: "/adapters/" + item.id,
+    source: "adapters.json",
+    replay: "/adapters/" + item.id,
+  })),
+]
 
 const spec = JSON.parse(readFileSync("openapi.json"))
 const { tools } = JSON.parse(readFileSync("tools.json"))
