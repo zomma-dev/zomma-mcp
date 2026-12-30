@@ -2,7 +2,7 @@ import { readFileSync, existsSync } from "node:fs"
 import { execFileSync } from "node:child_process"
 import assert from "node:assert/strict"
 import SwaggerParser from "@apidevtools/swagger-parser"
-import { pages, origin, details, searchHeader } from "../site/pages.mjs"
+import { pages, adapters, origin, details, searchHeader } from "../site/pages.mjs"
 import { handle } from "../sandbox/index.mjs"
 import search from "../api/search.js"
 
@@ -49,6 +49,16 @@ for (const p of pages) {
     if (language === "bash") execFileSync("bash", ["-n"], { input: example })
   }
 }
+// Only these fields are published.
+for (const item of adapters) {
+  assert.deepEqual(
+    Object.keys(item),
+    ["id", "name", "url", "category", "summary", "sign_in", "actions", "examples", "results"],
+    item.id,
+  )
+  for (const action of item.actions) assert.ok(item.examples[action.name], item.id + " needs an example input")
+  assert.ok(existsSync("dist/adapters/" + item.id + ".webp"), item.id + " needs a replay poster")
+}
 for (const row of JSON.parse(get("search.json"))) {
   check(row.url, "/")
   assert.ok(row.summary, row.title + " needs a summary")
@@ -77,6 +87,9 @@ for (const [query, path] of [
   ["Rippling onboarding checklist", "/guides/rippling"],
   ["how do I make a new action", "/actions#add-a-repeatable-workflow"],
   ["new portal", "/connect"],
+  ["create an adapter", "/connect"],
+  ["FMCSA SAFER", "/adapters/fmcsa-safer"],
+  ["screen a name against US sanctions", "/adapters/ofac-sanctions"],
   ["connect a desktop app", "/connect#connect-an-installed-application"],
   ["stateful", "/sessions"],
   ["fresh context each run", "/sessions"],

@@ -26,7 +26,8 @@ Read https://docs.zommalabs.com/agent-quickstart.md. Use Zomma’s public sandbo
 
 - [REST API](https://docs.zommalabs.com/quickstart) — use Python, TypeScript, Node.js or any HTTP client. Submit a versioned action and read its task until it finishes.
 - [MCP server](https://docs.zommalabs.com/mcp) — let a coding agent discover available tools, check their inputs and call them directly.
-- [Connect your software](https://docs.zommalabs.com/connect) — map an account, add a missing workflow in plain English and give your app a key for that workflow.
+- [Create an adapter](https://docs.zommalabs.com/connect) — turn tasks in a website or desktop app into APIs, evaluate them and give your agent a key.
+- [Example adapters](https://docs.zommalabs.com/adapters) — try a public website first. No login needed.
 - [Test a workflow](https://docs.zommalabs.com/evaluations) — turn examples and past failures into repeatable tests on a private copy.
 
 ## When to use Zomma
@@ -35,4 +36,4 @@ Use Zomma for tasks you perform on screen, such as reconciling a receipt in a su
 
 A single action can open the app, find the record, check exceptions and return evidence. Your code asks for the outcome once. [See how an action works](https://docs.zommalabs.com/actions).
 
-> The sandbox uses fictional orders and needs no account. [Set up a workspace](https://docs.zommalabs.com/setup) to connect your own portal.
+> The sandbox uses fictional orders and needs no account. [Set up a workspace](https://docs.zommalabs.com/setup) to create your own adapter.

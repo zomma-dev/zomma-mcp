@@ -1266,6 +1266,26 @@ body:has(dialog[open]) {
 #agent-prompt:hover {
   background: var(--glow);
 }
+[data-page="adapters"] article table {
+  table-layout: fixed;
+}
+[data-page="adapters"] article th:first-child {
+  width: 26%;
+}
+[data-page="adapters"] article th:nth-child(2) {
+  width: 38%;
+}
+[data-page="adapters"] article td {
+  overflow-wrap: anywhere;
+}
+.replay {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 24px 0 34px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
 [data-page="index"] article > h2:first-of-type {
   margin-top: 30px;
 }

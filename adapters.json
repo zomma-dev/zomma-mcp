@@ -1,0 +1,319 @@
+[
+  {
+    "id": "fmcsa-safer",
+    "name": "FMCSA SAFER",
+    "url": "https://safer.fmcsa.dot.gov/CompanySnapshot.aspx",
+    "category": "Transportation",
+    "summary": "Check carrier status and safety ratings.",
+    "sign_in": false,
+    "actions": [
+      {
+        "name": "get_carrier_snapshot",
+        "description": "Look up a motor carrier by USDOT number and read its company snapshot.",
+        "effect": "read",
+        "inputs": [
+          {
+            "name": "usdot_number",
+            "type": "string",
+            "description": "USDOT number, digits only",
+            "required": true
+          }
+        ],
+        "outputs": [
+          {
+            "name": "found",
+            "type": "boolean",
+            "description": "Whether the registry has a record for this number",
+            "required": true
+          },
+          {
+            "name": "legal_name",
+            "type": "string",
+            "description": "Legal name on the record",
+            "required": false
+          },
+          {
+            "name": "entity_type",
+            "type": "string",
+            "description": "Entity type, such as CARRIER or BROKER",
+            "required": false
+          },
+          {
+            "name": "usdot_status",
+            "type": "string",
+            "description": "USDOT status as shown",
+            "required": false
+          },
+          {
+            "name": "operating_authority_status",
+            "type": "string",
+            "description": "Operating authority status as shown",
+            "required": false
+          },
+          {
+            "name": "power_units",
+            "type": "integer",
+            "description": "Number of power units",
+            "required": false
+          },
+          {
+            "name": "drivers",
+            "type": "integer",
+            "description": "Number of drivers",
+            "required": false
+          },
+          {
+            "name": "safety_rating",
+            "type": "string",
+            "description": "Carrier safety rating, or None when unrated",
+            "required": false
+          },
+          {
+            "name": "physical_address",
+            "type": "string",
+            "description": "Physical address",
+            "required": false
+          }
+        ],
+        "version": 1
+      }
+    ],
+    "examples": {
+      "get_carrier_snapshot": {
+        "usdot_number": "80806"
+      }
+    },
+    "results": {
+      "get_carrier_snapshot": {
+        "found": true,
+        "legal_name": "J B HUNT TRANSPORT INC",
+        "entity_type": "CARRIER/SHIPPER/FREIGHT FORWARDER/BROKER",
+        "usdot_status": "ACTIVE",
+        "operating_authority_status": "AUTHORIZED FOR: Motor Carrier of Property (Except Household Goods); Broker of Household Goods; Broker of Property (Except Household Goods); Motor Carrier of Household Goods",
+        "power_units": 25280,
+        "drivers": 24116,
+        "safety_rating": "Satisfactory",
+        "physical_address": "615 J B HUNT CORPORATE DRIVE, LOWELL, AR 72745"
+      }
+    }
+  },
+  {
+    "id": "uk-companies-house",
+    "name": "Companies House",
+    "url": "https://find-and-update.company-information.service.gov.uk/",
+    "category": "Business",
+    "summary": "Look up UK companies and officers.",
+    "sign_in": false,
+    "actions": [
+      {
+        "name": "search_companies",
+        "description": "List UK companies whose name matches.",
+        "effect": "read",
+        "inputs": [
+          {
+            "name": "company_name",
+            "type": "string",
+            "description": "Full or partial company name",
+            "required": true
+          }
+        ],
+        "outputs": [
+          {
+            "name": "matches",
+            "type": "array",
+            "description": "First page of matches, each with name, company_number, incorporated_on and address",
+            "required": true
+          }
+        ],
+        "version": 1
+      },
+      {
+        "name": "get_company",
+        "description": "Read a UK company's status, address and next filing dates by company number.",
+        "effect": "read",
+        "inputs": [
+          {
+            "name": "company_number",
+            "type": "string",
+            "description": "8-character company number, keeping leading zeros",
+            "required": true
+          }
+        ],
+        "outputs": [
+          {
+            "name": "found",
+            "type": "boolean",
+            "description": "Whether a company has this number",
+            "required": true
+          },
+          {
+            "name": "company_name",
+            "type": "string",
+            "description": "Registered name",
+            "required": false
+          },
+          {
+            "name": "company_status",
+            "type": "string",
+            "description": "Status, such as Active or Dissolved",
+            "required": false
+          },
+          {
+            "name": "company_type",
+            "type": "string",
+            "description": "Company type",
+            "required": false
+          },
+          {
+            "name": "incorporated_on",
+            "type": "string",
+            "description": "Incorporation date, YYYY-MM-DD",
+            "required": false
+          },
+          {
+            "name": "registered_office",
+            "type": "string",
+            "description": "Registered office address",
+            "required": false
+          },
+          {
+            "name": "accounts_due",
+            "type": "string",
+            "description": "Next accounts due date, YYYY-MM-DD",
+            "required": false
+          },
+          {
+            "name": "confirmation_statement_due",
+            "type": "string",
+            "description": "Next confirmation statement due date, YYYY-MM-DD",
+            "required": false
+          }
+        ],
+        "version": 1
+      },
+      {
+        "name": "list_officers",
+        "description": "List a UK company's current officers by company number.",
+        "effect": "read",
+        "inputs": [
+          {
+            "name": "company_number",
+            "type": "string",
+            "description": "8-character company number, keeping leading zeros",
+            "required": true
+          }
+        ],
+        "outputs": [
+          {
+            "name": "officers",
+            "type": "array",
+            "description": "Current officers, each with name, role and appointed_on",
+            "required": true
+          }
+        ],
+        "version": 1
+      }
+    ],
+    "examples": {
+      "search_companies": {
+        "company_name": "Rolls-Royce Holdings"
+      },
+      "get_company": {
+        "company_number": "07524813"
+      },
+      "list_officers": {
+        "company_number": "07524813"
+      }
+    },
+    "results": {
+      "search_companies": {
+        "matches": [
+          {
+            "name": "ROLLS-ROYCE HOLDINGS PLC",
+            "company_number": "07524813",
+            "incorporated_on": "10 February 2011",
+            "address": "Kings Place, 90 York Way, London, United Kingdom, N1 9FX"
+          }
+        ]
+      },
+      "get_company": {
+        "found": true,
+        "company_name": "ROLLS-ROYCE HOLDINGS PLC",
+        "company_status": "Active",
+        "company_type": "Public limited Company",
+        "incorporated_on": "2011-02-10",
+        "registered_office": "Kings Place, 90 York Way, London, United Kingdom, N1 9FX",
+        "accounts_due": "2027-06-30",
+        "confirmation_statement_due": "2027-10-13"
+      }
+    }
+  },
+  {
+    "id": "ofac-sanctions",
+    "name": "OFAC",
+    "url": "https://sanctionssearch.ofac.treas.gov/",
+    "category": "Finance",
+    "summary": "Search US sanctions lists.",
+    "sign_in": false,
+    "actions": [
+      {
+        "name": "screen_name",
+        "description": "Search the SDN and consolidated sanctions lists for a name and return the possible matches.",
+        "effect": "read",
+        "inputs": [
+          {
+            "name": "name",
+            "type": "string",
+            "description": "Name to screen",
+            "required": true
+          },
+          {
+            "name": "minimum_score",
+            "type": "integer",
+            "description": "Lowest name score to return, 50 to 100. Omit for 100.",
+            "required": false
+          }
+        ],
+        "outputs": [
+          {
+            "name": "match_found",
+            "type": "boolean",
+            "description": "Whether the search returned any possible match",
+            "required": true
+          },
+          {
+            "name": "matches",
+            "type": "array",
+            "description": "Possible matches, each with name, address, type, programs, list and score",
+            "required": true
+          }
+        ],
+        "version": 1
+      }
+    ],
+    "examples": {
+      "screen_name": {
+        "name": "BANK MELLI IRAN"
+      }
+    },
+    "results": {
+      "screen_name": {
+        "match_found": true,
+        "matches": [
+          {
+            "name": "BANK MELLI IRAN",
+            "address": "Ferdowsi Avenue - PO Box 11365-171",
+            "type": "Entity",
+            "programs": [
+              "IFSR",
+              "IRAN",
+              "SDGT"
+            ],
+            "list": "SDN",
+            "score": 100
+          }
+        ]
+      }
+    }
+  }
+]

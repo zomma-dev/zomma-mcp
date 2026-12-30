@@ -90,7 +90,7 @@ const header = `# Zomma
 
 ## Start here
 
-- [Sign up and create API keys](${origin}/setup.md): give the user a browser sign-in link, connect the portal and save keys privately with the CLI. New workspaces start with $50 in API credit.
+- [Sign up and create API keys](${origin}/setup.md): give the user a browser sign-in link, create an adapter and save keys privately with the CLI. New workspaces start with $50 in API credit.
 - [Agent quickstart](${origin}/agent-quickstart.md): build and verify an order lookup, then connect your account.
 - [Integrate Rippling with Zomma agents](${origin}/guides/rippling.md): connect the account, set up a login and check an onboarding step. The optional [checklist starter](${origin}/checklist-starter.zip) tests REST and MCP offline with fictional data.
 - [Order starter](${origin}/order-starter.zip): five runnable clients with a [README](${repo}/tree/main/examples). No secrets or account required.
@@ -118,6 +118,7 @@ for (const page of pages) {
       "<!-- interactive -->",
       "Run [the working HTTP example](/quickstart) or [connect a sandbox MCP client](/mcp). Verify the result for PO-417 is 3 units outstanding.",
     )
+    .replace("<!-- replay -->", `[Watch a replay](${page.replay}.mp4)`)
     .replace(/<!-- (operations|tools) -->/, () => referenceMarkdown(entries))
     .replace(/\]\((\/[^)]*)\)/g, (_, relative) => {
       const [path, fragment] = relative.split("#")
@@ -157,9 +158,9 @@ write("search.json", JSON.stringify(search))
 write(
   "llms.txt",
   header +
-    groups
+    [...groups.map(([name]) => name), "Example adapters"]
       .map(
-        ([name]) =>
+        (name) =>
           "\n## " +
           name +
           "\n\n" +
