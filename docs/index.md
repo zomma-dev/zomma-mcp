@@ -36,4 +36,4 @@ Use Zomma for tasks you perform on screen, such as reconciling a receipt in a su
 
 A single action can open the app, find the record, check exceptions and return evidence. Your code asks for the outcome once. [See how an action works](https://docs.zommalabs.com/actions).
 
-> The sandbox uses fictional orders and needs no account. [Set up a workspace](https://docs.zommalabs.com/setup) to connect your own portal.
+> The sandbox uses fictional orders and needs no account. [Set up a workspace](https://docs.zommalabs.com/setup) to create your own adapter.

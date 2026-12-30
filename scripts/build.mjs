@@ -91,7 +91,7 @@ const header = `# Zomma
 
 ## Start here
 
-- [Sign up and create API keys](${origin}/setup.md): give the user a browser sign-in link, connect the portal and save keys privately with the CLI. New workspaces start with $50 in API credit.
+- [Sign up and create API keys](${origin}/setup.md): give the user a browser sign-in link, create an adapter and save keys privately with the CLI. New workspaces start with $50 in API credit.
 - [Agent quickstart](${origin}/agent-quickstart.md): build and verify an order lookup, then connect your account.
 - [Integrate Rippling with Zomma agents](${origin}/guides/rippling.md): connect the account, set up a login and check an onboarding step. The optional [checklist starter](${origin}/checklist-starter.zip) tests REST and MCP offline with fictional data.
 - [Order starter](${origin}/order-starter.zip): five runnable clients with a [README](${repo}/tree/main/examples). No secrets or account required.

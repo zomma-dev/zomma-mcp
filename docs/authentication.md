@@ -43,7 +43,7 @@ Use `Authorization: Bearer <key>` over HTTPS. For MCP, use the client's secret s
 
 ## Sign in to a portal
 
-If a specialist already has access, there is no extra step. Otherwise [connect the portal](https://docs.zommalabs.com/connect) and give a workspace admin the returned `login_setup_url`. This signed-in page opens the right connection. It confers no access by itself. If only `web_url` is present, open it and choose **Connect login**. The API does not issue an anonymous password form or accept login secrets.
+If a specialist already has access, there is no extra step. Otherwise [create the adapter](https://docs.zommalabs.com/connect) and give a workspace admin the returned `login_setup_url`. This signed-in page opens the right connection. It confers no access by itself. If only `web_url` is present, open it and choose **Connect login**. The API does not issue an anonymous password form or accept login secrets.
 
 ### Enter a new login
 
