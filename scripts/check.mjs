@@ -77,6 +77,7 @@ for (const [query, path] of [
   ["Rippling onboarding checklist", "/guides/rippling"],
   ["how do I make a new action", "/actions#add-a-repeatable-workflow"],
   ["new portal", "/connect"],
+  ["create an adapter", "/connect"],
   ["connect a desktop app", "/connect#connect-an-installed-application"],
   ["stateful", "/sessions"],
   ["fresh context each run", "/sessions"],

@@ -29,7 +29,7 @@ export const groups = [
       ["mcp", "MCP server", "plug"],
       ["clients", "SDKs and CLI", "square-terminal"],
       ["authentication", "Authentication", "key-round"],
-      ["connect", "Connect a portal", "app-window"],
+      ["connect", "Create an adapter", "app-window"],
       ["actions", "Actions", "workflow"],
       ["tasks", "Tasks and retries", "refresh-ccw"],
       ["sessions", "Sessions", "messages-square"],
