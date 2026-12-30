@@ -8,7 +8,7 @@ The [setup CLI](https://docs.zommalabs.com/setup) can create your workspace, con
 
 ## Connect a website
 
-Zomma already has [adapters for some websites](https://docs.zommalabs.com/adapters). Otherwise, first check that the app [isn't connected already](https://docs.zommalabs.com/connect#check-existing-connections). The minimum input is an HTTPS entry page. Omit query strings, fragments and sign-in tokens. Include the smallest useful context, such as which account and record type to look for. Replace the placeholder with your app's URL. The request starts real work.
+To see a finished one first, open an [example adapter](https://docs.zommalabs.com/adapters). Then check that the app [isn't connected already](https://docs.zommalabs.com/connect#check-existing-connections). The minimum input is an HTTPS entry page. Omit query strings, fragments and sign-in tokens. Include the smallest useful context, such as which account and record type to look for. Replace the placeholder with your app's URL. The request starts real work.
 
 ```bash [cURL]
 curl -fsS "$ZOMMA_API_URL/portals" \

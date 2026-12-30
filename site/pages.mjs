@@ -29,8 +29,8 @@ export const groups = [
       ["mcp", "MCP server", "plug"],
       ["clients", "SDKs and CLI", "square-terminal"],
       ["authentication", "Authentication", "key-round"],
-      ["adapters", "Adapters", "library"],
       ["connect", "Create an adapter", "app-window"],
+      ["adapters", "Example adapters", "library"],
       ["actions", "Actions", "workflow"],
       ["tasks", "Tasks and retries", "refresh-ccw"],
       ["sessions", "Sessions", "messages-square"],
@@ -60,7 +60,7 @@ export const groups = [
   ],
 ]
 
-// What GET /ready-portals answers. Refresh it with scripts/adapters.mjs.
+// A few from GET /ready-portals. Refresh them with scripts/adapters.mjs.
 export const adapters = JSON.parse(readFileSync("adapters.json", "utf8"))
 const table = (head, rows) =>
   [head, head.map(() => "---"), ...rows]
@@ -68,23 +68,11 @@ const table = (head, rows) =>
     .join("\n")
 const siteOf = (url) => new URL(url).host.replace(/^www\./, "")
 
-function adapterList() {
-  return [...new Set(adapters.map((item) => item.category))]
-    .sort()
-    .map(
-      (category) =>
-        "## " +
-        category +
-        "\n\n" +
-        table(
-          ["Adapter", "What it does", "Website"],
-          adapters
-            .filter((item) => item.category === category)
-            .map((item) => [`[${item.name}](/adapters/${item.id})`, item.summary, siteOf(item.url)]),
-        ),
-    )
-    .join("\n\n")
-}
+const adapterList = () =>
+  table(
+    ["Adapter", "What it does", "Website"],
+    adapters.map((item) => [`[${item.name}](/adapters/${item.id})`, item.summary, siteOf(item.url)]),
+  )
 
 function adapterPage({ id, name, url, summary, sign_in, actions, examples, results }) {
   const json = (label, value) => "```json [" + label + "]\n" + JSON.stringify(value, null, 2) + "\n```"
@@ -148,7 +136,7 @@ export const pages = [
   ...guides,
   ...adapters.map((item) => ({
     key: "adapters/" + item.id,
-    group: "Adapters",
+    group: "Example adapters",
     label: item.name,
     title: item.name,
     description: item.summary,

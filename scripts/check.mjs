@@ -89,7 +89,7 @@ for (const [query, path] of [
   ["new portal", "/connect"],
   ["create an adapter", "/connect"],
   ["FMCSA SAFER", "/adapters/fmcsa-safer"],
-  ["check a VAT number", "/adapters/uk-vat-check"],
+  ["screen a name against US sanctions", "/adapters/ofac-sanctions"],
   ["connect a desktop app", "/connect#connect-an-installed-application"],
   ["stateful", "/sessions"],
   ["fresh context each run", "/sessions"],

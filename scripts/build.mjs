@@ -34,7 +34,6 @@ const downloads = [
   "WORKSPACE.md",
   "openapi.json",
   "tools.json",
-  "adapters.json",
   "examples/receiving.json",
   "examples/court.json",
   "examples/equipment.json",
@@ -159,7 +158,7 @@ write("search.json", JSON.stringify(search))
 write(
   "llms.txt",
   header +
-    [...groups.map(([name]) => name), "Adapters"]
+    [...groups.map(([name]) => name), "Example adapters"]
       .map(
         (name) =>
           "\n## " +
