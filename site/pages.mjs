@@ -97,7 +97,7 @@ function adapterPage({ id, name, url, summary, sign_in, actions, examples, resul
       ...(results[action.name] ? [json("Sample result", results[action.name])] : []),
     ]),
     "## How to use this API",
-    "First, [sign up and get an API key](/setup). Then add the adapter by its URL. You can also add it in the app, under Adapters.",
+    "First, [sign up and get an API key](/setup). Then connect the website by its URL, here or in the web app.",
     json("MCP", { name: "connect_portal", arguments: { url, request_id: "add-" + id } }) +
       "\n\n```bash [cURL]\n" +
       [
@@ -108,8 +108,8 @@ function adapterPage({ id, name, url, summary, sign_in, actions, examples, resul
         `-d '${JSON.stringify({ url })}'`,
       ].join(" \\\n  ") +
       "\n```",
-    "Give your agent this prompt. Replace the example input with your own.",
-    `\`\`\`text [Agent prompt]\nCall ${first.name} on the zomma MCP server with ${given.join(" and ")}. Then call get_task until it finishes and show me the result.\n\`\`\``,
+    "Zomma prepares its APIs, which can take a few minutes. Then give your agent this prompt, with your own input.",
+    `\`\`\`text [Agent prompt]\nUse the ${name} website on the zomma MCP server. ${first.description} Use ${given.join(" and ")}. Then call get_task until it finishes and show me the result.\n\`\`\``,
     "A call takes a few minutes. [Read its result](/tasks) from code with `get_task`.",
     "",
   ].join("\n\n")
